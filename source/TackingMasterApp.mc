@@ -20,14 +20,14 @@ class TackingMasterApp extends Application.AppBase {
 //        System.println("TackingMasterView.onUpdate"); 
 
         //Start GPS
-        Position.enableLocationEvents( Position.LOCATION_CONTINUOUS, method(:onPosition) );
+        Position.enableLocationEvents(Position.LOCATION_CONTINUOUS, method(:onPosition));
 
 		// read our settings
-		var WindDirection;
-		WindDirection = Application.getApp().getProperty("WindDirection_prop");
-		if (WindDirection==null){
-			WindDirection = 180;
-		}
+		var WindDirection = Application.Storage.getValue("WindDirection");
+        if (WindDirection == null) {
+            WindDirection = 180;
+            Application.Storage.setValue("WindDirection", WindDirection);
+        }
 
     }
 
@@ -35,16 +35,15 @@ class TackingMasterApp extends Application.AppBase {
     function onStop(state) {
 
         //Stop GPS
-        Position.enableLocationEvents(Position.LOCATION_DISABLE, method(:onPosition));
-
     	// Save settings to next time
-		var WindDirection = Application.Storage.getValue("WindDirection");
-		Application.getApp().setProperty("WindDirection_prop", WindDirection);
+		Position.enableLocationEvents(Position.LOCATION_DISABLE, null);
 
     }
 
-    function onPosition(info) { 
-        m_TackingMasterView.setPosition(info);
+    function onPosition(info as Position.Info) as Void {
+        if (m_TackingMasterView != null) {
+            m_TackingMasterView.setPosition(info);
+        }
     }
 	
     // Return the initial view of your application here

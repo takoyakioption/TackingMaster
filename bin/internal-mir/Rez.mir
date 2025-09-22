@@ -1,0 +1,1775 @@
+[ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 1; @symbol_importdef<0> = [Toybox,1,7,13]; @symbol_importdef<1> = [Lang,1,14,18]; ]
+import Toybox.Lang;
+[ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 2; @symbol_usingdef<0> = [Toybox,2,6,12]; @symbol_usingdef<1> = [WatchUi,2,13,20]; ]
+using Toybox.WatchUi;
+[ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 3; @symbol_usingdef<0> = [Toybox,3,6,12]; @symbol_usingdef<1> = [WatchUi,3,13,20]; @symbol_usingAlias = [Ui,3,24,26]; ]
+using Toybox.WatchUi as :Ui;
+[ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 4; @symbol_usingdef<0> = [Toybox,4,6,12]; @symbol_usingdef<1> = [Graphics,4,13,21]; ]
+using Toybox.Graphics;
+[ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 5; @symbol_usingdef<0> = [Toybox,5,6,12]; @symbol_usingdef<1> = [Graphics,5,13,21]; @symbol_usingAlias = [Gfx,5,25,28]; ]
+using Toybox.Graphics as :Gfx;
+[ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 7; @symbol_moduledef = [Rez,7,7,10]; ]
+module Rez {
+    [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 7; ]
+    <init> {
+    }
+    [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 8; @symbol_moduledef = [Drawables,8,11,20]; ]
+    module Drawables {
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 8; ]
+        <init> {
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 9; @position = 27; initialized = true; @symbol_vardef = [id_monkey,9,27,36]; @symbol_type<0> = [ResourceId,9,40,50]; ]
+        var id_monkey as ResourceId;
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 10; @position = 27; initialized = true; @symbol_vardef = [LauncherIcon,10,27,39]; @symbol_type<0> = [ResourceId,10,43,53]; ]
+        var LauncherIcon as ResourceId;
+    }
+    [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 13; @symbol_moduledef = [Layouts,13,11,18]; ]
+    module Layouts {
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 13; ]
+        <init> {
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 14; @symbol_functiondef = [MainLayout,14,17,27]; @symbol_param<0> = [dc,14,28,30]; @symbol_param<0>_type<0> = [Graphics,14,34,42]; @symbol_param<0>_type<1> = [Dc,14,43,45]; @symbol_return<0> = [Array,14,50,55]; @symbol_return<1> = [WatchUi,14,56,63]; @symbol_return<2> = [Drawable,14,64,72]; ]
+        function MainLayout(dc as Graphics.Dc) as Array<WatchUi.Drawable> {
+c__dev_Garmin_TackingMaster02_TackingMaster_bin_gen_006_B4625_00_source_Rez_mcgen_14_74_21_8_start:
+[ "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen" 15 12 ]
+            [ "c__dev_Garmin_TackingMaster02_TackingMaster_bin_gen_006_B4625_00_source_Rez_mcgen_14_74_21_8_start" "c__dev_Garmin_TackingMaster02_TackingMaster_bin_gen_006_B4625_00_source_Rez_mcgen_14_74_21_8_stop" ]
+            %rez_cmp_local_text_1193959466.1 = local;
+            symbol [ rez_cmp_local_text_1193959466 %rez_cmp_local_text_1193959466.1 15 16 45 ];
+            symbol [ WatchUi %tmp.3 15 52 59 ];
+            %tmp.3 = getm $.Toybox.WatchUi;
+            symbol [ Text %tmp.4 15 60 64 ];
+            %tmp.4 = getv function ? %tmp.3 :Text;
+            %tmp.5 = newd 6;
+            %tmp.7 = const :color;
+            symbol [ color %tmp.7 15 67 72 const ];
+            symbol [ Graphics %tmp.8 15 74 82 ];
+            %tmp.8 = getm $.Toybox.Graphics;
+            symbol [ COLOR_WHITE %tmp.9 15 83 94 ];
+            %tmp.9 = getv %tmp.8 :COLOR_WHITE;
+            %tmp.10 = dup %tmp.5;
+            %tmp.11 = aputv %tmp.10 %tmp.7 %tmp.9;
+            %tmp.13 = const :locX;
+            symbol [ locX %tmp.13 15 97 101 const ];
+            %tmp.14 = 390;
+            %tmp.15 = 0.5;
+            %tmp.16 = mul %tmp.14 %tmp.15;
+            %tmp.17 = dup %tmp.11;
+            %tmp.18 = aputv %tmp.17 %tmp.13 %tmp.16;
+            %tmp.20 = const :locY;
+            symbol [ locY %tmp.20 15 117 121 const ];
+            %tmp.21 = -30;
+            %tmp.22 = dup %tmp.18;
+            %tmp.23 = aputv %tmp.22 %tmp.20 %tmp.21;
+            %tmp.25 = const :text;
+            symbol [ text %tmp.25 15 129 133 const ];
+            symbol [ $ %tmp.26 15 135 136 ];
+            %tmp.26 = getm $;
+            symbol [ Rez %tmp.27 15 137 140 ];
+            %tmp.27 = getv %tmp.26 :Rez;
+            symbol [ Strings %tmp.28 15 141 148 ];
+            %tmp.28 = getv %tmp.27 :Strings;
+            symbol [ prompt %tmp.29 15 149 155 ];
+            %tmp.29 = getv %tmp.28 :prompt;
+            %tmp.30 = dup %tmp.23;
+            %tmp.31 = aputv %tmp.30 %tmp.25 %tmp.29;
+            %tmp.33 = const :justification;
+            symbol [ justification %tmp.33 15 158 171 const ];
+            symbol [ Graphics %tmp.34 15 173 181 ];
+            %tmp.34 = getm $.Toybox.Graphics;
+            symbol [ TEXT_JUSTIFY_CENTER %tmp.35 15 182 201 ];
+            %tmp.35 = getv %tmp.34 :TEXT_JUSTIFY_CENTER;
+            %tmp.36 = dup %tmp.31;
+            %tmp.37 = aputv %tmp.36 %tmp.33 %tmp.35;
+            %tmp.39 = const :font;
+            symbol [ font %tmp.39 15 204 208 const ];
+            symbol [ Graphics %tmp.40 15 210 218 ];
+            %tmp.40 = getm $.Toybox.Graphics;
+            symbol [ FONT_MEDIUM %tmp.41 15 219 230 ];
+            %tmp.41 = getv %tmp.40 :FONT_MEDIUM;
+            %tmp.42 = dup %tmp.37;
+            %tmp.43 = aputv %tmp.42 %tmp.39 %tmp.41;
+            %tmp.1 = newc %tmp.4 (%tmp.43);
+            lputv %rez_cmp_local_text_1193959466.1 %tmp.1;
+            symbol [ rez_cmp_local_text_1193959466 %rez_cmp_local_text_1193959466.1 15 16 45 ];
+[ "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen" 17 12 ]
+            [ "c__dev_Garmin_TackingMaster02_TackingMaster_bin_gen_006_B4625_00_source_Rez_mcgen_14_74_21_8_start" "c__dev_Garmin_TackingMaster02_TackingMaster_bin_gen_006_B4625_00_source_Rez_mcgen_14_74_21_8_stop" ]
+            %rez_cmp_local_bitmap_id_monkey.2 = local;
+            symbol [ rez_cmp_local_bitmap_id_monkey %rez_cmp_local_bitmap_id_monkey.2 17 16 46 ];
+            symbol [ WatchUi %tmp.46 17 53 60 ];
+            %tmp.46 = getm $.Toybox.WatchUi;
+            symbol [ Bitmap %tmp.47 17 61 67 ];
+            %tmp.47 = getv function ? %tmp.46 :Bitmap;
+            %tmp.48 = newd 4;
+            %tmp.50 = const :identifier;
+            symbol [ identifier %tmp.50 17 70 80 const ];
+            %tmp.51 = "id_monkey";
+            %tmp.52 = dup %tmp.48;
+            %tmp.53 = aputv %tmp.52 %tmp.50 %tmp.51;
+            %tmp.55 = const :rezId;
+            symbol [ rezId %tmp.55 17 96 101 const ];
+            symbol [ $ %tmp.56 17 103 104 ];
+            %tmp.56 = getm $;
+            symbol [ Rez %tmp.57 17 105 108 ];
+            %tmp.57 = getv %tmp.56 :Rez;
+            symbol [ Drawables %tmp.58 17 109 118 ];
+            %tmp.58 = getv %tmp.57 :Drawables;
+            symbol [ id_monkey %tmp.59 17 119 128 ];
+            %tmp.59 = getv %tmp.58 :id_monkey;
+            %tmp.60 = dup %tmp.53;
+            %tmp.61 = aputv %tmp.60 %tmp.55 %tmp.59;
+            %tmp.63 = const :locX;
+            symbol [ locX %tmp.63 17 131 135 const ];
+            symbol [ WatchUi %tmp.64 17 137 144 ];
+            %tmp.64 = getm $.Toybox.WatchUi;
+            symbol [ LAYOUT_HALIGN_CENTER %tmp.65 17 145 165 ];
+            %tmp.65 = getv %tmp.64 :LAYOUT_HALIGN_CENTER;
+            %tmp.66 = dup %tmp.61;
+            %tmp.67 = aputv %tmp.66 %tmp.63 %tmp.65;
+            %tmp.69 = const :locY;
+            symbol [ locY %tmp.69 17 168 172 const ];
+            %tmp.70 = 30;
+            %tmp.71 = dup %tmp.67;
+            %tmp.72 = aputv %tmp.71 %tmp.69 %tmp.70;
+            %tmp.44 = newc %tmp.47 (%tmp.72);
+            lputv %rez_cmp_local_bitmap_id_monkey.2 %tmp.44;
+            symbol [ rez_cmp_local_bitmap_id_monkey %rez_cmp_local_bitmap_id_monkey.2 17 16 46 ];
+[ "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen" 18 12 ]
+            %tmp.73 = lgetv %rez_cmp_local_bitmap_id_monkey.2;
+            symbol [ rez_cmp_local_bitmap_id_monkey %tmp.73 18 12 42 ];
+            symbol [ setLocation %tmp.74 18 43 54 ];
+            %tmp.74 = getv function %tmp.73 :setLocation;
+            %tmp.75 = 390;
+            %tmp.76 = lgetv %rez_cmp_local_bitmap_id_monkey.2;
+            symbol [ rez_cmp_local_bitmap_id_monkey %tmp.76 18 63 93 ];
+            symbol [ width %tmp.77 18 94 99 ];
+            %tmp.77 = getv %tmp.76 :width;
+            %tmp.78 = sub %tmp.75 %tmp.77;
+            %tmp.79 = 0.5;
+            %tmp.80 = mul %tmp.78 %tmp.79;
+            %tmp.81 = lgetv %rez_cmp_local_bitmap_id_monkey.2;
+            symbol [ rez_cmp_local_bitmap_id_monkey %tmp.81 18 109 139 ];
+            symbol [ locY %tmp.82 18 140 144 ];
+            %tmp.82 = getv %tmp.81 :locY;
+            invoke %tmp.73 %tmp.74(%tmp.80, %tmp.82);
+[ "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen" 20 12 ]
+            %tmp.83 = newa 2 Array<WatchUi.Drawable>;
+            symbol [ Array %tmp.83 20 86 91 ];
+            symbol [ WatchUi %tmp.83 20 92 99 ];
+            symbol [ Drawable %tmp.83 20 100 108 ];
+            %tmp.84 = lgetv %rez_cmp_local_text_1193959466.1;
+            symbol [ rez_cmp_local_text_1193959466 %tmp.84 20 20 49 ];
+            %tmp.85 = dup %tmp.83;
+            %tmp.86 = aputv %tmp.85 0 %tmp.84;
+            %tmp.87 = lgetv %rez_cmp_local_bitmap_id_monkey.2;
+            symbol [ rez_cmp_local_bitmap_id_monkey %tmp.87 20 51 81 ];
+            %tmp.88 = dup %tmp.86;
+            %tmp.89 = aputv %tmp.88 1 %tmp.87;
+            ret %tmp.89;
+c__dev_Garmin_TackingMaster02_TackingMaster_bin_gen_006_B4625_00_source_Rez_mcgen_14_74_21_8_stop:
+        }
+    }
+    [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 24; @symbol_moduledef = [Menus,24,11,16]; ]
+    module Menus {
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 24; ]
+        <init> {
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 25; @symbol_classdef = [MainMenu,25,14,22]; @symbol_extends<0> = [WatchUi,25,31,38]; @symbol_extends<1> = [Menu,25,39,43]; ]
+        class MainMenu extends WatchUi.Menu {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 25; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 25; ]
+            static
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 26; @symbol_functiondef = [initialize,26,21,31]; ]
+            function initialize() as Void {
+c__dev_Garmin_TackingMaster02_TackingMaster_bin_gen_006_B4625_00_source_Rez_mcgen_26_34_29_12_start:
+[ "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen" 27 16 ]
+                symbol [ Menu %tmp.2 27 16 20 ];
+                %tmp.2 = getv ? :Menu;
+                symbol [ initialize %tmp.3 27 21 31 ];
+                %tmp.3 = getv function %tmp.2 :initialize;
+                invoke %tmp.2 %tmp.3();
+[ "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen" 28 16 ]
+                %tmp.4 = self;
+                symbol [ addItem %tmp.5 28 16 23 ];
+                %tmp.5 = getv function %tmp.4 :addItem;
+                symbol [ WatchUi %tmp.6 28 25 32 ];
+                %tmp.6 = getm $.Toybox.WatchUi;
+                symbol [ loadResource %tmp.7 28 33 45 ];
+                %tmp.7 = getv function %tmp.6 :loadResource;
+                symbol [ $ %tmp.8 28 46 47 ];
+                %tmp.8 = getm $;
+                symbol [ Rez %tmp.9 28 48 51 ];
+                %tmp.9 = getv %tmp.8 :Rez;
+                symbol [ Strings %tmp.10 28 52 59 ];
+                %tmp.10 = getv %tmp.9 :Strings;
+                symbol [ menu_label_Menu %tmp.11 28 60 75 ];
+                %tmp.11 = getv %tmp.10 :menu_label_Menu;
+                %tmp.12 = invoke %tmp.6 %tmp.7(%tmp.11);
+                %tmp.13 = as %tmp.12 String;
+                symbol [ String %tmp.13 28 80 86 ];
+                %tmp.15 = const :item_1;
+                symbol [ item_1 %tmp.15 28 90 96 const ];
+                invoke %tmp.4 %tmp.5(%tmp.13, %tmp.15);
+c__dev_Garmin_TackingMaster02_TackingMaster_bin_gen_006_B4625_00_source_Rez_mcgen_26_34_29_12_stop:
+            }
+        }
+    }
+    [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 33; @symbol_moduledef = [Strings,33,11,18]; ]
+    module Strings {
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 33; ]
+        <init> {
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 34; @position = 27; initialized = true; @symbol_vardef = [menu_label_Starb,34,27,43]; @symbol_type<0> = [ResourceId,34,47,57]; ]
+        var menu_label_Starb as ResourceId;
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 35; @position = 27; initialized = true; @symbol_vardef = [menu_label_Show,35,27,42]; @symbol_type<0> = [ResourceId,35,46,56]; ]
+        var menu_label_Show as ResourceId;
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 36; @position = 27; initialized = true; @symbol_vardef = [menu_label_DrawNWSE,36,27,46]; @symbol_type<0> = [ResourceId,36,50,60]; ]
+        var menu_label_DrawNWSE as ResourceId;
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 37; @position = 27; initialized = true; @symbol_vardef = [menu_label_DrawBoat,37,27,46]; @symbol_type<0> = [ResourceId,37,50,60]; ]
+        var menu_label_DrawBoat as ResourceId;
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 38; @position = 27; initialized = true; @symbol_vardef = [menu_label_Port,38,27,42]; @symbol_type<0> = [ResourceId,38,46,56]; ]
+        var menu_label_Port as ResourceId;
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 39; @position = 27; initialized = true; @symbol_vardef = [menu_label_DrawPolarCogPlot,39,27,54]; @symbol_type<0> = [ResourceId,39,58,68]; ]
+        var menu_label_DrawPolarCogPlot as ResourceId;
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 40; @position = 27; initialized = true; @symbol_vardef = [menu_label_Hide,40,27,42]; @symbol_type<0> = [ResourceId,40,46,56]; ]
+        var menu_label_Hide as ResourceId;
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 41; @position = 27; initialized = true; @symbol_vardef = [AppName,41,27,34]; @symbol_type<0> = [ResourceId,41,38,48]; ]
+        var AppName as ResourceId;
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 42; @position = 27; initialized = true; @symbol_vardef = [menu_label_Menu,42,27,42]; @symbol_type<0> = [ResourceId,42,46,56]; ]
+        var menu_label_Menu as ResourceId;
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 43; @position = 27; initialized = true; @symbol_vardef = [menu_label_Set_Direction,43,27,51]; @symbol_type<0> = [ResourceId,43,55,65]; ]
+        var menu_label_Set_Direction as ResourceId;
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 44; @position = 27; initialized = true; @symbol_vardef = [menu_label_Settings,44,27,46]; @symbol_type<0> = [ResourceId,44,50,60]; ]
+        var menu_label_Settings as ResourceId;
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 45; @position = 27; initialized = true; @symbol_vardef = [menu_label_DrawSpeedPlot,45,27,51]; @symbol_type<0> = [ResourceId,45,55,65]; ]
+        var menu_label_DrawSpeedPlot as ResourceId;
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 46; @position = 27; initialized = true; @symbol_vardef = [prompt,46,27,33]; @symbol_type<0> = [ResourceId,46,37,47]; ]
+        var prompt as ResourceId;
+    }
+    [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 49; @symbol_moduledef = [Styles,49,11,17]; ]
+    module Styles {
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 49; ]
+        <init> {
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 50; @symbol_moduledef = [prompt_font_enhanced_readability__body_with_title,50,15,64]; ]
+        module prompt_font_enhanced_readability__body_with_title {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 50; ]
+            <init> {
+[ "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen" 51 18 ]
+                symbol [ Graphics %tmp.16 51 34 42 ];
+                %tmp.16 = getm $.Toybox.Graphics;
+                symbol [ TEXT_JUSTIFY_CENTER %tmp.17 51 43 62 ];
+                %tmp.17 = getv %tmp.16 :TEXT_JUSTIFY_CENTER;
+                putv self :justification %tmp.17;
+[ "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen" 52 18 ]
+                symbol [ Graphics %tmp.18 52 25 33 ];
+                %tmp.18 = getm $.Toybox.Graphics;
+                symbol [ FONT_SMALL %tmp.19 52 34 44 ];
+                %tmp.19 = getv %tmp.18 :FONT_SMALL;
+                putv self :font %tmp.19;
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 51; @position = 18; @symbol_constdef = [justification,51,18,31]; ]
+            const justification;
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 52; @position = 18; @symbol_constdef = [font,52,18,22]; ]
+            const font;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 55; @symbol_moduledef = [system_size__menu_header,55,15,39]; ]
+        module system_size__menu_header {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 55; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 56; @position = 18; @symbol_constdef = [width,56,18,23]; @symbol_type<0> = [Number,56,27,33]; ]
+            const width as Number = 390;
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 57; @position = 18; @symbol_constdef = [height,57,18,24]; @symbol_type<0> = [Number,57,28,34]; ]
+            const height as Number = 90;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 60; @symbol_moduledef = [system_loc__hint_button_left_bottom,60,15,50]; ]
+        module system_loc__hint_button_left_bottom {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 60; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 61; @position = 18; @symbol_constdef = [exclude,61,18,25]; @symbol_type<0> = [Boolean,61,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 64; @symbol_moduledef = [prompt_font_enhanced_readability__body_no_title,64,15,62]; ]
+        module prompt_font_enhanced_readability__body_no_title {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 64; ]
+            <init> {
+[ "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen" 65 18 ]
+                symbol [ Graphics %tmp.20 65 34 42 ];
+                %tmp.20 = getm $.Toybox.Graphics;
+                symbol [ TEXT_JUSTIFY_CENTER %tmp.21 65 43 62 ];
+                %tmp.21 = getv %tmp.20 :TEXT_JUSTIFY_CENTER;
+                symbol [ Graphics %tmp.22 65 63 71 ];
+                %tmp.22 = getm $.Toybox.Graphics;
+                symbol [ TEXT_JUSTIFY_VCENTER %tmp.23 65 72 92 ];
+                %tmp.23 = getv %tmp.22 :TEXT_JUSTIFY_VCENTER;
+                %tmp.24 = bitor %tmp.21 %tmp.23;
+                putv self :justification %tmp.24;
+[ "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen" 66 18 ]
+                symbol [ Graphics %tmp.25 66 25 33 ];
+                %tmp.25 = getm $.Toybox.Graphics;
+                symbol [ FONT_SMALL %tmp.26 66 34 44 ];
+                %tmp.26 = getv %tmp.25 :FONT_SMALL;
+                putv self :font %tmp.26;
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 65; @position = 18; @symbol_constdef = [justification,65,18,31]; ]
+            const justification;
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 66; @position = 18; @symbol_constdef = [font,66,18,22]; ]
+            const font;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 69; @symbol_moduledef = [prompt_loc__body_no_title,69,15,40]; ]
+        module prompt_loc__body_no_title {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 69; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 70; @position = 18; @symbol_constdef = [x,70,18,19]; @symbol_type<0> = [Number,70,23,29]; ]
+            const x as Number = 39;
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 71; @position = 18; @symbol_constdef = [y,71,18,19]; @symbol_type<0> = [Number,71,23,29]; ]
+            const y as Number = 58;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 74; @symbol_moduledef = [system_icon_dark__about,74,15,38]; ]
+        module system_icon_dark__about {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 74; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 75; @position = 18; @symbol_constdef = [filename,75,18,26]; @symbol_type<0> = [String,75,30,36]; ]
+            const filename as String = "C:\\Users\\user\\AppData\\Roaming\\Garmin\\ConnectIQ\\Devices\\vivoactive6\\system_icon_dark__about.svg";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 76; @position = 18; @symbol_constdef = [compress,76,18,26]; @symbol_type<0> = [String,76,30,36]; ]
+            const compress as String = "true";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 77; @position = 18; @symbol_constdef = [dithering,77,18,27]; @symbol_type<0> = [String,77,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 78; @position = 18; @symbol_constdef = [automaticPalette,78,18,34]; @symbol_type<0> = [String,78,38,44]; ]
+            const automaticPalette as String = "true";
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 81; @symbol_moduledef = [system_icon_light__question,81,15,42]; ]
+        module system_icon_light__question {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 81; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 82; @position = 18; @symbol_constdef = [filename,82,18,26]; @symbol_type<0> = [String,82,30,36]; ]
+            const filename as String = "C:\\Users\\user\\AppData\\Roaming\\Garmin\\ConnectIQ\\Devices\\vivoactive6\\system_icon_light__question.svg";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 83; @position = 18; @symbol_constdef = [compress,83,18,26]; @symbol_type<0> = [String,83,30,36]; ]
+            const compress as String = "true";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 84; @position = 18; @symbol_constdef = [dithering,84,18,27]; @symbol_type<0> = [String,84,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 85; @position = 18; @symbol_constdef = [automaticPalette,85,18,34]; @symbol_type<0> = [String,85,38,44]; ]
+            const automaticPalette as String = "true";
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 88; @symbol_moduledef = [system_loc__hint_button_left_top,88,15,47]; ]
+        module system_loc__hint_button_left_top {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 88; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 89; @position = 18; @symbol_constdef = [exclude,89,18,25]; @symbol_type<0> = [Boolean,89,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 92; @symbol_moduledef = [prompt_font__title,92,15,33]; ]
+        module prompt_font__title {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 92; ]
+            <init> {
+[ "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen" 93 18 ]
+                symbol [ Graphics %tmp.27 93 34 42 ];
+                %tmp.27 = getm $.Toybox.Graphics;
+                symbol [ TEXT_JUSTIFY_CENTER %tmp.28 93 43 62 ];
+                %tmp.28 = getv %tmp.27 :TEXT_JUSTIFY_CENTER;
+                symbol [ Graphics %tmp.29 93 63 71 ];
+                %tmp.29 = getm $.Toybox.Graphics;
+                symbol [ TEXT_JUSTIFY_VCENTER %tmp.30 93 72 92 ];
+                %tmp.30 = getv %tmp.29 :TEXT_JUSTIFY_VCENTER;
+                %tmp.31 = bitor %tmp.28 %tmp.30;
+                putv self :justification %tmp.31;
+[ "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen" 94 18 ]
+                symbol [ Graphics %tmp.32 94 25 33 ];
+                %tmp.32 = getm $.Toybox.Graphics;
+                symbol [ FONT_XTINY %tmp.33 94 34 44 ];
+                %tmp.33 = getv %tmp.32 :FONT_XTINY;
+                putv self :font %tmp.33;
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 93; @position = 18; @symbol_constdef = [justification,93,18,31]; ]
+            const justification;
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 94; @position = 18; @symbol_constdef = [font,94,18,22]; ]
+            const font;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 97; @symbol_moduledef = [system_icon_dark__discard,97,15,40]; ]
+        module system_icon_dark__discard {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 97; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 98; @position = 18; @symbol_constdef = [filename,98,18,26]; @symbol_type<0> = [String,98,30,36]; ]
+            const filename as String = "C:\\Users\\user\\AppData\\Roaming\\Garmin\\ConnectIQ\\Devices\\vivoactive6\\system_icon_dark__discard.svg";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 99; @position = 18; @symbol_constdef = [compress,99,18,26]; @symbol_type<0> = [String,99,30,36]; ]
+            const compress as String = "true";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 100; @position = 18; @symbol_constdef = [dithering,100,18,27]; @symbol_type<0> = [String,100,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 101; @position = 18; @symbol_constdef = [automaticPalette,101,18,34]; @symbol_type<0> = [String,101,38,44]; ]
+            const automaticPalette as String = "true";
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 104; @symbol_moduledef = [system_size__menu_item,104,15,37]; ]
+        module system_size__menu_item {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 104; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 105; @position = 18; @symbol_constdef = [width,105,18,23]; @symbol_type<0> = [Number,105,27,33]; ]
+            const width as Number = 390;
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 106; @position = 18; @symbol_constdef = [height,106,18,24]; @symbol_type<0> = [Number,106,28,34]; ]
+            const height as Number = 100;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 109; @symbol_moduledef = [system_color_dark__text,109,15,38]; ]
+        module system_color_dark__text {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 109; ]
+            <init> {
+[ "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen" 111 18 ]
+                symbol [ Graphics %tmp.34 111 31 39 ];
+                %tmp.34 = getm $.Toybox.Graphics;
+                symbol [ COLOR_TRANSPARENT %tmp.35 111 40 57 ];
+                %tmp.35 = getv %tmp.34 :COLOR_TRANSPARENT;
+                putv self :background %tmp.35;
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 110; @position = 18; @symbol_constdef = [color,110,18,23]; @symbol_type<0> = [Number,110,27,33]; ]
+            const color as Number = 0xFFFFFF;
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 111; @position = 18; @symbol_constdef = [background,111,18,28]; ]
+            const background;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 114; @symbol_moduledef = [system_icon_destructive__discard,114,15,47]; ]
+        module system_icon_destructive__discard {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 114; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 115; @position = 18; @symbol_constdef = [filename,115,18,26]; @symbol_type<0> = [String,115,30,36]; ]
+            const filename as String = "C:\\Users\\user\\AppData\\Roaming\\Garmin\\ConnectIQ\\Devices\\vivoactive6\\system_icon_destructive__discard.svg";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 116; @position = 18; @symbol_constdef = [dithering,116,18,27]; @symbol_type<0> = [String,116,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 117; @position = 18; @symbol_constdef = [packingFormat,117,18,31]; @symbol_type<0> = [String,117,35,41]; ]
+            const packingFormat as String = "png";
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 120; @symbol_moduledef = [system_icon_dark__hint_action_menu,120,15,49]; ]
+        module system_icon_dark__hint_action_menu {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 120; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 121; @position = 18; @symbol_constdef = [exclude,121,18,25]; @symbol_type<0> = [Boolean,121,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 124; @symbol_moduledef = [prompt_size__title,124,15,33]; ]
+        module prompt_size__title {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 124; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 125; @position = 18; @symbol_constdef = [width,125,18,23]; @symbol_type<0> = [Number,125,27,33]; ]
+            const width as Number = 165;
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 126; @position = 18; @symbol_constdef = [height,126,18,24]; @symbol_type<0> = [Number,126,28,34]; ]
+            const height as Number = 70;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 129; @symbol_moduledef = [confirmation_font__body,129,15,38]; ]
+        module confirmation_font__body {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 129; ]
+            <init> {
+[ "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen" 130 18 ]
+                symbol [ Graphics %tmp.36 130 34 42 ];
+                %tmp.36 = getm $.Toybox.Graphics;
+                symbol [ TEXT_JUSTIFY_CENTER %tmp.37 130 43 62 ];
+                %tmp.37 = getv %tmp.36 :TEXT_JUSTIFY_CENTER;
+                symbol [ Graphics %tmp.38 130 63 71 ];
+                %tmp.38 = getm $.Toybox.Graphics;
+                symbol [ TEXT_JUSTIFY_VCENTER %tmp.39 130 72 92 ];
+                %tmp.39 = getv %tmp.38 :TEXT_JUSTIFY_VCENTER;
+                %tmp.40 = bitor %tmp.37 %tmp.39;
+                putv self :justification %tmp.40;
+[ "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen" 131 18 ]
+                symbol [ Graphics %tmp.41 131 25 33 ];
+                %tmp.41 = getm $.Toybox.Graphics;
+                symbol [ FONT_TINY %tmp.42 131 34 43 ];
+                %tmp.42 = getv %tmp.41 :FONT_TINY;
+                putv self :font %tmp.42;
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 130; @position = 18; @symbol_constdef = [justification,130,18,31]; ]
+            const justification;
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 131; @position = 18; @symbol_constdef = [font,131,18,22]; ]
+            const font;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 134; @symbol_moduledef = [system_color_dark__background,134,15,44]; ]
+        module system_color_dark__background {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 134; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 135; @position = 18; @symbol_constdef = [color,135,18,23]; @symbol_type<0> = [Number,135,27,33]; ]
+            const color as Number = 0x000000;
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 136; @position = 18; @symbol_constdef = [background,136,18,28]; @symbol_type<0> = [Number,136,32,38]; ]
+            const background as Number = 0x000000;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 139; @symbol_moduledef = [system_icon_destructive__hint_button_left_top,139,15,60]; ]
+        module system_icon_destructive__hint_button_left_top {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 139; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 140; @position = 18; @symbol_constdef = [exclude,140,18,25]; @symbol_type<0> = [Boolean,140,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 143; @symbol_moduledef = [system_size__launch_icon,143,15,39]; ]
+        module system_size__launch_icon {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 143; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 144; @position = 18; @symbol_constdef = [scaleX,144,18,24]; @symbol_type<0> = [Number,144,28,34]; ]
+            const scaleX as Number = 54;
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 145; @position = 18; @symbol_constdef = [scaleY,145,18,24]; @symbol_type<0> = [Number,145,28,34]; ]
+            const scaleY as Number = 54;
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 146; @position = 18; @symbol_constdef = [scaleRelativeTo,146,18,33]; @symbol_type<0> = [String,146,37,43]; ]
+            const scaleRelativeTo as String = "screen";
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 149; @symbol_moduledef = [confirmation_input__confirm,149,15,42]; ]
+        module confirmation_input__confirm {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 149; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 150; @position = 18; @symbol_constdef = [y1,150,18,20]; @symbol_type<0> = [Number,150,24,30]; ]
+            const y1 as Number = 297;
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 151; @position = 18; @symbol_constdef = [x1,151,18,20]; @symbol_type<0> = [Number,151,24,30]; ]
+            const x1 as Number = 72;
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 152; @position = 18; @symbol_constdef = [y2,152,18,20]; @symbol_type<0> = [Number,152,24,30]; ]
+            const y2 as Number = 390;
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 153; @position = 18; @symbol_constdef = [x2,153,18,20]; @symbol_type<0> = [Number,153,24,30]; ]
+            const x2 as Number = 318;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 156; @symbol_moduledef = [prompt_font__body_with_title,156,15,43]; ]
+        module prompt_font__body_with_title {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 156; ]
+            <init> {
+[ "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen" 157 18 ]
+                symbol [ Graphics %tmp.43 157 34 42 ];
+                %tmp.43 = getm $.Toybox.Graphics;
+                symbol [ TEXT_JUSTIFY_CENTER %tmp.44 157 43 62 ];
+                %tmp.44 = getv %tmp.43 :TEXT_JUSTIFY_CENTER;
+                putv self :justification %tmp.44;
+[ "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen" 158 18 ]
+                symbol [ Graphics %tmp.45 158 25 33 ];
+                %tmp.45 = getm $.Toybox.Graphics;
+                symbol [ FONT_TINY %tmp.46 158 34 43 ];
+                %tmp.46 = getv %tmp.45 :FONT_TINY;
+                putv self :font %tmp.46;
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 157; @position = 18; @symbol_constdef = [justification,157,18,31]; ]
+            const justification;
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 158; @position = 18; @symbol_constdef = [font,158,18,22]; ]
+            const font;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 161; @symbol_moduledef = [confirmation_loc__body,161,15,37]; ]
+        module confirmation_loc__body {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 161; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 162; @position = 18; @symbol_constdef = [x,162,18,19]; @symbol_type<0> = [Number,162,23,29]; ]
+            const x as Number = 80;
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 163; @position = 18; @symbol_constdef = [y,163,18,19]; @symbol_type<0> = [Number,163,23,29]; ]
+            const y as Number = 78;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 166; @symbol_moduledef = [system_icon_destructive__hint_button_left_bottom,166,15,63]; ]
+        module system_icon_destructive__hint_button_left_bottom {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 166; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 167; @position = 18; @symbol_constdef = [exclude,167,18,25]; @symbol_type<0> = [Boolean,167,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 170; @symbol_moduledef = [prompt_color_dark__background,170,15,44]; ]
+        module prompt_color_dark__background {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 170; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 171; @position = 18; @symbol_constdef = [color,171,18,23]; @symbol_type<0> = [Number,171,27,33]; ]
+            const color as Number = 0x000000;
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 172; @position = 18; @symbol_constdef = [background,172,18,28]; @symbol_type<0> = [Number,172,32,38]; ]
+            const background as Number = 0x000000;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 175; @symbol_moduledef = [system_icon_destructive__hint_action_menu,175,15,56]; ]
+        module system_icon_destructive__hint_action_menu {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 175; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 176; @position = 18; @symbol_constdef = [exclude,176,18,25]; @symbol_type<0> = [Boolean,176,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 179; @symbol_moduledef = [system_loc__hint_action_menu,179,15,43]; ]
+        module system_loc__hint_action_menu {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 179; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 180; @position = 18; @symbol_constdef = [exclude,180,18,25]; @symbol_type<0> = [Boolean,180,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 183; @symbol_moduledef = [confirmation_icon__hint_confirm,183,15,46]; ]
+        module confirmation_icon__hint_confirm {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 183; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 184; @position = 18; @symbol_constdef = [filename,184,18,26]; @symbol_type<0> = [String,184,30,36]; ]
+            const filename as String = "C:\\Users\\user\\AppData\\Roaming\\Garmin\\ConnectIQ\\Devices\\vivoactive6\\confirmation_icon__hint_completion.svg";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 185; @position = 18; @symbol_constdef = [dithering,185,18,27]; @symbol_type<0> = [String,185,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 186; @position = 18; @symbol_constdef = [packingFormat,186,18,31]; @symbol_type<0> = [String,186,35,41]; ]
+            const packingFormat as String = "png";
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 189; @symbol_moduledef = [system_loc__hint_button_left_middle,189,15,50]; ]
+        module system_loc__hint_button_left_middle {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 189; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 190; @position = 18; @symbol_constdef = [exclude,190,18,25]; @symbol_type<0> = [Boolean,190,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 193; @symbol_moduledef = [prompt_size__body_no_title,193,15,41]; ]
+        module prompt_size__body_no_title {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 193; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 194; @position = 18; @symbol_constdef = [width,194,18,23]; @symbol_type<0> = [Number,194,27,33]; ]
+            const width as Number = 312;
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 195; @position = 18; @symbol_constdef = [height,195,18,24]; @symbol_type<0> = [Number,195,28,34]; ]
+            const height as Number = 253;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 198; @symbol_moduledef = [system_icon_light__hint_button_left_top,198,15,54]; ]
+        module system_icon_light__hint_button_left_top {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 198; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 199; @position = 18; @symbol_constdef = [exclude,199,18,25]; @symbol_type<0> = [Boolean,199,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 202; @symbol_moduledef = [prompt_color_light__background,202,15,45]; ]
+        module prompt_color_light__background {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 202; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 203; @position = 18; @symbol_constdef = [color,203,18,23]; @symbol_type<0> = [Number,203,27,33]; ]
+            const color as Number = 0x000000;
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 204; @position = 18; @symbol_constdef = [background,204,18,28]; @symbol_type<0> = [Number,204,32,38]; ]
+            const background as Number = 0x000000;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 207; @symbol_moduledef = [confirmation_input__delete,207,15,41]; ]
+        module confirmation_input__delete {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 207; ]
+            <init> {
+[ "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen" 208 18 ]
+                symbol [ WatchUi %tmp.47 208 27 34 ];
+                %tmp.47 = getm $.Toybox.WatchUi;
+                symbol [ KEY_ENTER %tmp.48 208 35 44 ];
+                %tmp.48 = getv %tmp.47 :KEY_ENTER;
+                putv self :button %tmp.48;
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 208; @position = 18; @symbol_constdef = [button,208,18,24]; ]
+            const button;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 211; @symbol_moduledef = [system_icon_dark__hint_button_left_top,211,15,53]; ]
+        module system_icon_dark__hint_button_left_top {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 211; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 212; @position = 18; @symbol_constdef = [exclude,212,18,25]; @symbol_type<0> = [Boolean,212,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 215; @symbol_moduledef = [system_input__action_menu,215,15,40]; ]
+        module system_input__action_menu {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 215; ]
+            <init> {
+[ "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen" 216 18 ]
+                symbol [ WatchUi %tmp.49 216 27 34 ];
+                %tmp.49 = getm $.Toybox.WatchUi;
+                symbol [ KEY_ACTION_MENU %tmp.50 216 35 50 ];
+                %tmp.50 = getv %tmp.49 :KEY_ACTION_MENU;
+                putv self :button %tmp.50;
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 216; @position = 18; @symbol_constdef = [button,216,18,24]; ]
+            const button;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 219; @symbol_moduledef = [system_icon_light__save,219,15,38]; ]
+        module system_icon_light__save {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 219; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 220; @position = 18; @symbol_constdef = [filename,220,18,26]; @symbol_type<0> = [String,220,30,36]; ]
+            const filename as String = "C:\\Users\\user\\AppData\\Roaming\\Garmin\\ConnectIQ\\Devices\\vivoactive6\\system_icon_light__save.svg";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 221; @position = 18; @symbol_constdef = [compress,221,18,26]; @symbol_type<0> = [String,221,30,36]; ]
+            const compress as String = "true";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 222; @position = 18; @symbol_constdef = [dithering,222,18,27]; @symbol_type<0> = [String,222,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 223; @position = 18; @symbol_constdef = [automaticPalette,223,18,34]; @symbol_type<0> = [String,223,38,44]; ]
+            const automaticPalette as String = "true";
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 226; @symbol_moduledef = [prompt_color_light__body,226,15,39]; ]
+        module prompt_color_light__body {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 226; ]
+            <init> {
+[ "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen" 228 18 ]
+                symbol [ Graphics %tmp.51 228 31 39 ];
+                %tmp.51 = getm $.Toybox.Graphics;
+                symbol [ COLOR_TRANSPARENT %tmp.52 228 40 57 ];
+                %tmp.52 = getv %tmp.51 :COLOR_TRANSPARENT;
+                putv self :background %tmp.52;
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 227; @position = 18; @symbol_constdef = [color,227,18,23]; @symbol_type<0> = [Number,227,27,33]; ]
+            const color as Number = 0xFFFFFF;
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 228; @position = 18; @symbol_constdef = [background,228,18,28]; ]
+            const background;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 231; @symbol_moduledef = [system_loc__subwindow,231,15,36]; ]
+        module system_loc__subwindow {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 231; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 232; @position = 18; @symbol_constdef = [exclude,232,18,25]; @symbol_type<0> = [Boolean,232,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 235; @symbol_moduledef = [system_icon_light__warning,235,15,41]; ]
+        module system_icon_light__warning {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 235; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 236; @position = 18; @symbol_constdef = [filename,236,18,26]; @symbol_type<0> = [String,236,30,36]; ]
+            const filename as String = "C:\\Users\\user\\AppData\\Roaming\\Garmin\\ConnectIQ\\Devices\\vivoactive6\\system_icon_light__warning.svg";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 237; @position = 18; @symbol_constdef = [compress,237,18,26]; @symbol_type<0> = [String,237,30,36]; ]
+            const compress as String = "true";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 238; @position = 18; @symbol_constdef = [dithering,238,18,27]; @symbol_type<0> = [String,238,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 239; @position = 18; @symbol_constdef = [automaticPalette,239,18,34]; @symbol_type<0> = [String,239,38,44]; ]
+            const automaticPalette as String = "true";
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 242; @symbol_moduledef = [confirmation_color_light__body,242,15,45]; ]
+        module confirmation_color_light__body {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 242; ]
+            <init> {
+[ "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen" 244 18 ]
+                symbol [ Graphics %tmp.53 244 31 39 ];
+                %tmp.53 = getm $.Toybox.Graphics;
+                symbol [ COLOR_TRANSPARENT %tmp.54 244 40 57 ];
+                %tmp.54 = getv %tmp.53 :COLOR_TRANSPARENT;
+                putv self :background %tmp.54;
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 243; @position = 18; @symbol_constdef = [color,243,18,23]; @symbol_type<0> = [Number,243,27,33]; ]
+            const color as Number = 0xFFFFFF;
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 244; @position = 18; @symbol_constdef = [background,244,18,28]; ]
+            const background;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 247; @symbol_moduledef = [confirmation_icon_light__hint_keep,247,15,49]; ]
+        module confirmation_icon_light__hint_keep {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 247; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 248; @position = 18; @symbol_constdef = [filename,248,18,26]; @symbol_type<0> = [String,248,30,36]; ]
+            const filename as String = "C:\\Users\\user\\AppData\\Roaming\\Garmin\\ConnectIQ\\Devices\\vivoactive6\\confirmation_icon__hint_keep.svg";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 249; @position = 18; @symbol_constdef = [dithering,249,18,27]; @symbol_type<0> = [String,249,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 250; @position = 18; @symbol_constdef = [packingFormat,250,18,31]; @symbol_type<0> = [String,250,35,41]; ]
+            const packingFormat as String = "png";
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 253; @symbol_moduledef = [activity_color_light__background,253,15,47]; ]
+        module activity_color_light__background {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 253; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 254; @position = 18; @symbol_constdef = [color,254,18,23]; @symbol_type<0> = [Number,254,27,33]; ]
+            const color as Number = 0x000000;
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 255; @position = 18; @symbol_constdef = [background,255,18,28]; @symbol_type<0> = [Number,255,32,38]; ]
+            const background as Number = 0x000000;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 258; @symbol_moduledef = [system_icon_positive__hint_button_right_top,258,15,58]; ]
+        module system_icon_positive__hint_button_right_top {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 258; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 259; @position = 18; @symbol_constdef = [filename,259,18,26]; @symbol_type<0> = [String,259,30,36]; ]
+            const filename as String = "C:\\Users\\user\\AppData\\Roaming\\Garmin\\ConnectIQ\\Devices\\vivoactive6\\system_icon_positive__hint_button_right_top.svg";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 260; @position = 18; @symbol_constdef = [dithering,260,18,27]; @symbol_type<0> = [String,260,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 261; @position = 18; @symbol_constdef = [packingFormat,261,18,31]; @symbol_type<0> = [String,261,35,41]; ]
+            const packingFormat as String = "png";
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 264; @symbol_moduledef = [system_size__screen,264,15,34]; ]
+        module system_size__screen {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 264; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 265; @position = 18; @symbol_constdef = [width,265,18,23]; @symbol_type<0> = [Number,265,27,33]; ]
+            const width as Number = 390;
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 266; @position = 18; @symbol_constdef = [height,266,18,24]; @symbol_type<0> = [Number,266,28,34]; ]
+            const height as Number = 390;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 269; @symbol_moduledef = [system_icon_destructive__hint_button_right_bottom,269,15,64]; ]
+        module system_icon_destructive__hint_button_right_bottom {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 269; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 270; @position = 18; @symbol_constdef = [filename,270,18,26]; @symbol_type<0> = [String,270,30,36]; ]
+            const filename as String = "C:\\Users\\user\\AppData\\Roaming\\Garmin\\ConnectIQ\\Devices\\vivoactive6\\system_icon_light__hint_button_right_bottom.svg";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 271; @position = 18; @symbol_constdef = [dithering,271,18,27]; @symbol_type<0> = [String,271,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 272; @position = 18; @symbol_constdef = [packingFormat,272,18,31]; @symbol_type<0> = [String,272,35,41]; ]
+            const packingFormat as String = "png";
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 275; @symbol_moduledef = [system_color_light__background,275,15,45]; ]
+        module system_color_light__background {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 275; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 276; @position = 18; @symbol_constdef = [color,276,18,23]; @symbol_type<0> = [Number,276,27,33]; ]
+            const color as Number = 0x000000;
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 277; @position = 18; @symbol_constdef = [background,277,18,28]; @symbol_type<0> = [Number,277,32,38]; ]
+            const background as Number = 0x000000;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 280; @symbol_moduledef = [system_icon_destructive__hint_button_right_top,280,15,61]; ]
+        module system_icon_destructive__hint_button_right_top {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 280; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 281; @position = 18; @symbol_constdef = [filename,281,18,26]; @symbol_type<0> = [String,281,30,36]; ]
+            const filename as String = "C:\\Users\\user\\AppData\\Roaming\\Garmin\\ConnectIQ\\Devices\\vivoactive6\\system_icon_destructive__hint_button_right_top.svg";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 282; @position = 18; @symbol_constdef = [dithering,282,18,27]; @symbol_type<0> = [String,282,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 283; @position = 18; @symbol_constdef = [packingFormat,283,18,31]; @symbol_type<0> = [String,283,35,41]; ]
+            const packingFormat as String = "png";
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 286; @symbol_moduledef = [confirmation_loc__hint_confirm,286,15,45]; ]
+        module confirmation_loc__hint_confirm {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 286; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 287; @position = 18; @symbol_constdef = [x,287,18,19]; @symbol_type<0> = [Number,287,23,29]; ]
+            const x as Number = 195;
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 288; @position = 18; @symbol_constdef = [horizontalJustification,288,18,41]; @symbol_type<0> = [String,288,45,51]; ]
+            const horizontalJustification as String = "center";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 289; @position = 18; @symbol_constdef = [y,289,18,19]; @symbol_type<0> = [Number,289,23,29]; ]
+            const y as Number = 147;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 292; @symbol_moduledef = [activity_color_dark__text,292,15,40]; ]
+        module activity_color_dark__text {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 292; ]
+            <init> {
+[ "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen" 294 18 ]
+                symbol [ Graphics %tmp.55 294 31 39 ];
+                %tmp.55 = getm $.Toybox.Graphics;
+                symbol [ COLOR_TRANSPARENT %tmp.56 294 40 57 ];
+                %tmp.56 = getv %tmp.55 :COLOR_TRANSPARENT;
+                putv self :background %tmp.56;
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 293; @position = 18; @symbol_constdef = [color,293,18,23]; @symbol_type<0> = [Number,293,27,33]; ]
+            const color as Number = 0xFFFFFF;
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 294; @position = 18; @symbol_constdef = [background,294,18,28]; ]
+            const background;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 297; @symbol_moduledef = [confirmation_input__keep,297,15,39]; ]
+        module confirmation_input__keep {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 297; ]
+            <init> {
+[ "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen" 298 18 ]
+                symbol [ WatchUi %tmp.57 298 27 34 ];
+                %tmp.57 = getm $.Toybox.WatchUi;
+                symbol [ KEY_ESC %tmp.58 298 35 42 ];
+                %tmp.58 = getv %tmp.57 :KEY_ESC;
+                putv self :button %tmp.58;
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 298; @position = 18; @symbol_constdef = [button,298,18,24]; ]
+            const button;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 301; @symbol_moduledef = [prompt_loc__body_with_title,301,15,42]; ]
+        module prompt_loc__body_with_title {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 301; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 302; @position = 18; @symbol_constdef = [x,302,18,19]; @symbol_type<0> = [Number,302,23,29]; ]
+            const x as Number = 39;
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 303; @position = 18; @symbol_constdef = [y,303,18,19]; @symbol_type<0> = [Number,303,23,29]; ]
+            const y as Number = 98;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 306; @symbol_moduledef = [system_icon_dark__search,306,15,39]; ]
+        module system_icon_dark__search {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 306; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 307; @position = 18; @symbol_constdef = [filename,307,18,26]; @symbol_type<0> = [String,307,30,36]; ]
+            const filename as String = "C:\\Users\\user\\AppData\\Roaming\\Garmin\\ConnectIQ\\Devices\\vivoactive6\\system_icon_dark__search.svg";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 308; @position = 18; @symbol_constdef = [compress,308,18,26]; @symbol_type<0> = [String,308,30,36]; ]
+            const compress as String = "true";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 309; @position = 18; @symbol_constdef = [dithering,309,18,27]; @symbol_type<0> = [String,309,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 310; @position = 18; @symbol_constdef = [automaticPalette,310,18,34]; @symbol_type<0> = [String,310,38,44]; ]
+            const automaticPalette as String = "true";
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 313; @symbol_moduledef = [activity_color_light__text,313,15,41]; ]
+        module activity_color_light__text {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 313; ]
+            <init> {
+[ "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen" 315 18 ]
+                symbol [ Graphics %tmp.59 315 31 39 ];
+                %tmp.59 = getm $.Toybox.Graphics;
+                symbol [ COLOR_TRANSPARENT %tmp.60 315 40 57 ];
+                %tmp.60 = getv %tmp.59 :COLOR_TRANSPARENT;
+                putv self :background %tmp.60;
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 314; @position = 18; @symbol_constdef = [color,314,18,23]; @symbol_type<0> = [Number,314,27,33]; ]
+            const color as Number = 0xFFFFFF;
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 315; @position = 18; @symbol_constdef = [background,315,18,28]; ]
+            const background;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 318; @symbol_moduledef = [confirmation_icon__hint_keep,318,15,43]; ]
+        module confirmation_icon__hint_keep {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 318; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 319; @position = 18; @symbol_constdef = [filename,319,18,26]; @symbol_type<0> = [String,319,30,36]; ]
+            const filename as String = "C:\\Users\\user\\AppData\\Roaming\\Garmin\\ConnectIQ\\Devices\\vivoactive6\\confirmation_icon__hint_keep.svg";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 320; @position = 18; @symbol_constdef = [dithering,320,18,27]; @symbol_type<0> = [String,320,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 321; @position = 18; @symbol_constdef = [packingFormat,321,18,31]; @symbol_type<0> = [String,321,35,41]; ]
+            const packingFormat as String = "png";
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 324; @symbol_moduledef = [system_icon_dark__save,324,15,37]; ]
+        module system_icon_dark__save {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 324; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 325; @position = 18; @symbol_constdef = [filename,325,18,26]; @symbol_type<0> = [String,325,30,36]; ]
+            const filename as String = "C:\\Users\\user\\AppData\\Roaming\\Garmin\\ConnectIQ\\Devices\\vivoactive6\\system_icon_dark__save.svg";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 326; @position = 18; @symbol_constdef = [compress,326,18,26]; @symbol_type<0> = [String,326,30,36]; ]
+            const compress as String = "true";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 327; @position = 18; @symbol_constdef = [dithering,327,18,27]; @symbol_type<0> = [String,327,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 328; @position = 18; @symbol_constdef = [automaticPalette,328,18,34]; @symbol_type<0> = [String,328,38,44]; ]
+            const automaticPalette as String = "true";
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 331; @symbol_moduledef = [system_icon_destructive__hint_button_left_middle,331,15,63]; ]
+        module system_icon_destructive__hint_button_left_middle {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 331; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 332; @position = 18; @symbol_constdef = [exclude,332,18,25]; @symbol_type<0> = [Boolean,332,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 335; @symbol_moduledef = [system_icon_light__search,335,15,40]; ]
+        module system_icon_light__search {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 335; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 336; @position = 18; @symbol_constdef = [filename,336,18,26]; @symbol_type<0> = [String,336,30,36]; ]
+            const filename as String = "C:\\Users\\user\\AppData\\Roaming\\Garmin\\ConnectIQ\\Devices\\vivoactive6\\system_icon_light__search.svg";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 337; @position = 18; @symbol_constdef = [compress,337,18,26]; @symbol_type<0> = [String,337,30,36]; ]
+            const compress as String = "true";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 338; @position = 18; @symbol_constdef = [dithering,338,18,27]; @symbol_type<0> = [String,338,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 339; @position = 18; @symbol_constdef = [automaticPalette,339,18,34]; @symbol_type<0> = [String,339,38,44]; ]
+            const automaticPalette as String = "true";
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 342; @symbol_moduledef = [system_icon_dark__hint_button_left_bottom,342,15,56]; ]
+        module system_icon_dark__hint_button_left_bottom {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 342; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 343; @position = 18; @symbol_constdef = [exclude,343,18,25]; @symbol_type<0> = [Boolean,343,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 346; @symbol_moduledef = [system_icon_positive__hint_button_left_top,346,15,57]; ]
+        module system_icon_positive__hint_button_left_top {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 346; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 347; @position = 18; @symbol_constdef = [exclude,347,18,25]; @symbol_type<0> = [Boolean,347,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 350; @symbol_moduledef = [system_loc__hint_button_right_bottom,350,15,51]; ]
+        module system_loc__hint_button_right_bottom {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 350; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 351; @position = 18; @symbol_constdef = [x,351,18,19]; @symbol_type<0> = [Number,351,23,29]; ]
+            const x as Number = 322;
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 352; @position = 18; @symbol_constdef = [y,352,18,19]; @symbol_type<0> = [Number,352,23,29]; ]
+            const y as Number = 258;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 355; @symbol_moduledef = [confirmation_icon_dark__hint_reject,355,15,50]; ]
+        module confirmation_icon_dark__hint_reject {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 355; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 356; @position = 18; @symbol_constdef = [filename,356,18,26]; @symbol_type<0> = [String,356,30,36]; ]
+            const filename as String = "C:\\Users\\user\\AppData\\Roaming\\Garmin\\ConnectIQ\\Devices\\vivoactive6\\confirmation_icon__hint_reject.svg";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 357; @position = 18; @symbol_constdef = [dithering,357,18,27]; @symbol_type<0> = [String,357,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 358; @position = 18; @symbol_constdef = [packingFormat,358,18,31]; @symbol_type<0> = [String,358,35,41]; ]
+            const packingFormat as String = "png";
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 361; @symbol_moduledef = [confirmation_color_dark__body,361,15,44]; ]
+        module confirmation_color_dark__body {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 361; ]
+            <init> {
+[ "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen" 363 18 ]
+                symbol [ Graphics %tmp.61 363 31 39 ];
+                %tmp.61 = getm $.Toybox.Graphics;
+                symbol [ COLOR_TRANSPARENT %tmp.62 363 40 57 ];
+                %tmp.62 = getv %tmp.61 :COLOR_TRANSPARENT;
+                putv self :background %tmp.62;
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 362; @position = 18; @symbol_constdef = [color,362,18,23]; @symbol_type<0> = [Number,362,27,33]; ]
+            const color as Number = 0xFFFFFF;
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 363; @position = 18; @symbol_constdef = [background,363,18,28]; ]
+            const background;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 366; @symbol_moduledef = [confirmation_icon_light__hint_confirm,366,15,52]; ]
+        module confirmation_icon_light__hint_confirm {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 366; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 367; @position = 18; @symbol_constdef = [filename,367,18,26]; @symbol_type<0> = [String,367,30,36]; ]
+            const filename as String = "C:\\Users\\user\\AppData\\Roaming\\Garmin\\ConnectIQ\\Devices\\vivoactive6\\confirmation_icon__hint_completion.svg";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 368; @position = 18; @symbol_constdef = [dithering,368,18,27]; @symbol_type<0> = [String,368,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 369; @position = 18; @symbol_constdef = [packingFormat,369,18,31]; @symbol_type<0> = [String,369,35,41]; ]
+            const packingFormat as String = "png";
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 372; @symbol_moduledef = [prompt_color_dark__title,372,15,39]; ]
+        module prompt_color_dark__title {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 372; ]
+            <init> {
+[ "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen" 374 18 ]
+                symbol [ Graphics %tmp.63 374 31 39 ];
+                %tmp.63 = getm $.Toybox.Graphics;
+                symbol [ COLOR_TRANSPARENT %tmp.64 374 40 57 ];
+                %tmp.64 = getv %tmp.63 :COLOR_TRANSPARENT;
+                putv self :background %tmp.64;
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 373; @position = 18; @symbol_constdef = [color,373,18,23]; @symbol_type<0> = [Number,373,27,33]; ]
+            const color as Number = 0xB3B3B3;
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 374; @position = 18; @symbol_constdef = [background,374,18,28]; ]
+            const background;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 377; @symbol_moduledef = [system_icon_destructive__cancel,377,15,46]; ]
+        module system_icon_destructive__cancel {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 377; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 378; @position = 18; @symbol_constdef = [filename,378,18,26]; @symbol_type<0> = [String,378,30,36]; ]
+            const filename as String = "C:\\Users\\user\\AppData\\Roaming\\Garmin\\ConnectIQ\\Devices\\vivoactive6\\system_icon_destructive__cancel.svg";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 379; @position = 18; @symbol_constdef = [dithering,379,18,27]; @symbol_type<0> = [String,379,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 380; @position = 18; @symbol_constdef = [packingFormat,380,18,31]; @symbol_type<0> = [String,380,35,41]; ]
+            const packingFormat as String = "png";
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 383; @symbol_moduledef = [system_icon_light__hint_button_right_bottom,383,15,58]; ]
+        module system_icon_light__hint_button_right_bottom {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 383; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 384; @position = 18; @symbol_constdef = [filename,384,18,26]; @symbol_type<0> = [String,384,30,36]; ]
+            const filename as String = "C:\\Users\\user\\AppData\\Roaming\\Garmin\\ConnectIQ\\Devices\\vivoactive6\\system_icon_light__hint_button_right_bottom.svg";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 385; @position = 18; @symbol_constdef = [dithering,385,18,27]; @symbol_type<0> = [String,385,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 386; @position = 18; @symbol_constdef = [packingFormat,386,18,31]; @symbol_type<0> = [String,386,35,41]; ]
+            const packingFormat as String = "png";
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 389; @symbol_moduledef = [prompt_loc__title,389,15,32]; ]
+        module prompt_loc__title {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 389; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 390; @position = 18; @symbol_constdef = [x,390,18,19]; @symbol_type<0> = [Number,390,23,29]; ]
+            const x as Number = 113;
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 391; @position = 18; @symbol_constdef = [y,391,18,19]; @symbol_type<0> = [Number,391,23,29]; ]
+            const y as Number = 19;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 394; @symbol_moduledef = [confirmation_font_enhanced_readability__body,394,15,59]; ]
+        module confirmation_font_enhanced_readability__body {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 394; ]
+            <init> {
+[ "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen" 395 18 ]
+                symbol [ Graphics %tmp.65 395 34 42 ];
+                %tmp.65 = getm $.Toybox.Graphics;
+                symbol [ TEXT_JUSTIFY_CENTER %tmp.66 395 43 62 ];
+                %tmp.66 = getv %tmp.65 :TEXT_JUSTIFY_CENTER;
+                symbol [ Graphics %tmp.67 395 63 71 ];
+                %tmp.67 = getm $.Toybox.Graphics;
+                symbol [ TEXT_JUSTIFY_VCENTER %tmp.68 395 72 92 ];
+                %tmp.68 = getv %tmp.67 :TEXT_JUSTIFY_VCENTER;
+                %tmp.69 = bitor %tmp.66 %tmp.68;
+                putv self :justification %tmp.69;
+[ "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen" 396 18 ]
+                symbol [ Graphics %tmp.70 396 25 33 ];
+                %tmp.70 = getm $.Toybox.Graphics;
+                symbol [ FONT_SMALL %tmp.71 396 34 44 ];
+                %tmp.71 = getv %tmp.70 :FONT_SMALL;
+                putv self :font %tmp.71;
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 395; @position = 18; @symbol_constdef = [justification,395,18,31]; ]
+            const justification;
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 396; @position = 18; @symbol_constdef = [font,396,18,22]; ]
+            const font;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 399; @symbol_moduledef = [prompt_color_light__title,399,15,40]; ]
+        module prompt_color_light__title {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 399; ]
+            <init> {
+[ "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen" 401 18 ]
+                symbol [ Graphics %tmp.72 401 31 39 ];
+                %tmp.72 = getm $.Toybox.Graphics;
+                symbol [ COLOR_TRANSPARENT %tmp.73 401 40 57 ];
+                %tmp.73 = getv %tmp.72 :COLOR_TRANSPARENT;
+                putv self :background %tmp.73;
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 400; @position = 18; @symbol_constdef = [color,400,18,23]; @symbol_type<0> = [Number,400,27,33]; ]
+            const color as Number = 0xB3B3B3;
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 401; @position = 18; @symbol_constdef = [background,401,18,28]; ]
+            const background;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 404; @symbol_moduledef = [system_icon_dark__hint_button_right_top,404,15,54]; ]
+        module system_icon_dark__hint_button_right_top {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 404; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 405; @position = 18; @symbol_constdef = [filename,405,18,26]; @symbol_type<0> = [String,405,30,36]; ]
+            const filename as String = "C:\\Users\\user\\AppData\\Roaming\\Garmin\\ConnectIQ\\Devices\\vivoactive6\\system_icon_dark__hint_button_right_top.svg";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 406; @position = 18; @symbol_constdef = [dithering,406,18,27]; @symbol_type<0> = [String,406,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 407; @position = 18; @symbol_constdef = [packingFormat,407,18,31]; @symbol_type<0> = [String,407,35,41]; ]
+            const packingFormat as String = "png";
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 410; @symbol_moduledef = [system_icon_dark__hint_button_left_middle,410,15,56]; ]
+        module system_icon_dark__hint_button_left_middle {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 410; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 411; @position = 18; @symbol_constdef = [exclude,411,18,25]; @symbol_type<0> = [Boolean,411,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 414; @symbol_moduledef = [confirmation_icon_dark__hint_keep,414,15,48]; ]
+        module confirmation_icon_dark__hint_keep {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 414; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 415; @position = 18; @symbol_constdef = [filename,415,18,26]; @symbol_type<0> = [String,415,30,36]; ]
+            const filename as String = "C:\\Users\\user\\AppData\\Roaming\\Garmin\\ConnectIQ\\Devices\\vivoactive6\\confirmation_icon__hint_keep.svg";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 416; @position = 18; @symbol_constdef = [dithering,416,18,27]; @symbol_type<0> = [String,416,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 417; @position = 18; @symbol_constdef = [packingFormat,417,18,31]; @symbol_type<0> = [String,417,35,41]; ]
+            const packingFormat as String = "png";
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 420; @symbol_moduledef = [system_icon_light__cancel,420,15,40]; ]
+        module system_icon_light__cancel {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 420; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 421; @position = 18; @symbol_constdef = [filename,421,18,26]; @symbol_type<0> = [String,421,30,36]; ]
+            const filename as String = "C:\\Users\\user\\AppData\\Roaming\\Garmin\\ConnectIQ\\Devices\\vivoactive6\\system_icon_light__cancel.svg";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 422; @position = 18; @symbol_constdef = [compress,422,18,26]; @symbol_type<0> = [String,422,30,36]; ]
+            const compress as String = "true";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 423; @position = 18; @symbol_constdef = [dithering,423,18,27]; @symbol_type<0> = [String,423,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 424; @position = 18; @symbol_constdef = [automaticPalette,424,18,34]; @symbol_type<0> = [String,424,38,44]; ]
+            const automaticPalette as String = "true";
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 427; @symbol_moduledef = [confirmation_icon_light__hint_reject,427,15,51]; ]
+        module confirmation_icon_light__hint_reject {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 427; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 428; @position = 18; @symbol_constdef = [filename,428,18,26]; @symbol_type<0> = [String,428,30,36]; ]
+            const filename as String = "C:\\Users\\user\\AppData\\Roaming\\Garmin\\ConnectIQ\\Devices\\vivoactive6\\confirmation_icon__hint_reject.svg";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 429; @position = 18; @symbol_constdef = [dithering,429,18,27]; @symbol_type<0> = [String,429,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 430; @position = 18; @symbol_constdef = [packingFormat,430,18,31]; @symbol_type<0> = [String,430,35,41]; ]
+            const packingFormat as String = "png";
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 433; @symbol_moduledef = [system_icon_light__about,433,15,39]; ]
+        module system_icon_light__about {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 433; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 434; @position = 18; @symbol_constdef = [filename,434,18,26]; @symbol_type<0> = [String,434,30,36]; ]
+            const filename as String = "C:\\Users\\user\\AppData\\Roaming\\Garmin\\ConnectIQ\\Devices\\vivoactive6\\system_icon_light__about.svg";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 435; @position = 18; @symbol_constdef = [compress,435,18,26]; @symbol_type<0> = [String,435,30,36]; ]
+            const compress as String = "true";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 436; @position = 18; @symbol_constdef = [dithering,436,18,27]; @symbol_type<0> = [String,436,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 437; @position = 18; @symbol_constdef = [automaticPalette,437,18,34]; @symbol_type<0> = [String,437,38,44]; ]
+            const automaticPalette as String = "true";
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 440; @symbol_moduledef = [system_size__toast_icon,440,15,38]; ]
+        module system_size__toast_icon {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 440; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 441; @position = 18; @symbol_constdef = [scaleX,441,18,24]; @symbol_type<0> = [Number,441,28,34]; ]
+            const scaleX as Number = 40;
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 442; @position = 18; @symbol_constdef = [scaleY,442,18,24]; @symbol_type<0> = [Number,442,28,34]; ]
+            const scaleY as Number = 40;
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 443; @position = 18; @symbol_constdef = [scaleRelativeTo,443,18,33]; @symbol_type<0> = [String,443,37,43]; ]
+            const scaleRelativeTo as String = "screen";
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 446; @symbol_moduledef = [system_icon_dark__hint_button_right_middle,446,15,57]; ]
+        module system_icon_dark__hint_button_right_middle {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 446; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 447; @position = 18; @symbol_constdef = [exclude,447,18,25]; @symbol_type<0> = [Boolean,447,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 450; @symbol_moduledef = [confirmation_icon__hint_reject,450,15,45]; ]
+        module confirmation_icon__hint_reject {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 450; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 451; @position = 18; @symbol_constdef = [filename,451,18,26]; @symbol_type<0> = [String,451,30,36]; ]
+            const filename as String = "C:\\Users\\user\\AppData\\Roaming\\Garmin\\ConnectIQ\\Devices\\vivoactive6\\confirmation_icon__hint_reject.svg";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 452; @position = 18; @symbol_constdef = [dithering,452,18,27]; @symbol_type<0> = [String,452,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 453; @position = 18; @symbol_constdef = [packingFormat,453,18,31]; @symbol_type<0> = [String,453,35,41]; ]
+            const packingFormat as String = "png";
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 456; @symbol_moduledef = [system_icon_light__hint_action_menu,456,15,50]; ]
+        module system_icon_light__hint_action_menu {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 456; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 457; @position = 18; @symbol_constdef = [exclude,457,18,25]; @symbol_type<0> = [Boolean,457,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 460; @symbol_moduledef = [system_icon_light__hint_button_right_middle,460,15,58]; ]
+        module system_icon_light__hint_button_right_middle {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 460; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 461; @position = 18; @symbol_constdef = [exclude,461,18,25]; @symbol_type<0> = [Boolean,461,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 464; @symbol_moduledef = [system_icon_destructive__hint_button_right_middle,464,15,64]; ]
+        module system_icon_destructive__hint_button_right_middle {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 464; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 465; @position = 18; @symbol_constdef = [exclude,465,18,25]; @symbol_type<0> = [Boolean,465,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 468; @symbol_moduledef = [confirmation_loc__hint_reject,468,15,44]; ]
+        module confirmation_loc__hint_reject {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 468; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 469; @position = 18; @symbol_constdef = [x,469,18,19]; @symbol_type<0> = [Number,469,23,29]; ]
+            const x as Number = 195;
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 470; @position = 18; @symbol_constdef = [horizontalJustification,470,18,41]; @symbol_type<0> = [String,470,45,51]; ]
+            const horizontalJustification as String = "center";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 471; @position = 18; @symbol_constdef = [y,471,18,19]; @symbol_type<0> = [Number,471,23,29]; ]
+            const y as Number = 1;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 474; @symbol_moduledef = [confirmation_icon_dark__hint_delete,474,15,50]; ]
+        module confirmation_icon_dark__hint_delete {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 474; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 475; @position = 18; @symbol_constdef = [filename,475,18,26]; @symbol_type<0> = [String,475,30,36]; ]
+            const filename as String = "C:\\Users\\user\\AppData\\Roaming\\Garmin\\ConnectIQ\\Devices\\vivoactive6\\confirmation_icon__hint_delete.svg";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 476; @position = 18; @symbol_constdef = [dithering,476,18,27]; @symbol_type<0> = [String,476,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 477; @position = 18; @symbol_constdef = [packingFormat,477,18,31]; @symbol_type<0> = [String,477,35,41]; ]
+            const packingFormat as String = "png";
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 480; @symbol_moduledef = [activity_color_dark__background,480,15,46]; ]
+        module activity_color_dark__background {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 480; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 481; @position = 18; @symbol_constdef = [color,481,18,23]; @symbol_type<0> = [Number,481,27,33]; ]
+            const color as Number = 0x000000;
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 482; @position = 18; @symbol_constdef = [background,482,18,28]; @symbol_type<0> = [Number,482,32,38]; ]
+            const background as Number = 0x000000;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 485; @symbol_moduledef = [system_icon_light__hint_button_left_bottom,485,15,57]; ]
+        module system_icon_light__hint_button_left_bottom {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 485; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 486; @position = 18; @symbol_constdef = [exclude,486,18,25]; @symbol_type<0> = [Boolean,486,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 489; @symbol_moduledef = [system_icon_positive__hint_button_left_middle,489,15,60]; ]
+        module system_icon_positive__hint_button_left_middle {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 489; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 490; @position = 18; @symbol_constdef = [exclude,490,18,25]; @symbol_type<0> = [Boolean,490,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 493; @symbol_moduledef = [system_size__menu_icon,493,15,37]; ]
+        module system_size__menu_icon {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 493; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 494; @position = 18; @symbol_constdef = [scaleX,494,18,24]; @symbol_type<0> = [Number,494,28,34]; ]
+            const scaleX as Number = 45;
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 495; @position = 18; @symbol_constdef = [scaleY,495,18,24]; @symbol_type<0> = [Number,495,28,34]; ]
+            const scaleY as Number = 45;
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 496; @position = 18; @symbol_constdef = [scaleRelativeTo,496,18,33]; @symbol_type<0> = [String,496,37,43]; ]
+            const scaleRelativeTo as String = "screen";
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 499; @symbol_moduledef = [system_icon_destructive__warning,499,15,47]; ]
+        module system_icon_destructive__warning {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 499; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 500; @position = 18; @symbol_constdef = [filename,500,18,26]; @symbol_type<0> = [String,500,30,36]; ]
+            const filename as String = "C:\\Users\\user\\AppData\\Roaming\\Garmin\\ConnectIQ\\Devices\\vivoactive6\\system_icon_destructive__warning.svg";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 501; @position = 18; @symbol_constdef = [dithering,501,18,27]; @symbol_type<0> = [String,501,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 502; @position = 18; @symbol_constdef = [packingFormat,502,18,31]; @symbol_type<0> = [String,502,35,41]; ]
+            const packingFormat as String = "png";
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 505; @symbol_moduledef = [system_loc__hint_button_right_middle,505,15,51]; ]
+        module system_loc__hint_button_right_middle {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 505; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 506; @position = 18; @symbol_constdef = [exclude,506,18,25]; @symbol_type<0> = [Boolean,506,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 509; @symbol_moduledef = [system_icon_dark__cancel,509,15,39]; ]
+        module system_icon_dark__cancel {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 509; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 510; @position = 18; @symbol_constdef = [filename,510,18,26]; @symbol_type<0> = [String,510,30,36]; ]
+            const filename as String = "C:\\Users\\user\\AppData\\Roaming\\Garmin\\ConnectIQ\\Devices\\vivoactive6\\system_icon_dark__cancel.svg";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 511; @position = 18; @symbol_constdef = [compress,511,18,26]; @symbol_type<0> = [String,511,30,36]; ]
+            const compress as String = "true";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 512; @position = 18; @symbol_constdef = [dithering,512,18,27]; @symbol_type<0> = [String,512,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 513; @position = 18; @symbol_constdef = [automaticPalette,513,18,34]; @symbol_type<0> = [String,513,38,44]; ]
+            const automaticPalette as String = "true";
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 516; @symbol_moduledef = [prompt_size__body_with_title,516,15,43]; ]
+        module prompt_size__body_with_title {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 516; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 517; @position = 18; @symbol_constdef = [width,517,18,23]; @symbol_type<0> = [Number,517,27,33]; ]
+            const width as Number = 312;
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 518; @position = 18; @symbol_constdef = [height,518,18,24]; @symbol_type<0> = [Number,518,28,34]; ]
+            const height as Number = 215;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 521; @symbol_moduledef = [system_loc__hint_button_right_top,521,15,48]; ]
+        module system_loc__hint_button_right_top {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 521; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 522; @position = 18; @symbol_constdef = [x,522,18,19]; @symbol_type<0> = [Number,522,23,29]; ]
+            const x as Number = 319;
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 523; @position = 18; @symbol_constdef = [y,523,18,19]; @symbol_type<0> = [Number,523,23,29]; ]
+            const y as Number = 72;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 526; @symbol_moduledef = [system_color_light__text,526,15,39]; ]
+        module system_color_light__text {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 526; ]
+            <init> {
+[ "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen" 528 18 ]
+                symbol [ Graphics %tmp.74 528 31 39 ];
+                %tmp.74 = getm $.Toybox.Graphics;
+                symbol [ COLOR_TRANSPARENT %tmp.75 528 40 57 ];
+                %tmp.75 = getv %tmp.74 :COLOR_TRANSPARENT;
+                putv self :background %tmp.75;
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 527; @position = 18; @symbol_constdef = [color,527,18,23]; @symbol_type<0> = [Number,527,27,33]; ]
+            const color as Number = 0xFFFFFF;
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 528; @position = 18; @symbol_constdef = [background,528,18,28]; ]
+            const background;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 531; @symbol_moduledef = [system_icon_light__check,531,15,39]; ]
+        module system_icon_light__check {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 531; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 532; @position = 18; @symbol_constdef = [filename,532,18,26]; @symbol_type<0> = [String,532,30,36]; ]
+            const filename as String = "C:\\Users\\user\\AppData\\Roaming\\Garmin\\ConnectIQ\\Devices\\vivoactive6\\system_icon_light__check.svg";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 533; @position = 18; @symbol_constdef = [compress,533,18,26]; @symbol_type<0> = [String,533,30,36]; ]
+            const compress as String = "true";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 534; @position = 18; @symbol_constdef = [dithering,534,18,27]; @symbol_type<0> = [String,534,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 535; @position = 18; @symbol_constdef = [automaticPalette,535,18,34]; @symbol_type<0> = [String,535,38,44]; ]
+            const automaticPalette as String = "true";
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 538; @symbol_moduledef = [confirmation_input__reject,538,15,41]; ]
+        module confirmation_input__reject {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 538; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 539; @position = 18; @symbol_constdef = [y1,539,18,20]; @symbol_type<0> = [Number,539,24,30]; ]
+            const y1 as Number = 0;
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 540; @position = 18; @symbol_constdef = [x1,540,18,20]; @symbol_type<0> = [Number,540,24,30]; ]
+            const x1 as Number = 97;
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 541; @position = 18; @symbol_constdef = [y2,541,18,20]; @symbol_type<0> = [Number,541,24,30]; ]
+            const y2 as Number = 76;
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 542; @position = 18; @symbol_constdef = [x2,542,18,20]; @symbol_type<0> = [Number,542,24,30]; ]
+            const x2 as Number = 293;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 545; @symbol_moduledef = [system_icon_light__revert,545,15,40]; ]
+        module system_icon_light__revert {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 545; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 546; @position = 18; @symbol_constdef = [filename,546,18,26]; @symbol_type<0> = [String,546,30,36]; ]
+            const filename as String = "C:\\Users\\user\\AppData\\Roaming\\Garmin\\ConnectIQ\\Devices\\vivoactive6\\system_icon_light__revert.svg";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 547; @position = 18; @symbol_constdef = [compress,547,18,26]; @symbol_type<0> = [String,547,30,36]; ]
+            const compress as String = "true";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 548; @position = 18; @symbol_constdef = [dithering,548,18,27]; @symbol_type<0> = [String,548,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 549; @position = 18; @symbol_constdef = [automaticPalette,549,18,34]; @symbol_type<0> = [String,549,38,44]; ]
+            const automaticPalette as String = "true";
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 552; @symbol_moduledef = [system_size__subwindow,552,15,37]; ]
+        module system_size__subwindow {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 552; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 553; @position = 18; @symbol_constdef = [exclude,553,18,25]; @symbol_type<0> = [Boolean,553,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 556; @symbol_moduledef = [system_icon_positive__hint_button_left_bottom,556,15,60]; ]
+        module system_icon_positive__hint_button_left_bottom {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 556; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 557; @position = 18; @symbol_constdef = [exclude,557,18,25]; @symbol_type<0> = [Boolean,557,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 560; @symbol_moduledef = [system_icon_dark__check,560,15,38]; ]
+        module system_icon_dark__check {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 560; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 561; @position = 18; @symbol_constdef = [filename,561,18,26]; @symbol_type<0> = [String,561,30,36]; ]
+            const filename as String = "C:\\Users\\user\\AppData\\Roaming\\Garmin\\ConnectIQ\\Devices\\vivoactive6\\system_icon_dark__check.svg";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 562; @position = 18; @symbol_constdef = [compress,562,18,26]; @symbol_type<0> = [String,562,30,36]; ]
+            const compress as String = "true";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 563; @position = 18; @symbol_constdef = [dithering,563,18,27]; @symbol_type<0> = [String,563,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 564; @position = 18; @symbol_constdef = [automaticPalette,564,18,34]; @symbol_type<0> = [String,564,38,44]; ]
+            const automaticPalette as String = "true";
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 567; @symbol_moduledef = [confirmation_loc__hint_keep,567,15,42]; ]
+        module confirmation_loc__hint_keep {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 567; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 568; @position = 18; @symbol_constdef = [x,568,18,19]; @symbol_type<0> = [Number,568,23,29]; ]
+            const x as Number = 322;
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 569; @position = 18; @symbol_constdef = [y,569,18,19]; @symbol_type<0> = [Number,569,23,29]; ]
+            const y as Number = 258;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 572; @symbol_moduledef = [confirmation_loc__hint_delete,572,15,44]; ]
+        module confirmation_loc__hint_delete {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 572; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 573; @position = 18; @symbol_constdef = [x,573,18,19]; @symbol_type<0> = [Number,573,23,29]; ]
+            const x as Number = 319;
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 574; @position = 18; @symbol_constdef = [y,574,18,19]; @symbol_type<0> = [Number,574,23,29]; ]
+            const y as Number = 72;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 577; @symbol_moduledef = [system_icon_positive__hint_action_menu,577,15,53]; ]
+        module system_icon_positive__hint_action_menu {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 577; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 578; @position = 18; @symbol_constdef = [exclude,578,18,25]; @symbol_type<0> = [Boolean,578,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 581; @symbol_moduledef = [system_icon_positive__hint_button_right_middle,581,15,61]; ]
+        module system_icon_positive__hint_button_right_middle {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 581; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 582; @position = 18; @symbol_constdef = [exclude,582,18,25]; @symbol_type<0> = [Boolean,582,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 585; @symbol_moduledef = [system_icon_light__hint_button_left_middle,585,15,57]; ]
+        module system_icon_light__hint_button_left_middle {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 585; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 586; @position = 18; @symbol_constdef = [exclude,586,18,25]; @symbol_type<0> = [Boolean,586,29,36]; ]
+            const exclude as Boolean = true;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 589; @symbol_moduledef = [system_icon_dark__hint_button_right_bottom,589,15,57]; ]
+        module system_icon_dark__hint_button_right_bottom {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 589; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 590; @position = 18; @symbol_constdef = [filename,590,18,26]; @symbol_type<0> = [String,590,30,36]; ]
+            const filename as String = "C:\\Users\\user\\AppData\\Roaming\\Garmin\\ConnectIQ\\Devices\\vivoactive6\\system_icon_dark__hint_button_right_bottom.svg";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 591; @position = 18; @symbol_constdef = [dithering,591,18,27]; @symbol_type<0> = [String,591,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 592; @position = 18; @symbol_constdef = [packingFormat,592,18,31]; @symbol_type<0> = [String,592,35,41]; ]
+            const packingFormat as String = "png";
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 595; @symbol_moduledef = [system_icon_positive__hint_button_right_bottom,595,15,61]; ]
+        module system_icon_positive__hint_button_right_bottom {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 595; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 596; @position = 18; @symbol_constdef = [filename,596,18,26]; @symbol_type<0> = [String,596,30,36]; ]
+            const filename as String = "C:\\Users\\user\\AppData\\Roaming\\Garmin\\ConnectIQ\\Devices\\vivoactive6\\system_icon_positive__hint_button_right_bottom.svg";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 597; @position = 18; @symbol_constdef = [dithering,597,18,27]; @symbol_type<0> = [String,597,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 598; @position = 18; @symbol_constdef = [packingFormat,598,18,31]; @symbol_type<0> = [String,598,35,41]; ]
+            const packingFormat as String = "png";
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 601; @symbol_moduledef = [system_icon_dark__revert,601,15,39]; ]
+        module system_icon_dark__revert {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 601; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 602; @position = 18; @symbol_constdef = [filename,602,18,26]; @symbol_type<0> = [String,602,30,36]; ]
+            const filename as String = "C:\\Users\\user\\AppData\\Roaming\\Garmin\\ConnectIQ\\Devices\\vivoactive6\\system_icon_dark__revert.svg";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 603; @position = 18; @symbol_constdef = [compress,603,18,26]; @symbol_type<0> = [String,603,30,36]; ]
+            const compress as String = "true";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 604; @position = 18; @symbol_constdef = [dithering,604,18,27]; @symbol_type<0> = [String,604,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 605; @position = 18; @symbol_constdef = [automaticPalette,605,18,34]; @symbol_type<0> = [String,605,38,44]; ]
+            const automaticPalette as String = "true";
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 608; @symbol_moduledef = [confirmation_icon_light__hint_delete,608,15,51]; ]
+        module confirmation_icon_light__hint_delete {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 608; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 609; @position = 18; @symbol_constdef = [filename,609,18,26]; @symbol_type<0> = [String,609,30,36]; ]
+            const filename as String = "C:\\Users\\user\\AppData\\Roaming\\Garmin\\ConnectIQ\\Devices\\vivoactive6\\confirmation_icon__hint_delete.svg";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 610; @position = 18; @symbol_constdef = [dithering,610,18,27]; @symbol_type<0> = [String,610,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 611; @position = 18; @symbol_constdef = [packingFormat,611,18,31]; @symbol_type<0> = [String,611,35,41]; ]
+            const packingFormat as String = "png";
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 614; @symbol_moduledef = [system_icon_dark__question,614,15,41]; ]
+        module system_icon_dark__question {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 614; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 615; @position = 18; @symbol_constdef = [filename,615,18,26]; @symbol_type<0> = [String,615,30,36]; ]
+            const filename as String = "C:\\Users\\user\\AppData\\Roaming\\Garmin\\ConnectIQ\\Devices\\vivoactive6\\system_icon_dark__question.svg";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 616; @position = 18; @symbol_constdef = [compress,616,18,26]; @symbol_type<0> = [String,616,30,36]; ]
+            const compress as String = "true";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 617; @position = 18; @symbol_constdef = [dithering,617,18,27]; @symbol_type<0> = [String,617,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 618; @position = 18; @symbol_constdef = [automaticPalette,618,18,34]; @symbol_type<0> = [String,618,38,44]; ]
+            const automaticPalette as String = "true";
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 621; @symbol_moduledef = [system_icon_light__discard,621,15,41]; ]
+        module system_icon_light__discard {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 621; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 622; @position = 18; @symbol_constdef = [filename,622,18,26]; @symbol_type<0> = [String,622,30,36]; ]
+            const filename as String = "C:\\Users\\user\\AppData\\Roaming\\Garmin\\ConnectIQ\\Devices\\vivoactive6\\system_icon_light__discard.svg";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 623; @position = 18; @symbol_constdef = [compress,623,18,26]; @symbol_type<0> = [String,623,30,36]; ]
+            const compress as String = "true";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 624; @position = 18; @symbol_constdef = [dithering,624,18,27]; @symbol_type<0> = [String,624,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 625; @position = 18; @symbol_constdef = [automaticPalette,625,18,34]; @symbol_type<0> = [String,625,38,44]; ]
+            const automaticPalette as String = "true";
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 628; @symbol_moduledef = [device_info,628,15,26]; ]
+        module device_info {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 628; ]
+            <init> {
+[ "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen" 630 18 ]
+                symbol [ Toybox %tmp.77 630 32 38 ];
+                %tmp.77 = getv ? :Toybox;
+                symbol [ System %tmp.78 630 39 45 ];
+                %tmp.78 = getv %tmp.77 :System;
+                symbol [ SCREEN_SHAPE_ROUND %tmp.79 630 46 64 ];
+                %tmp.79 = getv %tmp.78 :SCREEN_SHAPE_ROUND;
+                putv self :screenShape %tmp.79;
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 629; @position = 18; @symbol_constdef = [screenWidth,629,18,29]; @symbol_type<0> = [Number,629,33,39]; ]
+            const screenWidth as Number = 390;
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 630; @position = 18; @symbol_constdef = [screenShape,630,18,29]; ]
+            const screenShape;
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 631; @position = 18; @symbol_constdef = [hasNightMode,631,18,30]; @symbol_type<0> = [Boolean,631,34,41]; ]
+            const hasNightMode as Boolean = false;
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 632; @position = 18; @symbol_constdef = [hasGpu,632,18,24]; @symbol_type<0> = [Boolean,632,28,35]; ]
+            const hasGpu as Boolean = true;
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 633; @position = 18; @symbol_constdef = [screenHeight,633,18,30]; @symbol_type<0> = [Number,633,34,40]; ]
+            const screenHeight as Number = 390;
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 634; @position = 18; @symbol_constdef = [hasTouchScreen,634,18,32]; @symbol_type<0> = [Boolean,634,36,43]; ]
+            const hasTouchScreen as Boolean = true;
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 635; @position = 18; @symbol_constdef = [hasEnhancedReadabilityMode,635,18,44]; @symbol_type<0> = [Boolean,635,48,55]; ]
+            const hasEnhancedReadabilityMode as Boolean = true;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 638; @symbol_moduledef = [confirmation_icon_dark__hint_confirm,638,15,51]; ]
+        module confirmation_icon_dark__hint_confirm {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 638; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 639; @position = 18; @symbol_constdef = [filename,639,18,26]; @symbol_type<0> = [String,639,30,36]; ]
+            const filename as String = "C:\\Users\\user\\AppData\\Roaming\\Garmin\\ConnectIQ\\Devices\\vivoactive6\\confirmation_icon__hint_completion.svg";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 640; @position = 18; @symbol_constdef = [dithering,640,18,27]; @symbol_type<0> = [String,640,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 641; @position = 18; @symbol_constdef = [packingFormat,641,18,31]; @symbol_type<0> = [String,641,35,41]; ]
+            const packingFormat as String = "png";
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 644; @symbol_moduledef = [prompt_font__body_no_title,644,15,41]; ]
+        module prompt_font__body_no_title {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 644; ]
+            <init> {
+[ "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen" 645 18 ]
+                symbol [ Graphics %tmp.80 645 34 42 ];
+                %tmp.80 = getm $.Toybox.Graphics;
+                symbol [ TEXT_JUSTIFY_CENTER %tmp.81 645 43 62 ];
+                %tmp.81 = getv %tmp.80 :TEXT_JUSTIFY_CENTER;
+                symbol [ Graphics %tmp.82 645 63 71 ];
+                %tmp.82 = getm $.Toybox.Graphics;
+                symbol [ TEXT_JUSTIFY_VCENTER %tmp.83 645 72 92 ];
+                %tmp.83 = getv %tmp.82 :TEXT_JUSTIFY_VCENTER;
+                %tmp.84 = bitor %tmp.81 %tmp.83;
+                putv self :justification %tmp.84;
+[ "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen" 646 18 ]
+                symbol [ Graphics %tmp.85 646 25 33 ];
+                %tmp.85 = getm $.Toybox.Graphics;
+                symbol [ FONT_TINY %tmp.86 646 34 43 ];
+                %tmp.86 = getv %tmp.85 :FONT_TINY;
+                putv self :font %tmp.86;
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 645; @position = 18; @symbol_constdef = [justification,645,18,31]; ]
+            const justification;
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 646; @position = 18; @symbol_constdef = [font,646,18,22]; ]
+            const font;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 649; @symbol_moduledef = [prompt_size__title_icon,649,15,38]; ]
+        module prompt_size__title_icon {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 649; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 650; @position = 18; @symbol_constdef = [scaleX,650,18,24]; @symbol_type<0> = [Float,650,28,33]; ]
+            const scaleX as Float = 0.12;
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 651; @position = 18; @symbol_constdef = [scaleRelativeTo,651,18,33]; @symbol_type<0> = [String,651,37,43]; ]
+            const scaleRelativeTo as String = "screen";
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 654; @symbol_moduledef = [system_icon_dark__warning,654,15,40]; ]
+        module system_icon_dark__warning {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 654; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 655; @position = 18; @symbol_constdef = [filename,655,18,26]; @symbol_type<0> = [String,655,30,36]; ]
+            const filename as String = "C:\\Users\\user\\AppData\\Roaming\\Garmin\\ConnectIQ\\Devices\\vivoactive6\\system_icon_dark__warning.svg";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 656; @position = 18; @symbol_constdef = [compress,656,18,26]; @symbol_type<0> = [String,656,30,36]; ]
+            const compress as String = "true";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 657; @position = 18; @symbol_constdef = [dithering,657,18,27]; @symbol_type<0> = [String,657,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 658; @position = 18; @symbol_constdef = [automaticPalette,658,18,34]; @symbol_type<0> = [String,658,38,44]; ]
+            const automaticPalette as String = "true";
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 661; @symbol_moduledef = [prompt_loc__title_icon,661,15,37]; ]
+        module prompt_loc__title_icon {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 661; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 662; @position = 18; @symbol_constdef = [x,662,18,19]; @symbol_type<0> = [Number,662,23,29]; ]
+            const x as Number = 195;
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 663; @position = 18; @symbol_constdef = [y,663,18,19]; @symbol_type<0> = [Number,663,23,29]; ]
+            const y as Number = 39;
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 664; @position = 18; @symbol_constdef = [horizontalJustification,664,18,41]; @symbol_type<0> = [String,664,45,51]; ]
+            const horizontalJustification as String = "center";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 665; @position = 18; @symbol_constdef = [verticalJustification,665,18,39]; @symbol_type<0> = [String,665,43,49]; ]
+            const verticalJustification as String = "center";
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 668; @symbol_moduledef = [prompt_font_enhanced_readability__title,668,15,54]; ]
+        module prompt_font_enhanced_readability__title {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 668; ]
+            <init> {
+[ "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen" 669 18 ]
+                symbol [ Graphics %tmp.87 669 34 42 ];
+                %tmp.87 = getm $.Toybox.Graphics;
+                symbol [ TEXT_JUSTIFY_CENTER %tmp.88 669 43 62 ];
+                %tmp.88 = getv %tmp.87 :TEXT_JUSTIFY_CENTER;
+                symbol [ Graphics %tmp.89 669 63 71 ];
+                %tmp.89 = getm $.Toybox.Graphics;
+                symbol [ TEXT_JUSTIFY_VCENTER %tmp.90 669 72 92 ];
+                %tmp.90 = getv %tmp.89 :TEXT_JUSTIFY_VCENTER;
+                %tmp.91 = bitor %tmp.88 %tmp.90;
+                putv self :justification %tmp.91;
+[ "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen" 670 18 ]
+                symbol [ Graphics %tmp.92 670 25 33 ];
+                %tmp.92 = getm $.Toybox.Graphics;
+                symbol [ FONT_TINY %tmp.93 670 34 43 ];
+                %tmp.93 = getv %tmp.92 :FONT_TINY;
+                putv self :font %tmp.93;
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 669; @position = 18; @symbol_constdef = [justification,669,18,31]; ]
+            const justification;
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 670; @position = 18; @symbol_constdef = [font,670,18,22]; ]
+            const font;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 673; @symbol_moduledef = [prompt_color_dark__body,673,15,38]; ]
+        module prompt_color_dark__body {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 673; ]
+            <init> {
+[ "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen" 675 18 ]
+                symbol [ Graphics %tmp.94 675 31 39 ];
+                %tmp.94 = getm $.Toybox.Graphics;
+                symbol [ COLOR_TRANSPARENT %tmp.95 675 40 57 ];
+                %tmp.95 = getv %tmp.94 :COLOR_TRANSPARENT;
+                putv self :background %tmp.95;
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 674; @position = 18; @symbol_constdef = [color,674,18,23]; @symbol_type<0> = [Number,674,27,33]; ]
+            const color as Number = 0xFFFFFF;
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 675; @position = 18; @symbol_constdef = [background,675,18,28]; ]
+            const background;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 678; @symbol_moduledef = [confirmation_icon__hint_delete,678,15,45]; ]
+        module confirmation_icon__hint_delete {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 678; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 679; @position = 18; @symbol_constdef = [filename,679,18,26]; @symbol_type<0> = [String,679,30,36]; ]
+            const filename as String = "C:\\Users\\user\\AppData\\Roaming\\Garmin\\ConnectIQ\\Devices\\vivoactive6\\confirmation_icon__hint_delete.svg";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 680; @position = 18; @symbol_constdef = [dithering,680,18,27]; @symbol_type<0> = [String,680,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 681; @position = 18; @symbol_constdef = [packingFormat,681,18,31]; @symbol_type<0> = [String,681,35,41]; ]
+            const packingFormat as String = "png";
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 684; @symbol_moduledef = [system_icon_light__hint_button_right_top,684,15,55]; ]
+        module system_icon_light__hint_button_right_top {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 684; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 685; @position = 18; @symbol_constdef = [filename,685,18,26]; @symbol_type<0> = [String,685,30,36]; ]
+            const filename as String = "C:\\Users\\user\\AppData\\Roaming\\Garmin\\ConnectIQ\\Devices\\vivoactive6\\system_icon_light__hint_button_right_top.svg";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 686; @position = 18; @symbol_constdef = [dithering,686,18,27]; @symbol_type<0> = [String,686,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 687; @position = 18; @symbol_constdef = [packingFormat,687,18,31]; @symbol_type<0> = [String,687,35,41]; ]
+            const packingFormat as String = "png";
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 690; @symbol_moduledef = [confirmation_size__body,690,15,38]; ]
+        module confirmation_size__body {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 690; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 691; @position = 18; @symbol_constdef = [width,691,18,23]; @symbol_type<0> = [Number,691,27,33]; ]
+            const width as Number = 231;
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 692; @position = 18; @symbol_constdef = [height,692,18,24]; @symbol_type<0> = [Number,692,28,34]; ]
+            const height as Number = 234;
+        }
+        [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 695; @symbol_moduledef = [system_icon_positive__check,695,15,42]; ]
+        module system_icon_positive__check {
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 695; ]
+            <init> {
+            }
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 696; @position = 18; @symbol_constdef = [filename,696,18,26]; @symbol_type<0> = [String,696,30,36]; ]
+            const filename as String = "C:\\Users\\user\\AppData\\Roaming\\Garmin\\ConnectIQ\\Devices\\vivoactive6\\system_icon_positive__check.svg";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 697; @position = 18; @symbol_constdef = [dithering,697,18,27]; @symbol_type<0> = [String,697,31,37]; ]
+            const dithering as String = "none";
+            [ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 698; @position = 18; @symbol_constdef = [packingFormat,698,18,31]; @symbol_type<0> = [String,698,35,41]; ]
+            const packingFormat as String = "png";
+        }
+    }
+}
+[ @file = "c:\dev\Garmin\TackingMaster02\TackingMaster\bin\gen\006-B4625-00\source\Rez.mcgen"; @line = 1; ]
+<init> {
+}

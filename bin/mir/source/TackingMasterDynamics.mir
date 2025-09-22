@@ -1,0 +1,2448 @@
+[ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc"; @line = 2; @symbol_usingdef<0> = [Toybox,2,6,12]; @symbol_usingdef<1> = [System,2,13,19]; @symbol_usingAlias = [System,2,23,29]; ]
+using Toybox.System as :System;
+[ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc"; @line = 3; @symbol_usingdef<0> = [Toybox,3,6,12]; @symbol_usingdef<1> = [Application,3,13,24]; @symbol_usingAlias = [App,3,28,31]; ]
+using Toybox.Application as :App;
+[ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc"; @line = 4; @symbol_usingdef<0> = [Toybox,4,6,12]; @symbol_usingdef<1> = [Math,4,13,17]; ]
+using Toybox.Math;
+[ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc"; @line = 5; @symbol_usingdef<0> = [Toybox,5,6,12]; @symbol_usingdef<1> = [Graphics,5,13,21]; ]
+using Toybox.Graphics;
+[ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc"; @line = 15; @symbol_functiondef = [Quadrant,15,9,17]; @symbol_param<0> = [degree,15,19,25]; ]
+function Quadrant(degree) {
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_16_0_22_0_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 17 1 ]
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_17_1_21_17_if_stmt:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_17_11_17_39_begin:
+    %tmp.1 = lgetv %degree;
+    symbol [ degree %tmp.1 17 12 18 ];
+    %tmp.2 = 0;
+    %tmp.3 = gte %tmp.1 %tmp.2;
+    bf %tmp.3 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_17_1_21_17_if_false;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_17_28_17_39_true:
+    %tmp.4 = lgetv %degree;
+    symbol [ degree %tmp.4 17 29 35 ];
+    %tmp.5 = 90;
+    %tmp.6 = lt %tmp.4 %tmp.5;
+    push %tmp.6;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_17_28_17_39_end:
+    %tmp.7 = phi [%tmp.3 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_17_11_17_39_begin] [%tmp.6 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_17_28_17_39_true] [%tmp.7 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_17_28_17_39_end];
+    bf %tmp.7 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_17_1_21_17_if_false;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_17_1_21_17_if_true:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_17_43_17_55_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 17 45 ]
+    %tmp.8 = 1;
+    ret %tmp.8;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_17_43_17_55_stop:
+    goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_17_1_21_17_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_17_1_21_17_if_false:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 18 6 ]
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_18_6_21_17_if_stmt:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_18_11_18_39_begin:
+    %tmp.9 = lgetv %degree;
+    symbol [ degree %tmp.9 18 12 18 ];
+    %tmp.10 = 90;
+    %tmp.11 = gte %tmp.9 %tmp.10;
+    bf %tmp.11 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_18_6_21_17_if_false;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_18_28_18_39_true:
+    %tmp.12 = lgetv %degree;
+    symbol [ degree %tmp.12 18 29 35 ];
+    %tmp.13 = 180;
+    %tmp.14 = lt %tmp.12 %tmp.13;
+    push %tmp.14;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_18_28_18_39_end:
+    %tmp.15 = phi [%tmp.11 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_18_11_18_39_begin] [%tmp.14 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_18_28_18_39_true] [%tmp.15 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_18_28_18_39_end];
+    bf %tmp.15 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_18_6_21_17_if_false;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_18_6_21_17_if_true:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_18_43_18_55_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 18 45 ]
+    %tmp.16 = 2;
+    ret %tmp.16;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_18_43_18_55_stop:
+    goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_18_6_21_17_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_18_6_21_17_if_false:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 19 6 ]
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_19_6_21_17_if_stmt:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_19_11_19_39_begin:
+    %tmp.17 = lgetv %degree;
+    symbol [ degree %tmp.17 19 12 18 ];
+    %tmp.18 = 180;
+    %tmp.19 = gte %tmp.17 %tmp.18;
+    bf %tmp.19 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_19_6_21_17_if_false;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_19_28_19_39_true:
+    %tmp.20 = lgetv %degree;
+    symbol [ degree %tmp.20 19 29 35 ];
+    %tmp.21 = 270;
+    %tmp.22 = lt %tmp.20 %tmp.21;
+    push %tmp.22;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_19_28_19_39_end:
+    %tmp.23 = phi [%tmp.19 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_19_11_19_39_begin] [%tmp.22 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_19_28_19_39_true] [%tmp.23 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_19_28_19_39_end];
+    bf %tmp.23 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_19_6_21_17_if_false;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_19_6_21_17_if_true:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_19_43_19_55_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 19 45 ]
+    %tmp.24 = 3;
+    ret %tmp.24;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_19_43_19_55_stop:
+    goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_19_6_21_17_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_19_6_21_17_if_false:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 20 6 ]
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_20_6_21_17_if_stmt:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_20_11_20_39_begin:
+    %tmp.25 = lgetv %degree;
+    symbol [ degree %tmp.25 20 12 18 ];
+    %tmp.26 = 270;
+    %tmp.27 = gte %tmp.25 %tmp.26;
+    bf %tmp.27 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_20_6_21_17_if_else_false;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_20_28_20_39_true:
+    %tmp.28 = lgetv %degree;
+    symbol [ degree %tmp.28 20 29 35 ];
+    %tmp.29 = 360;
+    %tmp.30 = lt %tmp.28 %tmp.29;
+    push %tmp.30;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_20_28_20_39_end:
+    %tmp.31 = phi [%tmp.27 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_20_11_20_39_begin] [%tmp.30 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_20_28_20_39_true] [%tmp.31 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_20_28_20_39_end];
+    bf %tmp.31 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_20_6_21_17_if_else_false;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_20_6_21_17_if_true:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_20_43_20_55_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 20 45 ]
+    %tmp.32 = 4;
+    ret %tmp.32;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_20_43_20_55_stop:
+    goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_20_6_21_17_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_20_6_21_17_if_else_false:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_21_6_21_17_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 21 7 ]
+    %tmp.33 = -1;
+    ret %tmp.33;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_21_6_21_17_stop:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_20_6_21_17_if_end:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_19_6_21_17_if_end:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_18_6_21_17_if_end:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_17_1_21_17_if_end:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_16_0_22_0_stop:
+}
+[ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc"; @line = 24; @symbol_classdef = [TackingMasterDynamics,24,6,27]; ]
+class TackingMasterDynamics {
+    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc"; @line = 24; ]
+    <init> {
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 27 5 ]
+        %tmp.34 = newa 0;
+        putv self :m_aData %tmp.34;
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 28 5 ]
+        %tmp.35 = newa 0;
+        putv self :m_aDataSmooth %tmp.35;
+    }
+    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc"; @line = 24; ]
+    static
+    <init> {
+    }
+    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc"; @line = 26; @position = 5; @symbol_vardef = [m_Size,26,5,11]; ]
+    var m_Size = 10;
+    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc"; @line = 27; @position = 5; @symbol_vardef = [m_aData,27,5,12]; ]
+    var m_aData;
+    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc"; @line = 28; @position = 5; @symbol_vardef = [m_aDataSmooth,28,5,18]; ]
+    var m_aDataSmooth;
+    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc"; @line = 29; @position = 5; @symbol_vardef = [m_nSmoothingWith,29,5,21]; ]
+    var m_nSmoothingWith = 2;
+    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc"; @line = 30; @position = 5; @symbol_vardef = [m_NowPointer,30,5,17]; ]
+    var m_NowPointer;
+    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc"; @line = 31; @position = 5; @symbol_vardef = [m_PlotMaxData,31,5,18]; ]
+    var m_PlotMaxData;
+    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc"; @line = 32; @position = 5; @symbol_vardef = [m_PlotMinData,32,5,18]; ]
+    var m_PlotMinData;
+    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc"; @line = 33; @position = 5; @symbol_vardef = [m_bCOG,33,5,11]; ]
+    var m_bCOG;
+    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc"; @line = 35; @position = 5; @symbol_vardef = [m_PrevWatchX,35,5,17]; ]
+    var m_PrevWatchX;
+    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc"; @line = 36; @position = 5; @symbol_vardef = [m_PrevWatchY,36,5,17]; ]
+    var m_PrevWatchY;
+    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc"; @line = 48; @symbol_functiondef = [initialize,48,10,20]; @symbol_param<0> = [Size,48,21,25]; @symbol_param<1> = [bCOG,48,27,31]; ]
+    function initialize(Size, bCOG) as Void {
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_48_33_61_1_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 49 2 ]
+        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_48_33_61_1_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_48_33_61_1_stop" ]
+        %i.1 = local;
+        symbol [ i %i.1 49 6 7 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 50 2 ]
+        %tmp.1 = lgetv %Size;
+        symbol [ Size %tmp.1 50 11 15 ];
+        symbol [ m_Size ? 50 2 8 ];
+        putv self :m_Size %tmp.1;
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 51 2 ]
+        %tmp.2 = lgetv %bCOG;
+        symbol [ bCOG %tmp.2 51 11 15 ];
+        symbol [ m_bCOG ? 51 2 8 ];
+        putv self :m_bCOG %tmp.2;
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 52 2 ]
+        symbol [ self %self 52 2 4 ];
+        symbol [ m_Size %tmp.4 52 20 26 ];
+        %tmp.4 = getv ? :m_Size;
+        symbol [ m_NowPointer ? 52 5 17 ];
+        putv self :m_NowPointer %tmp.4;
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 54 2 ]
+        for @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_54_2_57_2_for_test @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_54_2_57_2_for_incr @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_54_2_57_2_for_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_54_2_57_2_for_init:
+        %tmp.5 = 0;
+        lputv %i.1 %tmp.5;
+        symbol [ i %i.1 54 7 8 ];
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_54_2_57_2_for_test:
+        %tmp.6 = lgetv %i.1;
+        symbol [ i %tmp.6 54 14 15 ];
+        symbol [ m_Size %tmp.8 54 18 24 ];
+        %tmp.8 = getv ? :m_Size;
+        %tmp.9 = lt %tmp.6 %tmp.8;
+        bf %tmp.9 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_54_2_57_2_for_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_54_2_57_2_for_begin:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_54_35_57_2_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 55 3 ]
+        symbol [ m_aData %tmp.11 55 3 10 ];
+        %tmp.11 = getv ? :m_aData;
+        symbol [ add %tmp.12 55 11 14 ];
+        %tmp.12 = getv function %tmp.11 :add;
+        %tmp.13 = 999.00001;
+        invoke %tmp.11 %tmp.12(%tmp.13);
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 56 3 ]
+        symbol [ m_aDataSmooth %tmp.15 56 3 16 ];
+        %tmp.15 = getv ? :m_aDataSmooth;
+        symbol [ add %tmp.16 56 17 20 ];
+        %tmp.16 = getv function %tmp.15 :add;
+        %tmp.17 = 999.00001;
+        invoke %tmp.15 %tmp.16(%tmp.17);
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_54_35_57_2_stop:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_54_2_57_2_for_incr:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 54 ]
+        %tmp.18 = lgetv %i.1;
+        symbol [ i %tmp.18 54 26 27 ];
+        %tmp.19 = 1;
+        %tmp.20 = add %tmp.18 %tmp.19;
+        lputv %i.1 %tmp.20;
+        symbol [ i %i.1 54 26 27 ];
+        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_54_2_57_2_for_test;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_54_2_57_2_for_end:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 58 2 ]
+        %tmp.21 = 2.0;
+        symbol [ m_PlotMaxData ? 58 2 15 ];
+        putv self :m_PlotMaxData %tmp.21;
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 59 2 ]
+        %tmp.22 = 0.0;
+        symbol [ m_PlotMinData ? 59 2 15 ];
+        putv self :m_PlotMinData %tmp.22;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_48_33_61_1_stop:
+    }
+    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc"; @line = 64; @symbol_functiondef = [fillDemData,64,10,21]; ]
+    function fillDemData() {
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_64_23_71_1_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 65 2 ]
+        for @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_65_2_70_2_for_test @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_65_2_70_2_for_incr @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_65_2_70_2_for_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_65_2_70_2_for_init:
+        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_65_2_70_2_for_begin" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_65_2_70_2_for_end" ]
+        %i.1 = local;
+        symbol [ i %i.1 65 11 12 ];
+        %tmp.1 = 0;
+        lputv %i.1 %tmp.1;
+        symbol [ i %i.1 65 11 12 ];
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_65_2_70_2_for_test:
+        %tmp.2 = lgetv %i.1;
+        symbol [ i %tmp.2 65 18 19 ];
+        symbol [ m_Size %tmp.4 65 22 28 ];
+        %tmp.4 = getv ? :m_Size;
+        %tmp.5 = 3;
+        %tmp.6 = add %tmp.4 %tmp.5;
+        %tmp.7 = lt %tmp.2 %tmp.6;
+        bf %tmp.7 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_65_2_70_2_for_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_65_2_70_2_for_begin:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_65_41_70_2_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 66 3 ]
+        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_65_41_70_2_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_65_41_70_2_stop" ]
+        %demodata.2 = local;
+        symbol [ demodata %demodata.2 66 7 15 ];
+        symbol [ Math %tmp.8 66 18 22 ];
+        %tmp.8 = getm $.Toybox.Math;
+        symbol [ PI %tmp.9 66 23 25 ];
+        %tmp.9 = getv %tmp.8 :PI;
+        %tmp.10 = 2.0;
+        %tmp.11 = mul %tmp.9 %tmp.10;
+        lputv %demodata.2 %tmp.11;
+        symbol [ demodata %demodata.2 66 7 15 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 67 3 ]
+        symbol [ Math %tmp.12 67 14 18 ];
+        %tmp.12 = getm $.Toybox.Math;
+        symbol [ sin %tmp.13 67 19 22 ];
+        %tmp.13 = getv function %tmp.12 :sin;
+        %tmp.14 = lgetv %demodata.2;
+        symbol [ demodata %tmp.14 67 24 32 ];
+        %tmp.15 = lgetv %i.1;
+        symbol [ i %tmp.15 67 35 36 ];
+        %tmp.16 = mul %tmp.14 %tmp.15;
+        symbol [ m_Size %tmp.18 67 39 45 ];
+        %tmp.18 = getv ? :m_Size;
+        %tmp.19 = div %tmp.16 %tmp.18;
+        %tmp.20 = invoke %tmp.12 %tmp.13(%tmp.19);
+        lputv %demodata.2 %tmp.20;
+        symbol [ demodata %demodata.2 67 3 11 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 68 3 ]
+        %tmp.21 = lgetv %demodata.2;
+        symbol [ demodata %tmp.21 68 14 22 ];
+        %tmp.22 = 2;
+        %tmp.23 = add %tmp.21 %tmp.22;
+        lputv %demodata.2 %tmp.23;
+        symbol [ demodata %demodata.2 68 3 11 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 69 3 ]
+        %tmp.24 = self;
+        symbol [ me %tmp.24 69 3 5 ];
+        symbol [ push %tmp.25 69 6 10 ];
+        %tmp.25 = getv function %tmp.24 :push;
+        %tmp.26 = lgetv %demodata.2;
+        symbol [ demodata %tmp.26 69 12 20 ];
+        invoke %tmp.24 %tmp.25(%tmp.26);
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_65_41_70_2_stop:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_65_2_70_2_for_incr:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 65 ]
+        %tmp.27 = lgetv %i.1;
+        symbol [ i %tmp.27 65 32 33 ];
+        %tmp.28 = 1;
+        %tmp.29 = add %tmp.27 %tmp.28;
+        lputv %i.1 %tmp.29;
+        symbol [ i %i.1 65 32 33 ];
+        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_65_2_70_2_for_test;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_65_2_70_2_for_end:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_64_23_71_1_stop:
+    }
+    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc"; @line = 74; @symbol_functiondef = [push,74,10,14]; @symbol_param<0> = [newData,74,15,22]; ]
+    function push(newData) {
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_75_1_162_1_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 78 2 ]
+        symbol [ m_NowPointer %tmp.1 78 2 14 ];
+        %tmp.1 = getv self :m_NowPointer;
+        %tmp.2 = 1;
+        %tmp.3 = add %tmp.1 %tmp.2;
+        symbol [ m_NowPointer ? 78 2 14 ];
+        putv self :m_NowPointer dup %tmp.3;
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 79 2 ]
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_79_2_82_2_if_stmt:
+        symbol [ m_NowPointer %tmp.5 79 6 18 ];
+        %tmp.5 = getv ? :m_NowPointer;
+        symbol [ m_Size %tmp.7 79 20 26 ];
+        %tmp.7 = getv ? :m_Size;
+        %tmp.8 = gte %tmp.5 %tmp.7;
+        bf %tmp.8 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_79_2_82_2_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_79_2_82_2_if_true:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_79_27_82_2_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 80 3 ]
+        %tmp.9 = 0;
+        symbol [ m_NowPointer ? 80 3 15 ];
+        putv self :m_NowPointer %tmp.9;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_79_27_82_2_stop:
+        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_79_2_82_2_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_79_2_82_2_if_end:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 86 2 ]
+        symbol [ m_aData %tmp.10 86 2 9 ];
+        %tmp.10 = getv self :m_aData;
+        %tmp.11 = lgetv %newData;
+        symbol [ newData %tmp.11 86 26 33 ];
+        symbol [ m_NowPointer %tmp.13 86 10 22 ];
+        %tmp.13 = getv ? :m_NowPointer;
+        aputv %tmp.10 %tmp.13 %tmp.11;
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 93 2 ]
+        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_75_1_162_1_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_75_1_162_1_stop" ]
+        %Prev1Pointer.1 = local;
+        symbol [ Prev1Pointer %Prev1Pointer.1 93 6 18 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 94 2 ]
+        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_75_1_162_1_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_75_1_162_1_stop" ]
+        %Prev2Pointer.2 = local;
+        symbol [ Prev2Pointer %Prev2Pointer.2 94 6 18 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 95 2 ]
+        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_75_1_162_1_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_75_1_162_1_stop" ]
+        %Prev3Pointer.3 = local;
+        symbol [ Prev3Pointer %Prev3Pointer.3 95 6 18 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 96 2 ]
+        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_75_1_162_1_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_75_1_162_1_stop" ]
+        %Prev4Pointer.4 = local;
+        symbol [ Prev4Pointer %Prev4Pointer.4 96 6 18 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 97 2 ]
+        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_75_1_162_1_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_75_1_162_1_stop" ]
+        %DataPrev1.5 = local;
+        symbol [ DataPrev1 %DataPrev1.5 97 6 15 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 98 2 ]
+        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_75_1_162_1_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_75_1_162_1_stop" ]
+        %DataPrev2.6 = local;
+        symbol [ DataPrev2 %DataPrev2.6 98 6 15 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 99 2 ]
+        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_75_1_162_1_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_75_1_162_1_stop" ]
+        %DataPrev3.7 = local;
+        symbol [ DataPrev3 %DataPrev3.7 99 6 15 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 100 2 ]
+        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_75_1_162_1_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_75_1_162_1_stop" ]
+        %DataPrev4.8 = local;
+        symbol [ DataPrev4 %DataPrev4.8 100 6 15 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 101 2 ]
+        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_75_1_162_1_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_75_1_162_1_stop" ]
+        %SmootedDataPrev1.9 = local;
+        symbol [ SmootedDataPrev1 %SmootedDataPrev1.9 101 6 22 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 102 2 ]
+        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_75_1_162_1_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_75_1_162_1_stop" ]
+        %SmootedDataPrev2.10 = local;
+        symbol [ SmootedDataPrev2 %SmootedDataPrev2.10 102 6 22 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 105 2 ]
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_105_2_106_38_if_stmt:
+        symbol [ m_NowPointer %tmp.15 105 6 18 ];
+        %tmp.15 = getv ? :m_NowPointer;
+        %tmp.16 = 0;
+        %tmp.17 = eq %tmp.15 %tmp.16;
+        bf %tmp.17 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_105_2_106_38_if_else_false;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_105_2_106_38_if_true:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_105_22_105_47_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 105 23 ]
+        symbol [ m_Size %tmp.19 105 38 44 ];
+        %tmp.19 = getv ? :m_Size;
+        %tmp.20 = 1;
+        %tmp.21 = sub %tmp.19 %tmp.20;
+        lputv %Prev1Pointer.1 %tmp.21;
+        symbol [ Prev1Pointer %Prev1Pointer.1 105 23 35 ];
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_105_22_105_47_stop:
+        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_105_2_106_38_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_105_2_106_38_if_else_false:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_106_7_106_38_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 106 8 ]
+        symbol [ m_NowPointer %tmp.23 106 23 35 ];
+        %tmp.23 = getv ? :m_NowPointer;
+        %tmp.24 = 1;
+        %tmp.25 = sub %tmp.23 %tmp.24;
+        lputv %Prev1Pointer.1 %tmp.25;
+        symbol [ Prev1Pointer %Prev1Pointer.1 106 8 20 ];
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_106_7_106_38_stop:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_105_2_106_38_if_end:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 109 2 ]
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_109_2_110_38_if_stmt:
+        %tmp.26 = lgetv %Prev1Pointer.1;
+        symbol [ Prev1Pointer %tmp.26 109 6 18 ];
+        %tmp.27 = 0;
+        %tmp.28 = eq %tmp.26 %tmp.27;
+        bf %tmp.28 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_109_2_110_38_if_else_false;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_109_2_110_38_if_true:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_109_22_109_47_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 109 23 ]
+        symbol [ m_Size %tmp.30 109 38 44 ];
+        %tmp.30 = getv ? :m_Size;
+        %tmp.31 = 1;
+        %tmp.32 = sub %tmp.30 %tmp.31;
+        lputv %Prev2Pointer.2 %tmp.32;
+        symbol [ Prev2Pointer %Prev2Pointer.2 109 23 35 ];
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_109_22_109_47_stop:
+        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_109_2_110_38_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_109_2_110_38_if_else_false:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_110_7_110_38_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 110 8 ]
+        %tmp.33 = lgetv %Prev1Pointer.1;
+        symbol [ Prev1Pointer %tmp.33 110 23 35 ];
+        %tmp.34 = 1;
+        %tmp.35 = sub %tmp.33 %tmp.34;
+        lputv %Prev2Pointer.2 %tmp.35;
+        symbol [ Prev2Pointer %Prev2Pointer.2 110 8 20 ];
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_110_7_110_38_stop:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_109_2_110_38_if_end:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 113 2 ]
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_113_2_114_38_if_stmt:
+        %tmp.36 = lgetv %Prev2Pointer.2;
+        symbol [ Prev2Pointer %tmp.36 113 6 18 ];
+        %tmp.37 = 0;
+        %tmp.38 = eq %tmp.36 %tmp.37;
+        bf %tmp.38 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_113_2_114_38_if_else_false;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_113_2_114_38_if_true:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_113_22_113_47_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 113 23 ]
+        symbol [ m_Size %tmp.40 113 38 44 ];
+        %tmp.40 = getv ? :m_Size;
+        %tmp.41 = 1;
+        %tmp.42 = sub %tmp.40 %tmp.41;
+        lputv %Prev3Pointer.3 %tmp.42;
+        symbol [ Prev3Pointer %Prev3Pointer.3 113 23 35 ];
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_113_22_113_47_stop:
+        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_113_2_114_38_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_113_2_114_38_if_else_false:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_114_7_114_38_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 114 8 ]
+        %tmp.43 = lgetv %Prev2Pointer.2;
+        symbol [ Prev2Pointer %tmp.43 114 23 35 ];
+        %tmp.44 = 1;
+        %tmp.45 = sub %tmp.43 %tmp.44;
+        lputv %Prev3Pointer.3 %tmp.45;
+        symbol [ Prev3Pointer %Prev3Pointer.3 114 8 20 ];
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_114_7_114_38_stop:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_113_2_114_38_if_end:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 117 2 ]
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_117_2_118_38_if_stmt:
+        %tmp.46 = lgetv %Prev3Pointer.3;
+        symbol [ Prev3Pointer %tmp.46 117 6 18 ];
+        %tmp.47 = 0;
+        %tmp.48 = eq %tmp.46 %tmp.47;
+        bf %tmp.48 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_117_2_118_38_if_else_false;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_117_2_118_38_if_true:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_117_22_117_47_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 117 23 ]
+        symbol [ m_Size %tmp.50 117 38 44 ];
+        %tmp.50 = getv ? :m_Size;
+        %tmp.51 = 1;
+        %tmp.52 = sub %tmp.50 %tmp.51;
+        lputv %Prev4Pointer.4 %tmp.52;
+        symbol [ Prev4Pointer %Prev4Pointer.4 117 23 35 ];
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_117_22_117_47_stop:
+        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_117_2_118_38_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_117_2_118_38_if_else_false:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_118_7_118_38_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 118 8 ]
+        %tmp.53 = lgetv %Prev3Pointer.3;
+        symbol [ Prev3Pointer %tmp.53 118 23 35 ];
+        %tmp.54 = 1;
+        %tmp.55 = sub %tmp.53 %tmp.54;
+        lputv %Prev4Pointer.4 %tmp.55;
+        symbol [ Prev4Pointer %Prev4Pointer.4 118 8 20 ];
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_118_7_118_38_stop:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_117_2_118_38_if_end:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 120 2 ]
+        symbol [ m_aData %tmp.57 120 14 21 ];
+        %tmp.57 = getv ? :m_aData;
+        %tmp.58 = lgetv %Prev1Pointer.1;
+        symbol [ Prev1Pointer %tmp.58 120 22 34 ];
+        %tmp.59 = agetv %tmp.57 %tmp.58;
+        lputv %DataPrev1.5 %tmp.59;
+        symbol [ DataPrev1 %DataPrev1.5 120 2 11 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 121 2 ]
+        symbol [ m_aData %tmp.61 121 14 21 ];
+        %tmp.61 = getv ? :m_aData;
+        %tmp.62 = lgetv %Prev2Pointer.2;
+        symbol [ Prev2Pointer %tmp.62 121 22 34 ];
+        %tmp.63 = agetv %tmp.61 %tmp.62;
+        lputv %DataPrev2.6 %tmp.63;
+        symbol [ DataPrev2 %DataPrev2.6 121 2 11 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 122 2 ]
+        symbol [ m_aData %tmp.65 122 14 21 ];
+        %tmp.65 = getv ? :m_aData;
+        %tmp.66 = lgetv %Prev3Pointer.3;
+        symbol [ Prev3Pointer %tmp.66 122 22 34 ];
+        %tmp.67 = agetv %tmp.65 %tmp.66;
+        lputv %DataPrev3.7 %tmp.67;
+        symbol [ DataPrev3 %DataPrev3.7 122 2 11 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 123 2 ]
+        symbol [ m_aData %tmp.69 123 14 21 ];
+        %tmp.69 = getv ? :m_aData;
+        %tmp.70 = lgetv %Prev4Pointer.4;
+        symbol [ Prev4Pointer %tmp.70 123 22 34 ];
+        %tmp.71 = agetv %tmp.69 %tmp.70;
+        lputv %DataPrev4.8 %tmp.71;
+        symbol [ DataPrev4 %DataPrev4.8 123 2 11 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 125 2 ]
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_125_2_125_39_if_stmt:
+        %tmp.72 = lgetv %DataPrev1.5;
+        symbol [ DataPrev1 %tmp.72 125 6 15 ];
+        %tmp.73 = 900;
+        %tmp.74 = gt %tmp.72 %tmp.73;
+        bf %tmp.74 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_125_2_125_39_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_125_2_125_39_if_true:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_125_20_125_39_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 125 21 ]
+        %tmp.75 = lgetv %newData;
+        symbol [ newData %tmp.75 125 31 38 ];
+        lputv %DataPrev1.5 %tmp.75;
+        symbol [ DataPrev1 %DataPrev1.5 125 21 30 ];
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_125_20_125_39_stop:
+        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_125_2_125_39_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_125_2_125_39_if_end:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 126 2 ]
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_126_2_126_39_if_stmt:
+        %tmp.76 = lgetv %DataPrev2.6;
+        symbol [ DataPrev2 %tmp.76 126 6 15 ];
+        %tmp.77 = 900;
+        %tmp.78 = gt %tmp.76 %tmp.77;
+        bf %tmp.78 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_126_2_126_39_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_126_2_126_39_if_true:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_126_20_126_39_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 126 21 ]
+        %tmp.79 = lgetv %newData;
+        symbol [ newData %tmp.79 126 31 38 ];
+        lputv %DataPrev2.6 %tmp.79;
+        symbol [ DataPrev2 %DataPrev2.6 126 21 30 ];
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_126_20_126_39_stop:
+        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_126_2_126_39_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_126_2_126_39_if_end:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 127 2 ]
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_127_2_127_39_if_stmt:
+        %tmp.80 = lgetv %DataPrev3.7;
+        symbol [ DataPrev3 %tmp.80 127 6 15 ];
+        %tmp.81 = 900;
+        %tmp.82 = gt %tmp.80 %tmp.81;
+        bf %tmp.82 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_127_2_127_39_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_127_2_127_39_if_true:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_127_20_127_39_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 127 21 ]
+        %tmp.83 = lgetv %newData;
+        symbol [ newData %tmp.83 127 31 38 ];
+        lputv %DataPrev3.7 %tmp.83;
+        symbol [ DataPrev3 %DataPrev3.7 127 21 30 ];
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_127_20_127_39_stop:
+        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_127_2_127_39_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_127_2_127_39_if_end:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 128 2 ]
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_128_2_128_39_if_stmt:
+        %tmp.84 = lgetv %DataPrev4.8;
+        symbol [ DataPrev4 %tmp.84 128 6 15 ];
+        %tmp.85 = 900;
+        %tmp.86 = gt %tmp.84 %tmp.85;
+        bf %tmp.86 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_128_2_128_39_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_128_2_128_39_if_true:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_128_20_128_39_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 128 21 ]
+        %tmp.87 = lgetv %newData;
+        symbol [ newData %tmp.87 128 31 38 ];
+        lputv %DataPrev4.8 %tmp.87;
+        symbol [ DataPrev4 %DataPrev4.8 128 21 30 ];
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_128_20_128_39_stop:
+        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_128_2_128_39_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_128_2_128_39_if_end:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 130 2 ]
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_130_2_151_2_if_stmt:
+        symbol [ m_bCOG %tmp.89 130 6 12 ];
+        %tmp.89 = getv ? :m_bCOG;
+        bf %tmp.89 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_130_2_151_2_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_130_2_151_2_if_true:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_131_2_151_2_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 132 3 ]
+        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_131_2_151_2_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_131_2_151_2_stop" ]
+        %Quad0.11 = local;
+        symbol [ Quad0 %Quad0.11 132 7 12 ];
+        %tmp.90 = self;
+        symbol [ Quadrant %tmp.91 132 15 23 ];
+        %tmp.91 = getv function %tmp.90 :Quadrant;
+        %tmp.92 = lgetv %newData;
+        symbol [ newData %tmp.92 132 24 31 ];
+        %tmp.93 = invoke %tmp.90 %tmp.91(%tmp.92);
+        lputv %Quad0.11 %tmp.93;
+        symbol [ Quad0 %Quad0.11 132 7 12 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 133 3 ]
+        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_131_2_151_2_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_131_2_151_2_stop" ]
+        %Quad1.12 = local;
+        symbol [ Quad1 %Quad1.12 133 7 12 ];
+        %tmp.94 = self;
+        symbol [ Quadrant %tmp.95 133 15 23 ];
+        %tmp.95 = getv function %tmp.94 :Quadrant;
+        %tmp.96 = lgetv %DataPrev1.5;
+        symbol [ DataPrev1 %tmp.96 133 24 33 ];
+        %tmp.97 = invoke %tmp.94 %tmp.95(%tmp.96);
+        lputv %Quad1.12 %tmp.97;
+        symbol [ Quad1 %Quad1.12 133 7 12 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 134 3 ]
+        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_131_2_151_2_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_131_2_151_2_stop" ]
+        %Quad2.13 = local;
+        symbol [ Quad2 %Quad2.13 134 7 12 ];
+        %tmp.98 = self;
+        symbol [ Quadrant %tmp.99 134 15 23 ];
+        %tmp.99 = getv function %tmp.98 :Quadrant;
+        %tmp.100 = lgetv %DataPrev2.6;
+        symbol [ DataPrev2 %tmp.100 134 24 33 ];
+        %tmp.101 = invoke %tmp.98 %tmp.99(%tmp.100);
+        lputv %Quad2.13 %tmp.101;
+        symbol [ Quad2 %Quad2.13 134 7 12 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 135 3 ]
+        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_131_2_151_2_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_131_2_151_2_stop" ]
+        %Quad3.14 = local;
+        symbol [ Quad3 %Quad3.14 135 7 12 ];
+        %tmp.102 = self;
+        symbol [ Quadrant %tmp.103 135 15 23 ];
+        %tmp.103 = getv function %tmp.102 :Quadrant;
+        %tmp.104 = lgetv %DataPrev3.7;
+        symbol [ DataPrev3 %tmp.104 135 24 33 ];
+        %tmp.105 = invoke %tmp.102 %tmp.103(%tmp.104);
+        lputv %Quad3.14 %tmp.105;
+        symbol [ Quad3 %Quad3.14 135 7 12 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 136 3 ]
+        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_131_2_151_2_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_131_2_151_2_stop" ]
+        %Quad4.15 = local;
+        symbol [ Quad4 %Quad4.15 136 7 12 ];
+        %tmp.106 = self;
+        symbol [ Quadrant %tmp.107 136 15 23 ];
+        %tmp.107 = getv function %tmp.106 :Quadrant;
+        %tmp.108 = lgetv %DataPrev4.8;
+        symbol [ DataPrev4 %tmp.108 136 24 33 ];
+        %tmp.109 = invoke %tmp.106 %tmp.107(%tmp.108);
+        lputv %Quad4.15 %tmp.109;
+        symbol [ Quad4 %Quad4.15 136 7 12 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 139 3 ]
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_139_3_150_3_if_stmt:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_139_8_143_28_begin:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_139_8_142_28_begin:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_139_8_141_28_begin:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_139_8_140_28_begin:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_139_9_139_28_begin:
+        %tmp.110 = lgetv %Quad0.11;
+        symbol [ Quad0 %tmp.110 139 9 14 ];
+        %tmp.111 = 1;
+        %tmp.112 = eq %tmp.110 %tmp.111;
+        bt %tmp.112 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_140_7_140_28_true;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_139_21_139_28_false:
+        %tmp.113 = lgetv %Quad0.11;
+        symbol [ Quad0 %tmp.113 139 21 26 ];
+        %tmp.114 = 4;
+        %tmp.115 = eq %tmp.113 %tmp.114;
+        push %tmp.115;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_139_21_139_28_end:
+        %tmp.116 = phi [%tmp.112 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_139_9_139_28_begin] [%tmp.115 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_139_21_139_28_false] [%tmp.116 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_139_21_139_28_end];
+        bf %tmp.116 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_139_3_150_3_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_140_7_140_28_true:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_140_8_140_27_begin:
+        %tmp.117 = lgetv %Quad1.12;
+        symbol [ Quad1 %tmp.117 140 8 13 ];
+        %tmp.118 = 1;
+        %tmp.119 = eq %tmp.117 %tmp.118;
+        bt %tmp.119 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_141_7_141_28_true;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_140_20_140_27_false:
+        %tmp.120 = lgetv %Quad1.12;
+        symbol [ Quad1 %tmp.120 140 20 25 ];
+        %tmp.121 = 4;
+        %tmp.122 = eq %tmp.120 %tmp.121;
+        push %tmp.122;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_140_20_140_27_end:
+        %tmp.123 = phi [%tmp.119 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_140_8_140_27_begin] [%tmp.122 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_140_20_140_27_false] [%tmp.123 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_140_20_140_27_end];
+        push %tmp.123;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_140_7_140_28_end:
+        %tmp.124 = phi [%tmp.116 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_139_8_140_28_begin] [%tmp.123 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_140_7_140_28_true] [%tmp.124 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_140_7_140_28_end];
+        bf %tmp.124 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_139_3_150_3_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_141_7_141_28_true:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_141_8_141_27_begin:
+        %tmp.125 = lgetv %Quad2.13;
+        symbol [ Quad2 %tmp.125 141 8 13 ];
+        %tmp.126 = 1;
+        %tmp.127 = eq %tmp.125 %tmp.126;
+        bt %tmp.127 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_142_7_142_28_true;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_141_20_141_27_false:
+        %tmp.128 = lgetv %Quad2.13;
+        symbol [ Quad2 %tmp.128 141 20 25 ];
+        %tmp.129 = 4;
+        %tmp.130 = eq %tmp.128 %tmp.129;
+        push %tmp.130;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_141_20_141_27_end:
+        %tmp.131 = phi [%tmp.127 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_141_8_141_27_begin] [%tmp.130 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_141_20_141_27_false] [%tmp.131 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_141_20_141_27_end];
+        push %tmp.131;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_141_7_141_28_end:
+        %tmp.132 = phi [%tmp.124 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_139_8_141_28_begin] [%tmp.131 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_141_7_141_28_true] [%tmp.132 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_141_7_141_28_end];
+        bf %tmp.132 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_139_3_150_3_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_142_7_142_28_true:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_142_8_142_27_begin:
+        %tmp.133 = lgetv %Quad3.14;
+        symbol [ Quad3 %tmp.133 142 8 13 ];
+        %tmp.134 = 1;
+        %tmp.135 = eq %tmp.133 %tmp.134;
+        bt %tmp.135 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_143_7_143_28_true;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_142_20_142_27_false:
+        %tmp.136 = lgetv %Quad3.14;
+        symbol [ Quad3 %tmp.136 142 20 25 ];
+        %tmp.137 = 4;
+        %tmp.138 = eq %tmp.136 %tmp.137;
+        push %tmp.138;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_142_20_142_27_end:
+        %tmp.139 = phi [%tmp.135 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_142_8_142_27_begin] [%tmp.138 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_142_20_142_27_false] [%tmp.139 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_142_20_142_27_end];
+        push %tmp.139;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_142_7_142_28_end:
+        %tmp.140 = phi [%tmp.132 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_139_8_142_28_begin] [%tmp.139 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_142_7_142_28_true] [%tmp.140 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_142_7_142_28_end];
+        bf %tmp.140 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_139_3_150_3_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_143_7_143_28_true:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_143_8_143_27_begin:
+        %tmp.141 = lgetv %Quad4.15;
+        symbol [ Quad4 %tmp.141 143 8 13 ];
+        %tmp.142 = 1;
+        %tmp.143 = eq %tmp.141 %tmp.142;
+        bt %tmp.143 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_139_3_150_3_if_true;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_143_20_143_27_false:
+        %tmp.144 = lgetv %Quad4.15;
+        symbol [ Quad4 %tmp.144 143 20 25 ];
+        %tmp.145 = 4;
+        %tmp.146 = eq %tmp.144 %tmp.145;
+        push %tmp.146;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_143_20_143_27_end:
+        %tmp.147 = phi [%tmp.143 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_143_8_143_27_begin] [%tmp.146 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_143_20_143_27_false] [%tmp.147 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_143_20_143_27_end];
+        push %tmp.147;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_143_7_143_28_end:
+        %tmp.148 = phi [%tmp.140 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_139_8_143_28_begin] [%tmp.147 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_143_7_143_28_true] [%tmp.148 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_143_7_143_28_end];
+        bf %tmp.148 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_139_3_150_3_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_139_3_150_3_if_true:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_144_3_150_3_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 145 5 ]
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_145_5_145_48_if_stmt:
+        %tmp.149 = lgetv %Quad0.11;
+        symbol [ Quad0 %tmp.149 145 9 14 ];
+        %tmp.150 = 1;
+        %tmp.151 = eq %tmp.149 %tmp.150;
+        bf %tmp.151 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_145_5_145_48_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_145_5_145_48_if_true:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_145_19_145_48_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 145 21 ]
+        %tmp.152 = lgetv %newData;
+        symbol [ newData %tmp.152 145 31 38 ];
+        %tmp.153 = 360.0;
+        %tmp.154 = add %tmp.152 %tmp.153;
+        lputv %newData %tmp.154;
+        symbol [ newData %newData 145 21 28 ];
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_145_19_145_48_stop:
+        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_145_5_145_48_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_145_5_145_48_if_end:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 146 5 ]
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_146_5_146_52_if_stmt:
+        %tmp.155 = lgetv %Quad1.12;
+        symbol [ Quad1 %tmp.155 146 9 14 ];
+        %tmp.156 = 1;
+        %tmp.157 = eq %tmp.155 %tmp.156;
+        bf %tmp.157 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_146_5_146_52_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_146_5_146_52_if_true:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_146_19_146_52_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 146 21 ]
+        %tmp.158 = lgetv %DataPrev1.5;
+        symbol [ DataPrev1 %tmp.158 146 33 42 ];
+        %tmp.159 = 360.0;
+        %tmp.160 = add %tmp.158 %tmp.159;
+        lputv %DataPrev1.5 %tmp.160;
+        symbol [ DataPrev1 %DataPrev1.5 146 21 30 ];
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_146_19_146_52_stop:
+        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_146_5_146_52_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_146_5_146_52_if_end:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 147 5 ]
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_147_5_147_52_if_stmt:
+        %tmp.161 = lgetv %Quad2.13;
+        symbol [ Quad2 %tmp.161 147 9 14 ];
+        %tmp.162 = 1;
+        %tmp.163 = eq %tmp.161 %tmp.162;
+        bf %tmp.163 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_147_5_147_52_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_147_5_147_52_if_true:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_147_19_147_52_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 147 21 ]
+        %tmp.164 = lgetv %DataPrev2.6;
+        symbol [ DataPrev2 %tmp.164 147 33 42 ];
+        %tmp.165 = 360.0;
+        %tmp.166 = add %tmp.164 %tmp.165;
+        lputv %DataPrev2.6 %tmp.166;
+        symbol [ DataPrev2 %DataPrev2.6 147 21 30 ];
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_147_19_147_52_stop:
+        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_147_5_147_52_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_147_5_147_52_if_end:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 148 5 ]
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_148_5_148_52_if_stmt:
+        %tmp.167 = lgetv %Quad3.14;
+        symbol [ Quad3 %tmp.167 148 9 14 ];
+        %tmp.168 = 1;
+        %tmp.169 = eq %tmp.167 %tmp.168;
+        bf %tmp.169 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_148_5_148_52_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_148_5_148_52_if_true:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_148_19_148_52_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 148 21 ]
+        %tmp.170 = lgetv %DataPrev3.7;
+        symbol [ DataPrev3 %tmp.170 148 33 42 ];
+        %tmp.171 = 360.0;
+        %tmp.172 = add %tmp.170 %tmp.171;
+        lputv %DataPrev3.7 %tmp.172;
+        symbol [ DataPrev3 %DataPrev3.7 148 21 30 ];
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_148_19_148_52_stop:
+        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_148_5_148_52_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_148_5_148_52_if_end:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 149 5 ]
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_149_5_149_52_if_stmt:
+        %tmp.173 = lgetv %Quad4.15;
+        symbol [ Quad4 %tmp.173 149 9 14 ];
+        %tmp.174 = 1;
+        %tmp.175 = eq %tmp.173 %tmp.174;
+        bf %tmp.175 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_149_5_149_52_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_149_5_149_52_if_true:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_149_19_149_52_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 149 21 ]
+        %tmp.176 = lgetv %DataPrev4.8;
+        symbol [ DataPrev4 %tmp.176 149 33 42 ];
+        %tmp.177 = 360.0;
+        %tmp.178 = add %tmp.176 %tmp.177;
+        lputv %DataPrev4.8 %tmp.178;
+        symbol [ DataPrev4 %DataPrev4.8 149 21 30 ];
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_149_19_149_52_stop:
+        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_149_5_149_52_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_149_5_149_52_if_end:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_144_3_150_3_stop:
+        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_139_3_150_3_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_139_3_150_3_if_end:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_131_2_151_2_stop:
+        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_130_2_151_2_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_130_2_151_2_if_end:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 153 2 ]
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_153_2_161_2_if_stmt:
+        symbol [ m_nSmoothingWith %tmp.180 153 6 22 ];
+        %tmp.180 = getv ? :m_nSmoothingWith;
+        %tmp.181 = 2;
+        %tmp.182 = eq %tmp.180 %tmp.181;
+        bf %tmp.182 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_153_2_161_2_if_false;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_153_2_161_2_if_true:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_153_26_159_2_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 154 3 ]
+        %tmp.183 = lgetv %DataPrev4.8;
+        symbol [ DataPrev4 %tmp.183 154 23 32 ];
+        %tmp.184 = 1.5;
+        %tmp.185 = mul %tmp.183 %tmp.184;
+        %tmp.186 = lgetv %DataPrev3.7;
+        symbol [ DataPrev3 %tmp.186 154 39 48 ];
+        %tmp.187 = 2.0;
+        %tmp.188 = mul %tmp.186 %tmp.187;
+        %tmp.189 = add %tmp.185 %tmp.188;
+        %tmp.190 = lgetv %DataPrev2.6;
+        symbol [ DataPrev2 %tmp.190 154 55 64 ];
+        %tmp.191 = 3.0;
+        %tmp.192 = mul %tmp.190 %tmp.191;
+        %tmp.193 = add %tmp.189 %tmp.192;
+        %tmp.194 = lgetv %DataPrev1.5;
+        symbol [ DataPrev1 %tmp.194 154 71 80 ];
+        %tmp.195 = 2.0;
+        %tmp.196 = mul %tmp.194 %tmp.195;
+        %tmp.197 = add %tmp.193 %tmp.196;
+        %tmp.198 = lgetv %newData;
+        symbol [ newData %tmp.198 154 87 94 ];
+        %tmp.199 = 1.5;
+        %tmp.200 = mul %tmp.198 %tmp.199;
+        %tmp.201 = add %tmp.197 %tmp.200;
+        %tmp.202 = 10.0;
+        %tmp.203 = div %tmp.201 %tmp.202;
+        lputv %SmootedDataPrev2.10 %tmp.203;
+        symbol [ SmootedDataPrev2 %SmootedDataPrev2.10 154 3 19 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 155 3 ]
+        %tmp.204 = lgetv %DataPrev2.6;
+        symbol [ DataPrev2 %tmp.204 155 23 32 ];
+        %tmp.205 = lgetv %DataPrev1.5;
+        symbol [ DataPrev1 %tmp.205 155 35 44 ];
+        %tmp.206 = 2.0;
+        %tmp.207 = mul %tmp.205 %tmp.206;
+        %tmp.208 = add %tmp.204 %tmp.207;
+        %tmp.209 = lgetv %newData;
+        symbol [ newData %tmp.209 155 51 58 ];
+        %tmp.210 = add %tmp.208 %tmp.209;
+        %tmp.211 = 4.0;
+        %tmp.212 = div %tmp.210 %tmp.211;
+        lputv %SmootedDataPrev1.9 %tmp.212;
+        symbol [ SmootedDataPrev1 %SmootedDataPrev1.9 155 3 19 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 156 3 ]
+        symbol [ m_aDataSmooth %tmp.213 156 3 16 ];
+        %tmp.213 = getv self :m_aDataSmooth;
+        %tmp.214 = lgetv %SmootedDataPrev2.10;
+        symbol [ SmootedDataPrev2 %tmp.214 156 34 50 ];
+        %tmp.215 = lgetv %Prev2Pointer.2;
+        symbol [ Prev2Pointer %tmp.215 156 18 30 ];
+        aputv %tmp.213 %tmp.215 %tmp.214;
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 157 3 ]
+        symbol [ m_aDataSmooth %tmp.216 157 3 16 ];
+        %tmp.216 = getv self :m_aDataSmooth;
+        %tmp.217 = lgetv %SmootedDataPrev1.9;
+        symbol [ SmootedDataPrev1 %tmp.217 157 34 50 ];
+        %tmp.218 = lgetv %Prev1Pointer.1;
+        symbol [ Prev1Pointer %tmp.218 157 18 30 ];
+        aputv %tmp.216 %tmp.218 %tmp.217;
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 158 3 ]
+        symbol [ m_aDataSmooth %tmp.219 158 3 16 ];
+        %tmp.219 = getv self :m_aDataSmooth;
+        %tmp.220 = lgetv %newData;
+        symbol [ newData %tmp.220 158 34 41 ];
+        symbol [ m_NowPointer %tmp.222 158 18 30 ];
+        %tmp.222 = getv ? :m_NowPointer;
+        aputv %tmp.219 %tmp.222 %tmp.220;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_153_26_159_2_stop:
+        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_153_2_161_2_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_153_2_161_2_if_false:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 159 9 ]
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_159_9_161_2_if_stmt:
+        symbol [ m_nSmoothingWith %tmp.224 159 13 29 ];
+        %tmp.224 = getv ? :m_nSmoothingWith;
+        %tmp.225 = 0;
+        %tmp.226 = eq %tmp.224 %tmp.225;
+        bf %tmp.226 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_159_9_161_2_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_159_9_161_2_if_true:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_159_33_161_2_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 160 3 ]
+        symbol [ m_aDataSmooth %tmp.227 160 3 16 ];
+        %tmp.227 = getv self :m_aDataSmooth;
+        %tmp.228 = lgetv %newData;
+        symbol [ newData %tmp.228 160 34 41 ];
+        symbol [ m_NowPointer %tmp.230 160 18 30 ];
+        %tmp.230 = getv ? :m_NowPointer;
+        aputv %tmp.227 %tmp.230 %tmp.228;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_159_33_161_2_stop:
+        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_159_9_161_2_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_159_9_161_2_if_end:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_153_2_161_2_if_end:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_75_1_162_1_stop:
+    }
+    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc"; @line = 166; @symbol_functiondef = [getData,166,10,17]; @symbol_param<0> = [sinceNow,166,18,26]; ]
+    function getData(sinceNow) {
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_166_27_178_1_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 167 2 ]
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_167_2_167_48_if_stmt:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_167_6_167_34_begin:
+        %tmp.1 = lgetv %sinceNow;
+        symbol [ sinceNow %tmp.1 167 6 14 ];
+        symbol [ m_Size %tmp.3 167 15 21 ];
+        %tmp.3 = getv ? :m_Size;
+        %tmp.4 = gt %tmp.1 %tmp.3;
+        bt %tmp.4 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_167_2_167_48_if_true;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_167_25_167_34_false:
+        %tmp.5 = lgetv %sinceNow;
+        symbol [ sinceNow %tmp.5 167 25 33 ];
+        %tmp.6 = 0;
+        %tmp.7 = lt %tmp.5 %tmp.6;
+        push %tmp.7;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_167_25_167_34_end:
+        %tmp.8 = phi [%tmp.4 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_167_6_167_34_begin] [%tmp.7 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_167_25_167_34_false] [%tmp.8 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_167_25_167_34_end];
+        bf %tmp.8 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_167_2_167_48_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_167_2_167_48_if_true:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_167_36_167_48_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 167 37 ]
+        %tmp.9 = 0.0;
+        ret %tmp.9;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_167_36_167_48_stop:
+        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_167_2_167_48_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_167_2_167_48_if_end:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 169 2 ]
+        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_166_27_178_1_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_166_27_178_1_stop" ]
+        %i.1 = local;
+        symbol [ i %i.1 169 6 7 ];
+        symbol [ m_NowPointer %tmp.11 169 10 22 ];
+        %tmp.11 = getv ? :m_NowPointer;
+        %tmp.12 = lgetv %sinceNow;
+        symbol [ sinceNow %tmp.12 169 23 31 ];
+        %tmp.13 = sub %tmp.11 %tmp.12;
+        lputv %i.1 %tmp.13;
+        symbol [ i %i.1 169 6 7 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 171 2 ]
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_171_2_173_2_if_stmt:
+        %tmp.14 = lgetv %i.1;
+        symbol [ i %tmp.14 171 6 7 ];
+        %tmp.15 = 0;
+        %tmp.16 = lt %tmp.14 %tmp.15;
+        bf %tmp.16 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_171_2_173_2_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_171_2_173_2_if_true:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_171_10_173_2_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 172 3 ]
+        symbol [ m_Size %tmp.18 172 7 13 ];
+        %tmp.18 = getv ? :m_Size;
+        %tmp.19 = lgetv %i.1;
+        symbol [ i %tmp.19 172 17 18 ];
+        %tmp.20 = add %tmp.18 %tmp.19;
+        lputv %i.1 %tmp.20;
+        symbol [ i %i.1 172 3 4 ];
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_171_10_173_2_stop:
+        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_171_2_173_2_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_171_2_173_2_if_end:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 175 2 ]
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_175_2_175_34_if_stmt:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_175_6_175_20_begin:
+        %tmp.21 = lgetv %i.1;
+        symbol [ i %tmp.21 175 6 7 ];
+        symbol [ m_Size %tmp.23 175 8 14 ];
+        %tmp.23 = getv ? :m_Size;
+        %tmp.24 = gt %tmp.21 %tmp.23;
+        bt %tmp.24 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_175_2_175_34_if_true;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_175_18_175_20_false:
+        %tmp.25 = lgetv %i.1;
+        symbol [ i %tmp.25 175 18 19 ];
+        %tmp.26 = 0;
+        %tmp.27 = lt %tmp.25 %tmp.26;
+        push %tmp.27;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_175_18_175_20_end:
+        %tmp.28 = phi [%tmp.24 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_175_6_175_20_begin] [%tmp.27 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_175_18_175_20_false] [%tmp.28 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_175_18_175_20_end];
+        bf %tmp.28 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_175_2_175_34_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_175_2_175_34_if_true:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_175_22_175_34_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 175 23 ]
+        %tmp.29 = 0.0;
+        ret %tmp.29;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_175_22_175_34_stop:
+        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_175_2_175_34_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_175_2_175_34_if_end:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 177 2 ]
+        symbol [ m_aData %tmp.31 177 9 16 ];
+        %tmp.31 = getv ? :m_aData;
+        %tmp.32 = lgetv %i.1;
+        symbol [ i %tmp.32 177 17 18 ];
+        %tmp.33 = agetv %tmp.31 %tmp.32;
+        ret %tmp.33;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_166_27_178_1_stop:
+    }
+    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc"; @line = 180; @symbol_functiondef = [getSmoothedData,180,10,25]; @symbol_param<0> = [sinceNow,180,26,34]; ]
+    function getSmoothedData(sinceNow) {
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_180_35_199_1_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 181 2 ]
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_181_2_184_2_if_stmt:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_181_6_181_34_begin:
+        %tmp.1 = lgetv %sinceNow;
+        symbol [ sinceNow %tmp.1 181 6 14 ];
+        symbol [ m_Size %tmp.3 181 15 21 ];
+        %tmp.3 = getv ? :m_Size;
+        %tmp.4 = gt %tmp.1 %tmp.3;
+        bt %tmp.4 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_181_2_184_2_if_true;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_181_25_181_34_false:
+        %tmp.5 = lgetv %sinceNow;
+        symbol [ sinceNow %tmp.5 181 25 33 ];
+        %tmp.6 = 0;
+        %tmp.7 = lt %tmp.5 %tmp.6;
+        push %tmp.7;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_181_25_181_34_end:
+        %tmp.8 = phi [%tmp.4 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_181_6_181_34_begin] [%tmp.7 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_181_25_181_34_false] [%tmp.8 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_181_25_181_34_end];
+        bf %tmp.8 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_181_2_184_2_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_181_2_184_2_if_true:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_181_36_184_2_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 182 3 ]
+        symbol [ System %tmp.9 182 3 9 ];
+        %tmp.9 = getm $.Toybox.System;
+        symbol [ println %tmp.10 182 10 17 ];
+        %tmp.10 = getv function %tmp.9 :println;
+        %tmp.11 = "getSmoothedData() - SKAL IKKE SKJE";
+        invoke %tmp.9 %tmp.10(%tmp.11);
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 183 3 ]
+        %tmp.12 = 0.0;
+        ret %tmp.12;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_181_36_184_2_stop:
+        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_181_2_184_2_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_181_2_184_2_if_end:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 186 2 ]
+        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_180_35_199_1_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_180_35_199_1_stop" ]
+        %i.1 = local;
+        symbol [ i %i.1 186 6 7 ];
+        symbol [ m_NowPointer %tmp.14 186 10 22 ];
+        %tmp.14 = getv ? :m_NowPointer;
+        %tmp.15 = lgetv %sinceNow;
+        symbol [ sinceNow %tmp.15 186 23 31 ];
+        %tmp.16 = sub %tmp.14 %tmp.15;
+        lputv %i.1 %tmp.16;
+        symbol [ i %i.1 186 6 7 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 188 2 ]
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_188_2_191_2_if_stmt:
+        %tmp.17 = lgetv %i.1;
+        symbol [ i %tmp.17 188 6 7 ];
+        %tmp.18 = 0;
+        %tmp.19 = lt %tmp.17 %tmp.18;
+        bf %tmp.19 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_188_2_191_2_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_188_2_191_2_if_true:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_188_10_191_2_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 190 3 ]
+        symbol [ m_Size %tmp.21 190 7 13 ];
+        %tmp.21 = getv ? :m_Size;
+        %tmp.22 = lgetv %i.1;
+        symbol [ i %tmp.22 190 17 18 ];
+        %tmp.23 = add %tmp.21 %tmp.22;
+        lputv %i.1 %tmp.23;
+        symbol [ i %i.1 190 3 4 ];
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_188_10_191_2_stop:
+        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_188_2_191_2_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_188_2_191_2_if_end:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 193 2 ]
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_193_2_196_2_if_stmt:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_193_6_193_20_begin:
+        %tmp.24 = lgetv %i.1;
+        symbol [ i %tmp.24 193 6 7 ];
+        symbol [ m_Size %tmp.26 193 8 14 ];
+        %tmp.26 = getv ? :m_Size;
+        %tmp.27 = gt %tmp.24 %tmp.26;
+        bt %tmp.27 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_193_2_196_2_if_true;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_193_18_193_20_false:
+        %tmp.28 = lgetv %i.1;
+        symbol [ i %tmp.28 193 18 19 ];
+        %tmp.29 = 0;
+        %tmp.30 = lt %tmp.28 %tmp.29;
+        push %tmp.30;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_193_18_193_20_end:
+        %tmp.31 = phi [%tmp.27 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_193_6_193_20_begin] [%tmp.30 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_193_18_193_20_false] [%tmp.31 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_193_18_193_20_end];
+        bf %tmp.31 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_193_2_196_2_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_193_2_196_2_if_true:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_193_22_196_2_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 194 3 ]
+        symbol [ System %tmp.32 194 3 9 ];
+        %tmp.32 = getm $.Toybox.System;
+        symbol [ println %tmp.33 194 10 17 ];
+        %tmp.33 = getv function %tmp.32 :println;
+        %tmp.34 = "getSmoothedData() - SKAL HELLER IKKE SKJE";
+        invoke %tmp.32 %tmp.33(%tmp.34);
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 195 3 ]
+        %tmp.35 = 0.0;
+        ret %tmp.35;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_193_22_196_2_stop:
+        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_193_2_196_2_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_193_2_196_2_if_end:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 198 2 ]
+        symbol [ m_aDataSmooth %tmp.37 198 9 22 ];
+        %tmp.37 = getv ? :m_aDataSmooth;
+        %tmp.38 = lgetv %i.1;
+        symbol [ i %tmp.38 198 23 24 ];
+        %tmp.39 = agetv %tmp.37 %tmp.38;
+        ret %tmp.39;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_180_35_199_1_stop:
+    }
+    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc"; @line = 202; @symbol_functiondef = [Min,202,10,13]; ]
+    function Min() {
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_203_1_209_1_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 204 2 ]
+        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_203_1_209_1_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_203_1_209_1_stop" ]
+        %Minimum.1 = local;
+        symbol [ Minimum %Minimum.1 204 6 13 ];
+        %tmp.1 = 99;
+        lputv %Minimum.1 %tmp.1;
+        symbol [ Minimum %Minimum.1 204 6 13 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 205 2 ]
+        for @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_205_2_207_8_for_test @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_205_2_207_8_for_incr @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_205_2_207_8_for_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_205_2_207_8_for_init:
+        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_205_2_207_8_for_begin" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_205_2_207_8_for_end" ]
+        %i.2 = local;
+        symbol [ i %i.2 205 11 12 ];
+        %tmp.2 = 0;
+        lputv %i.2 %tmp.2;
+        symbol [ i %i.2 205 11 12 ];
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_205_2_207_8_for_test:
+        %tmp.3 = lgetv %i.2;
+        symbol [ i %tmp.3 205 18 19 ];
+        symbol [ m_aData %tmp.5 205 22 29 ];
+        %tmp.5 = getv ? :m_aData;
+        symbol [ size %tmp.6 205 30 34 ];
+        %tmp.6 = getv function %tmp.5 :size;
+        %tmp.7 = invoke %tmp.5 %tmp.6();
+        %tmp.8 = lt %tmp.3 %tmp.7;
+        bf %tmp.8 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_205_2_207_8_for_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_205_2_207_8_for_begin:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_205_47_207_8_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 206 9 ]
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_206_9_206_52_if_stmt:
+        symbol [ m_aData %tmp.10 206 13 20 ];
+        %tmp.10 = getv ? :m_aData;
+        %tmp.11 = lgetv %i.2;
+        symbol [ i %tmp.11 206 21 22 ];
+        %tmp.12 = agetv %tmp.10 %tmp.11;
+        %tmp.13 = lgetv %Minimum.1;
+        symbol [ Minimum %tmp.13 206 24 31 ];
+        %tmp.14 = lt %tmp.12 %tmp.13;
+        bf %tmp.14 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_206_9_206_52_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_206_9_206_52_if_true:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_206_32_206_52_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 206 33 ]
+        symbol [ m_aData %tmp.16 206 41 48 ];
+        %tmp.16 = getv ? :m_aData;
+        %tmp.17 = lgetv %i.2;
+        symbol [ i %tmp.17 206 49 50 ];
+        %tmp.18 = agetv %tmp.16 %tmp.17;
+        lputv %Minimum.1 %tmp.18;
+        symbol [ Minimum %Minimum.1 206 33 40 ];
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_206_32_206_52_stop:
+        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_206_9_206_52_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_206_9_206_52_if_end:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_205_47_207_8_stop:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_205_2_207_8_for_incr:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 205 ]
+        %tmp.19 = lgetv %i.2;
+        symbol [ i %tmp.19 205 38 39 ];
+        %tmp.20 = 1;
+        %tmp.21 = add %tmp.19 %tmp.20;
+        lputv %i.2 %tmp.21;
+        symbol [ i %i.2 205 38 39 ];
+        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_205_2_207_8_for_test;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_205_2_207_8_for_end:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 208 8 ]
+        %tmp.22 = lgetv %Minimum.1;
+        symbol [ Minimum %tmp.22 208 15 22 ];
+        ret %tmp.22;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_203_1_209_1_stop:
+    }
+    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc"; @line = 212; @symbol_functiondef = [Max,212,10,13]; ]
+    function Max() {
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_213_1_219_1_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 214 2 ]
+        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_213_1_219_1_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_213_1_219_1_stop" ]
+        %Maximum.1 = local;
+        symbol [ Maximum %Maximum.1 214 6 13 ];
+        %tmp.1 = 0;
+        lputv %Maximum.1 %tmp.1;
+        symbol [ Maximum %Maximum.1 214 6 13 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 215 2 ]
+        for @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_215_2_217_8_for_test @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_215_2_217_8_for_incr @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_215_2_217_8_for_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_215_2_217_8_for_init:
+        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_215_2_217_8_for_begin" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_215_2_217_8_for_end" ]
+        %i.2 = local;
+        symbol [ i %i.2 215 11 12 ];
+        %tmp.2 = 0;
+        lputv %i.2 %tmp.2;
+        symbol [ i %i.2 215 11 12 ];
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_215_2_217_8_for_test:
+        %tmp.3 = lgetv %i.2;
+        symbol [ i %tmp.3 215 18 19 ];
+        symbol [ m_aData %tmp.5 215 22 29 ];
+        %tmp.5 = getv ? :m_aData;
+        symbol [ size %tmp.6 215 30 34 ];
+        %tmp.6 = getv function %tmp.5 :size;
+        %tmp.7 = invoke %tmp.5 %tmp.6();
+        %tmp.8 = lt %tmp.3 %tmp.7;
+        bf %tmp.8 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_215_2_217_8_for_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_215_2_217_8_for_begin:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_215_47_217_8_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 216 9 ]
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_216_9_216_70_if_stmt:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_216_13_216_46_begin:
+        symbol [ m_aData %tmp.10 216 13 20 ];
+        %tmp.10 = getv ? :m_aData;
+        %tmp.11 = lgetv %i.2;
+        symbol [ i %tmp.11 216 21 22 ];
+        %tmp.12 = agetv %tmp.10 %tmp.11;
+        %tmp.13 = lgetv %Maximum.1;
+        symbol [ Maximum %tmp.13 216 24 31 ];
+        %tmp.14 = gt %tmp.12 %tmp.13;
+        bf %tmp.14 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_216_9_216_70_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_216_35_216_46_true:
+        symbol [ m_aData %tmp.16 216 35 42 ];
+        %tmp.16 = getv ? :m_aData;
+        %tmp.17 = lgetv %i.2;
+        symbol [ i %tmp.17 216 43 44 ];
+        %tmp.18 = agetv %tmp.16 %tmp.17;
+        %tmp.19 = 900;
+        %tmp.20 = lt %tmp.18 %tmp.19;
+        push %tmp.20;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_216_35_216_46_end:
+        %tmp.21 = phi [%tmp.14 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_216_13_216_46_begin] [%tmp.20 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_216_35_216_46_true] [%tmp.21 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_216_35_216_46_end];
+        bf %tmp.21 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_216_9_216_70_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_216_9_216_70_if_true:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_216_50_216_70_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 216 51 ]
+        symbol [ m_aData %tmp.23 216 59 66 ];
+        %tmp.23 = getv ? :m_aData;
+        %tmp.24 = lgetv %i.2;
+        symbol [ i %tmp.24 216 67 68 ];
+        %tmp.25 = agetv %tmp.23 %tmp.24;
+        lputv %Maximum.1 %tmp.25;
+        symbol [ Maximum %Maximum.1 216 51 58 ];
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_216_50_216_70_stop:
+        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_216_9_216_70_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_216_9_216_70_if_end:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_215_47_217_8_stop:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_215_2_217_8_for_incr:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 215 ]
+        %tmp.26 = lgetv %i.2;
+        symbol [ i %tmp.26 215 38 39 ];
+        %tmp.27 = 1;
+        %tmp.28 = add %tmp.26 %tmp.27;
+        lputv %i.2 %tmp.28;
+        symbol [ i %i.2 215 38 39 ];
+        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_215_2_217_8_for_test;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_215_2_217_8_for_end:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 218 8 ]
+        %tmp.29 = lgetv %Maximum.1;
+        symbol [ Maximum %tmp.29 218 15 22 ];
+        ret %tmp.29;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_213_1_219_1_stop:
+    }
+    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc"; @line = 221; @symbol_functiondef = [Print,221,10,15]; ]
+    function Print() {
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_222_1_232_1_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 223 2 ]
+        symbol [ System %tmp.1 223 2 8 ];
+        %tmp.1 = getm $.Toybox.System;
+        symbol [ println %tmp.2 223 9 16 ];
+        %tmp.2 = getv function %tmp.1 :println;
+        %tmp.3 = "Dynamics::Print() - m_NowPointer=";
+        %tmp.4 = self;
+        symbol [ me %tmp.4 223 55 57 ];
+        symbol [ m_NowPointer %tmp.5 223 58 70 ];
+        %tmp.5 = getv %tmp.4 :m_NowPointer;
+        %tmp.6 = add %tmp.3 %tmp.5;
+        invoke %tmp.1 %tmp.2(%tmp.6);
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 224 2 ]
+        for @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_224_2_231_8_for_test @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_224_2_231_8_for_incr @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_224_2_231_8_for_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_224_2_231_8_for_init:
+        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_224_2_231_8_for_begin" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_224_2_231_8_for_end" ]
+        %i.1 = local;
+        symbol [ i %i.1 224 11 12 ];
+        %tmp.7 = 0;
+        lputv %i.1 %tmp.7;
+        symbol [ i %i.1 224 11 12 ];
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_224_2_231_8_for_test:
+        %tmp.8 = lgetv %i.1;
+        symbol [ i %tmp.8 224 18 19 ];
+        symbol [ m_aData %tmp.10 224 22 29 ];
+        %tmp.10 = getv ? :m_aData;
+        symbol [ size %tmp.11 224 30 34 ];
+        %tmp.11 = getv function %tmp.10 :size;
+        %tmp.12 = invoke %tmp.10 %tmp.11();
+        %tmp.13 = lt %tmp.8 %tmp.12;
+        bf %tmp.13 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_224_2_231_8_for_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_224_2_231_8_for_begin:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_224_47_231_8_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 225 9 ]
+        symbol [ System %tmp.14 225 9 15 ];
+        %tmp.14 = getm $.Toybox.System;
+        symbol [ print %tmp.15 225 16 21 ];
+        %tmp.15 = getv function %tmp.14 :print;
+        %tmp.16 = "Dynamics[";
+        %tmp.17 = lgetv %i.1;
+        symbol [ i %tmp.17 225 36 37 ];
+        %tmp.18 = add %tmp.16 %tmp.17;
+        %tmp.19 = "]=";
+        %tmp.20 = add %tmp.18 %tmp.19;
+        symbol [ m_aData %tmp.22 225 47 54 ];
+        %tmp.22 = getv ? :m_aData;
+        %tmp.23 = lgetv %i.1;
+        symbol [ i %tmp.23 225 55 56 ];
+        %tmp.24 = agetv %tmp.22 %tmp.23;
+        %tmp.25 = add %tmp.20 %tmp.24;
+        %tmp.26 = " ";
+        %tmp.27 = add %tmp.25 %tmp.26;
+        invoke %tmp.14 %tmp.15(%tmp.27);
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 226 3 ]
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_226_3_230_3_if_stmt:
+        %tmp.28 = lgetv %i.1;
+        symbol [ i %tmp.28 226 7 8 ];
+        %tmp.29 = self;
+        symbol [ me %tmp.29 226 10 12 ];
+        symbol [ m_NowPointer %tmp.30 226 13 25 ];
+        %tmp.30 = getv %tmp.29 :m_NowPointer;
+        %tmp.31 = eq %tmp.28 %tmp.30;
+        bf %tmp.31 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_226_3_230_3_if_else_false;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_226_3_230_3_if_true:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_226_26_228_3_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 227 4 ]
+        symbol [ System %tmp.32 227 4 10 ];
+        %tmp.32 = getm $.Toybox.System;
+        symbol [ println %tmp.33 227 11 18 ];
+        %tmp.33 = getv function %tmp.32 :println;
+        %tmp.34 = "<-";
+        invoke %tmp.32 %tmp.33(%tmp.34);
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_226_26_228_3_stop:
+        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_226_3_230_3_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_226_3_230_3_if_else_false:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_228_10_230_3_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 229 4 ]
+        symbol [ System %tmp.35 229 4 10 ];
+        %tmp.35 = getm $.Toybox.System;
+        symbol [ println %tmp.36 229 11 18 ];
+        %tmp.36 = getv function %tmp.35 :println;
+        %tmp.37 = " ";
+        invoke %tmp.35 %tmp.36(%tmp.37);
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_228_10_230_3_stop:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_226_3_230_3_if_end:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_224_47_231_8_stop:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_224_2_231_8_for_incr:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 224 ]
+        %tmp.38 = lgetv %i.1;
+        symbol [ i %tmp.38 224 38 39 ];
+        %tmp.39 = 1;
+        %tmp.40 = add %tmp.38 %tmp.39;
+        lputv %i.1 %tmp.40;
+        symbol [ i %i.1 224 38 39 ];
+        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_224_2_231_8_for_test;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_224_2_231_8_for_end:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_222_1_232_1_stop:
+    }
+    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc"; @line = 234; @symbol_functiondef = [PrintReverse,234,10,22]; ]
+    function PrintReverse() {
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_235_1_241_1_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 236 2 ]
+        symbol [ System %tmp.1 236 2 8 ];
+        %tmp.1 = getm $.Toybox.System;
+        symbol [ println %tmp.2 236 9 16 ];
+        %tmp.2 = getv function %tmp.1 :println;
+        %tmp.3 = "Dynamics::PrintReverse()";
+        invoke %tmp.1 %tmp.2(%tmp.3);
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 237 2 ]
+        for @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_237_2_240_8_for_test @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_237_2_240_8_for_incr @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_237_2_240_8_for_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_237_2_240_8_for_init:
+        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_237_2_240_8_for_begin" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_237_2_240_8_for_end" ]
+        %sinceNow.1 = local;
+        symbol [ sinceNow %sinceNow.1 237 11 19 ];
+        %tmp.4 = 0;
+        lputv %sinceNow.1 %tmp.4;
+        symbol [ sinceNow %sinceNow.1 237 11 19 ];
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_237_2_240_8_for_test:
+        %tmp.5 = lgetv %sinceNow.1;
+        symbol [ sinceNow %tmp.5 237 25 33 ];
+        symbol [ m_Size %tmp.7 237 36 42 ];
+        %tmp.7 = getv ? :m_Size;
+        %tmp.8 = lt %tmp.5 %tmp.7;
+        bf %tmp.8 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_237_2_240_8_for_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_237_2_240_8_for_begin:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_237_60_240_8_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 238 9 ]
+        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_237_60_240_8_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_237_60_240_8_stop" ]
+        %Data.2 = local;
+        symbol [ Data %Data.2 238 13 17 ];
+        %tmp.9 = self;
+        symbol [ getData %tmp.10 238 20 27 ];
+        %tmp.10 = getv function %tmp.9 :getData;
+        %tmp.11 = lgetv %sinceNow.1;
+        symbol [ sinceNow %tmp.11 238 28 36 ];
+        %tmp.12 = invoke %tmp.9 %tmp.10(%tmp.11);
+        lputv %Data.2 %tmp.12;
+        symbol [ Data %Data.2 238 13 17 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 239 3 ]
+        symbol [ System %tmp.13 239 3 9 ];
+        %tmp.13 = getm $.Toybox.System;
+        symbol [ println %tmp.14 239 10 17 ];
+        %tmp.14 = getv function %tmp.13 :println;
+        %tmp.15 = "sinceNow=";
+        %tmp.16 = lgetv %sinceNow.1;
+        symbol [ sinceNow %tmp.16 239 32 40 ];
+        %tmp.17 = add %tmp.15 %tmp.16;
+        %tmp.18 = " Data=";
+        %tmp.19 = add %tmp.17 %tmp.18;
+        %tmp.20 = lgetv %Data.2;
+        symbol [ Data %tmp.20 239 54 58 ];
+        %tmp.21 = add %tmp.19 %tmp.20;
+        invoke %tmp.13 %tmp.14(%tmp.21);
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_237_60_240_8_stop:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_237_2_240_8_for_incr:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 237 ]
+        %tmp.22 = lgetv %sinceNow.1;
+        symbol [ sinceNow %tmp.22 237 44 52 ];
+        %tmp.23 = 1;
+        %tmp.24 = add %tmp.22 %tmp.23;
+        lputv %sinceNow.1 %tmp.24;
+        symbol [ sinceNow %sinceNow.1 237 44 52 ];
+        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_237_2_240_8_for_test;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_237_2_240_8_for_end:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_235_1_241_1_stop:
+    }
+    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc"; @line = 245; @symbol_functiondef = [drawPolarPlot,245,10,23]; @symbol_param<0> = [dc,245,24,26]; @symbol_param<1> = [width,245,28,33]; @symbol_param<2> = [height,245,35,41]; @symbol_param<3> = [WindDirection,245,43,56]; ]
+    function drawPolarPlot(dc, width, height, WindDirection) {
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_246_1_258_1_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 248 2 ]
+        for @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_248_2_256_2_for_test @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_248_2_256_2_for_incr @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_248_2_256_2_for_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_248_2_256_2_for_init:
+        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_248_2_256_2_for_begin" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_248_2_256_2_for_end" ]
+        %sinceNow.1 = local;
+        symbol [ sinceNow %sinceNow.1 248 11 19 ];
+        %tmp.1 = 0;
+        lputv %sinceNow.1 %tmp.1;
+        symbol [ sinceNow %sinceNow.1 248 11 19 ];
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_248_2_256_2_for_test:
+        %tmp.2 = lgetv %sinceNow.1;
+        symbol [ sinceNow %tmp.2 248 25 33 ];
+        symbol [ m_Size %tmp.4 248 36 42 ];
+        %tmp.4 = getv ? :m_Size;
+        %tmp.5 = lt %tmp.2 %tmp.4;
+        bf %tmp.5 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_248_2_256_2_for_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_248_2_256_2_for_begin:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_248_60_256_2_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 249 9 ]
+        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_248_60_256_2_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_248_60_256_2_stop" ]
+        %Data.2 = local;
+        symbol [ Data %Data.2 249 13 17 ];
+        %tmp.6 = self;
+        symbol [ getSmoothedData %tmp.7 249 20 35 ];
+        %tmp.7 = getv function %tmp.6 :getSmoothedData;
+        %tmp.8 = lgetv %sinceNow.1;
+        symbol [ sinceNow %tmp.8 249 36 44 ];
+        %tmp.9 = invoke %tmp.6 %tmp.7(%tmp.8);
+        lputv %Data.2 %tmp.9;
+        symbol [ Data %Data.2 249 13 17 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 250 3 ]
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_250_3_255_3_if_stmt:
+        %tmp.10 = lgetv %Data.2;
+        symbol [ Data %tmp.10 250 7 11 ];
+        %tmp.11 = 900;
+        %tmp.12 = lt %tmp.10 %tmp.11;
+        bf %tmp.12 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_250_3_255_3_if_else_false;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_250_3_255_3_if_true:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_251_3_253_3_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 252 4 ]
+        %tmp.13 = self;
+        symbol [ plotPolarCoordToWatchCoord %tmp.14 252 4 30 ];
+        %tmp.14 = getv function %tmp.13 :plotPolarCoordToWatchCoord;
+        %tmp.15 = lgetv %dc;
+        symbol [ dc %tmp.15 252 31 33 ];
+        %tmp.16 = lgetv %width;
+        symbol [ width %tmp.16 252 35 40 ];
+        %tmp.17 = lgetv %height;
+        symbol [ height %tmp.17 252 42 48 ];
+        %tmp.18 = lgetv %WindDirection;
+        symbol [ WindDirection %tmp.18 252 50 63 ];
+        %tmp.19 = lgetv %Data.2;
+        symbol [ Data %tmp.19 252 65 69 ];
+        %tmp.20 = lgetv %sinceNow.1;
+        symbol [ sinceNow %tmp.20 252 71 79 ];
+        invoke %tmp.13 %tmp.14(%tmp.15, %tmp.16, %tmp.17, %tmp.18, %tmp.19, %tmp.20);
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_251_3_253_3_stop:
+        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_250_3_255_3_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_250_3_255_3_if_else_false:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_250_3_255_3_if_end:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_248_60_256_2_stop:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_248_2_256_2_for_incr:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 248 ]
+        %tmp.21 = lgetv %sinceNow.1;
+        symbol [ sinceNow %tmp.21 248 44 52 ];
+        %tmp.22 = 1;
+        %tmp.23 = add %tmp.21 %tmp.22;
+        lputv %sinceNow.1 %tmp.23;
+        symbol [ sinceNow %sinceNow.1 248 44 52 ];
+        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_248_2_256_2_for_test;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_248_2_256_2_for_end:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_246_1_258_1_stop:
+    }
+    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc"; @line = 259; @symbol_functiondef = [plotPolarCoordToWatchCoord,259,10,36]; @symbol_param<0> = [dc,259,37,39]; @symbol_param<1> = [width,259,41,46]; @symbol_param<2> = [height,259,48,54]; @symbol_param<3> = [WindDirection,259,56,69]; @symbol_param<4> = [Data,259,71,75]; @symbol_param<5> = [sinceNow,259,77,85]; ]
+    function plotPolarCoordToWatchCoord(dc, width, height, WindDirection, Data, sinceNow) {
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_260_1_282_1_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 262 2 ]
+        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_260_1_282_1_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_260_1_282_1_stop" ]
+        %i.1 = local;
+        symbol [ i %i.1 262 6 7 ];
+        %tmp.1 = lgetv %WindDirection;
+        symbol [ WindDirection %tmp.1 262 12 25 ];
+        %tmp.2 = 90;
+        %tmp.3 = add %tmp.1 %tmp.2;
+        %tmp.4 = lgetv %Data;
+        symbol [ Data %tmp.4 262 29 33 ];
+        %tmp.5 = sub %tmp.3 %tmp.4;
+        %tmp.6 = sub 0 %tmp.5;
+        %tmp.7 = 180.0;
+        %tmp.8 = div %tmp.6 %tmp.7;
+        symbol [ Math %tmp.9 262 43 47 ];
+        %tmp.9 = getm $.Toybox.Math;
+        symbol [ PI %tmp.10 262 48 50 ];
+        %tmp.10 = getv %tmp.9 :PI;
+        %tmp.11 = mul %tmp.8 %tmp.10;
+        lputv %i.1 %tmp.11;
+        symbol [ i %i.1 262 6 7 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 263 8 ]
+        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_260_1_282_1_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_260_1_282_1_stop" ]
+        %X.2 = local;
+        symbol [ X %X.2 263 12 13 ];
+        %tmp.12 = lgetv %width;
+        symbol [ width %tmp.12 263 18 23 ];
+        %tmp.13 = 2;
+        %tmp.14 = div %tmp.12 %tmp.13;
+        %tmp.15 = 5;
+        %tmp.16 = sub %tmp.14 %tmp.15;
+        symbol [ m_Size %tmp.18 263 37 43 ];
+        %tmp.18 = getv ? :m_Size;
+        symbol [ toFloat %tmp.19 263 44 51 ];
+        %tmp.19 = getv function %tmp.18 :toFloat;
+        %tmp.20 = invoke %tmp.18 %tmp.19();
+        %tmp.21 = lgetv %sinceNow;
+        symbol [ sinceNow %tmp.21 263 54 62 ];
+        %tmp.22 = sub %tmp.20 %tmp.21;
+        symbol [ m_Size %tmp.24 263 64 70 ];
+        %tmp.24 = getv ? :m_Size;
+        %tmp.25 = div %tmp.22 %tmp.24;
+        %tmp.26 = mul %tmp.16 %tmp.25;
+        symbol [ Math %tmp.27 263 74 78 ];
+        %tmp.27 = getm $.Toybox.Math;
+        symbol [ cos %tmp.28 263 79 82 ];
+        %tmp.28 = getv function %tmp.27 :cos;
+        %tmp.29 = lgetv %i.1;
+        symbol [ i %tmp.29 263 83 84 ];
+        %tmp.30 = invoke %tmp.27 %tmp.28(%tmp.29);
+        %tmp.31 = mul %tmp.26 %tmp.30;
+        lputv %X.2 %tmp.31;
+        symbol [ X %X.2 263 12 13 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 264 8 ]
+        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_260_1_282_1_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_260_1_282_1_stop" ]
+        %Y.3 = local;
+        symbol [ Y %Y.3 264 12 13 ];
+        %tmp.32 = lgetv %height;
+        symbol [ height %tmp.32 264 18 24 ];
+        %tmp.33 = 2;
+        %tmp.34 = div %tmp.32 %tmp.33;
+        %tmp.35 = 5;
+        %tmp.36 = sub %tmp.34 %tmp.35;
+        symbol [ m_Size %tmp.38 264 37 43 ];
+        %tmp.38 = getv ? :m_Size;
+        symbol [ toFloat %tmp.39 264 44 51 ];
+        %tmp.39 = getv function %tmp.38 :toFloat;
+        %tmp.40 = invoke %tmp.38 %tmp.39();
+        %tmp.41 = lgetv %sinceNow;
+        symbol [ sinceNow %tmp.41 264 54 62 ];
+        %tmp.42 = sub %tmp.40 %tmp.41;
+        symbol [ m_Size %tmp.44 264 64 70 ];
+        %tmp.44 = getv ? :m_Size;
+        %tmp.45 = div %tmp.42 %tmp.44;
+        %tmp.46 = mul %tmp.36 %tmp.45;
+        symbol [ Math %tmp.47 264 74 78 ];
+        %tmp.47 = getm $.Toybox.Math;
+        symbol [ sin %tmp.48 264 79 82 ];
+        %tmp.48 = getv function %tmp.47 :sin;
+        %tmp.49 = lgetv %i.1;
+        symbol [ i %tmp.49 264 83 84 ];
+        %tmp.50 = invoke %tmp.47 %tmp.48(%tmp.49);
+        %tmp.51 = mul %tmp.46 %tmp.50;
+        lputv %Y.3 %tmp.51;
+        symbol [ Y %Y.3 264 12 13 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 265 2 ]
+        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_260_1_282_1_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_260_1_282_1_stop" ]
+        %WatchX.4 = local;
+        symbol [ WatchX %WatchX.4 265 6 12 ];
+        %tmp.52 = lgetv %X.2;
+        symbol [ X %tmp.52 265 15 16 ];
+        %tmp.53 = lgetv %width;
+        symbol [ width %tmp.53 265 20 25 ];
+        %tmp.54 = 2;
+        %tmp.55 = div %tmp.53 %tmp.54;
+        %tmp.56 = add %tmp.52 %tmp.55;
+        lputv %WatchX.4 %tmp.56;
+        symbol [ WatchX %WatchX.4 265 6 12 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 266 2 ]
+        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_260_1_282_1_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_260_1_282_1_stop" ]
+        %WatchY.5 = local;
+        symbol [ WatchY %WatchY.5 266 6 12 ];
+        %tmp.57 = lgetv %Y.3;
+        symbol [ Y %tmp.57 266 15 16 ];
+        %tmp.58 = lgetv %height;
+        symbol [ height %tmp.58 266 20 26 ];
+        %tmp.59 = 2;
+        %tmp.60 = div %tmp.58 %tmp.59;
+        %tmp.61 = add %tmp.57 %tmp.60;
+        lputv %WatchY.5 %tmp.61;
+        symbol [ WatchY %WatchY.5 266 6 12 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 268 2 ]
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_268_2_271_2_if_stmt:
+        symbol [ m_PrevWatchX %tmp.63 268 6 18 ];
+        %tmp.63 = getv ? :m_PrevWatchX;
+        %tmp.64 = null;
+        %tmp.65 = eq %tmp.63 %tmp.64;
+        bf %tmp.65 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_268_2_271_2_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_268_2_271_2_if_true:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_268_25_271_2_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 269 3 ]
+        %tmp.66 = lgetv %WatchX.4;
+        symbol [ WatchX %tmp.66 269 18 24 ];
+        symbol [ m_PrevWatchX ? 269 3 15 ];
+        putv self :m_PrevWatchX %tmp.66;
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 270 3 ]
+        %tmp.67 = lgetv %WatchY.5;
+        symbol [ WatchY %tmp.67 270 18 24 ];
+        symbol [ m_PrevWatchY ? 270 3 15 ];
+        putv self :m_PrevWatchY %tmp.67;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_268_25_271_2_stop:
+        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_268_2_271_2_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_268_2_271_2_if_end:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 272 2 ]
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_272_2_278_2_if_stmt:
+        %tmp.68 = lgetv %sinceNow;
+        symbol [ sinceNow %tmp.68 272 6 14 ];
+        %tmp.69 = 0;
+        %tmp.70 = eq %tmp.68 %tmp.69;
+        bf %tmp.70 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_272_2_278_2_if_false;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_272_2_278_2_if_true:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_272_18_275_2_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 273 3 ]
+        %tmp.71 = lgetv %WatchX.4;
+        symbol [ WatchX %tmp.71 273 18 24 ];
+        symbol [ m_PrevWatchX ? 273 3 15 ];
+        putv self :m_PrevWatchX %tmp.71;
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 274 3 ]
+        %tmp.72 = lgetv %WatchY.5;
+        symbol [ WatchY %tmp.72 274 18 24 ];
+        symbol [ m_PrevWatchY ? 274 3 15 ];
+        putv self :m_PrevWatchY %tmp.72;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_272_18_275_2_stop:
+        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_272_2_278_2_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_272_2_278_2_if_false:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 275 9 ]
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_275_9_278_2_if_stmt:
+        %tmp.73 = lgetv %sinceNow;
+        symbol [ sinceNow %tmp.73 275 13 21 ];
+        symbol [ m_Size %tmp.75 275 22 28 ];
+        %tmp.75 = getv ? :m_Size;
+        %tmp.76 = 1;
+        %tmp.77 = sub %tmp.75 %tmp.76;
+        %tmp.78 = lt %tmp.73 %tmp.77;
+        bf %tmp.78 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_275_9_278_2_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_275_9_278_2_if_true:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_275_31_278_2_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 276 3 ]
+        %tmp.79 = lgetv %dc;
+        symbol [ dc %tmp.79 276 3 5 ];
+        symbol [ drawLine %tmp.80 276 6 14 ];
+        %tmp.80 = getv function %tmp.79 :drawLine;
+        symbol [ m_PrevWatchX %tmp.82 276 15 27 ];
+        %tmp.82 = getv ? :m_PrevWatchX;
+        symbol [ m_PrevWatchY %tmp.84 276 29 41 ];
+        %tmp.84 = getv ? :m_PrevWatchY;
+        %tmp.85 = lgetv %WatchX.4;
+        symbol [ WatchX %tmp.85 276 43 49 ];
+        %tmp.86 = lgetv %WatchY.5;
+        symbol [ WatchY %tmp.86 276 51 57 ];
+        invoke %tmp.79 %tmp.80(%tmp.82, %tmp.84, %tmp.85, %tmp.86);
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_275_31_278_2_stop:
+        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_275_9_278_2_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_275_9_278_2_if_end:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_272_2_278_2_if_end:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 280 2 ]
+        %tmp.87 = lgetv %WatchX.4;
+        symbol [ WatchX %tmp.87 280 17 23 ];
+        symbol [ m_PrevWatchX ? 280 2 14 ];
+        putv self :m_PrevWatchX %tmp.87;
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 281 2 ]
+        %tmp.88 = lgetv %WatchY.5;
+        symbol [ WatchY %tmp.88 281 17 23 ];
+        symbol [ m_PrevWatchY ? 281 2 14 ];
+        putv self :m_PrevWatchY %tmp.88;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_260_1_282_1_stop:
+    }
+    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc"; @line = 287; @symbol_functiondef = [drawPlot,287,10,18]; @symbol_param<0> = [DX,287,19,21]; @symbol_param<1> = [DY,287,23,25]; @symbol_param<2> = [width,287,27,32]; @symbol_param<3> = [height,287,34,40]; @symbol_param<4> = [dc,287,42,44]; ]
+    function drawPlot(DX, DY, width, height, dc) {
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_288_1_351_1_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 295 2 ]
+        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_288_1_351_1_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_288_1_351_1_stop" ]
+        %dataMin.1 = local;
+        symbol [ dataMin %dataMin.1 295 6 13 ];
+        %tmp.1 = self;
+        symbol [ me %tmp.1 295 16 18 ];
+        symbol [ Min %tmp.2 295 19 22 ];
+        %tmp.2 = getv function %tmp.1 :Min;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        lputv %dataMin.1 %tmp.3;
+        symbol [ dataMin %dataMin.1 295 6 13 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 296 2 ]
+        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_288_1_351_1_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_288_1_351_1_stop" ]
+        %dataMax.2 = local;
+        symbol [ dataMax %dataMax.2 296 6 13 ];
+        %tmp.4 = self;
+        symbol [ me %tmp.4 296 16 18 ];
+        symbol [ Max %tmp.5 296 19 22 ];
+        %tmp.5 = getv function %tmp.4 :Max;
+        %tmp.6 = invoke %tmp.4 %tmp.5();
+        lputv %dataMax.2 %tmp.6;
+        symbol [ dataMax %dataMax.2 296 6 13 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 298 2 ]
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_298_2_302_2_if_stmt:
+        symbol [ m_PlotMinData %tmp.8 298 6 19 ];
+        %tmp.8 = getv ? :m_PlotMinData;
+        %tmp.9 = lgetv %dataMin.1;
+        symbol [ dataMin %tmp.9 298 22 29 ];
+        %tmp.10 = lt %tmp.8 %tmp.9;
+        bf %tmp.10 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_298_2_302_2_if_else_false;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_298_2_302_2_if_true:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_298_32_300_2_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 299 3 ]
+        symbol [ m_PlotMinData %tmp.12 299 19 32 ];
+        %tmp.12 = getv ? :m_PlotMinData;
+        %tmp.13 = 0.05;
+        %tmp.14 = add %tmp.12 %tmp.13;
+        symbol [ m_PlotMinData ? 299 3 16 ];
+        putv self :m_PlotMinData %tmp.14;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_298_32_300_2_stop:
+        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_298_2_302_2_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_298_2_302_2_if_else_false:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_300_9_302_2_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 301 3 ]
+        %tmp.15 = lgetv %dataMin.1;
+        symbol [ dataMin %tmp.15 301 19 26 ];
+        symbol [ m_PlotMinData ? 301 3 16 ];
+        putv self :m_PlotMinData %tmp.15;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_300_9_302_2_stop:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_298_2_302_2_if_end:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 304 2 ]
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_304_2_308_2_if_stmt:
+        symbol [ m_PlotMaxData %tmp.17 304 8 21 ];
+        %tmp.17 = getv ? :m_PlotMaxData;
+        %tmp.18 = lgetv %dataMax.2;
+        symbol [ dataMax %tmp.18 304 24 31 ];
+        %tmp.19 = gt %tmp.17 %tmp.18;
+        bf %tmp.19 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_304_2_308_2_if_else_false;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_304_2_308_2_if_true:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_304_35_306_2_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 305 3 ]
+        symbol [ m_PlotMaxData %tmp.21 305 19 32 ];
+        %tmp.21 = getv ? :m_PlotMaxData;
+        %tmp.22 = 0.05;
+        %tmp.23 = sub %tmp.21 %tmp.22;
+        symbol [ m_PlotMaxData ? 305 3 16 ];
+        putv self :m_PlotMaxData %tmp.23;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_304_35_306_2_stop:
+        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_304_2_308_2_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_304_2_308_2_if_else_false:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_306_9_308_2_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 307 3 ]
+        %tmp.24 = lgetv %dataMax.2;
+        symbol [ dataMax %tmp.24 307 19 26 ];
+        symbol [ m_PlotMaxData ? 307 3 16 ];
+        putv self :m_PlotMaxData %tmp.24;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_306_9_308_2_stop:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_304_2_308_2_if_end:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 311 2 ]
+        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_288_1_351_1_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_288_1_351_1_stop" ]
+        %DisplayAbsicce.3 = local;
+        symbol [ DisplayAbsicce %DisplayAbsicce.3 311 6 20 ];
+        symbol [ m_PlotMaxData %tmp.26 311 24 37 ];
+        %tmp.26 = getv ? :m_PlotMaxData;
+        symbol [ m_PlotMinData %tmp.28 311 40 53 ];
+        %tmp.28 = getv ? :m_PlotMinData;
+        %tmp.29 = add %tmp.26 %tmp.28;
+        %tmp.30 = 2.0;
+        %tmp.31 = div %tmp.29 %tmp.30;
+        lputv %DisplayAbsicce.3 %tmp.31;
+        symbol [ DisplayAbsicce %DisplayAbsicce.3 311 6 20 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 312 2 ]
+        %tmp.32 = lgetv %DisplayAbsicce.3;
+        symbol [ DisplayAbsicce %tmp.32 312 19 33 ];
+        symbol [ toLong %tmp.33 312 34 40 ];
+        %tmp.33 = getv function %tmp.32 :toLong;
+        %tmp.34 = invoke %tmp.32 %tmp.33();
+        lputv %DisplayAbsicce.3 %tmp.34;
+        symbol [ DisplayAbsicce %DisplayAbsicce.3 312 2 16 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 313 2 ]
+        %tmp.35 = lgetv %dc;
+        symbol [ dc %tmp.35 313 2 4 ];
+        symbol [ setColor %tmp.36 313 5 13 ];
+        %tmp.36 = getv function %tmp.35 :setColor;
+        symbol [ Graphics %tmp.37 313 14 22 ];
+        %tmp.37 = getm $.Toybox.Graphics;
+        symbol [ COLOR_DK_GREEN %tmp.38 313 23 37 ];
+        %tmp.38 = getv %tmp.37 :COLOR_DK_GREEN;
+        symbol [ Graphics %tmp.39 313 39 47 ];
+        %tmp.39 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.40 313 48 65 ];
+        %tmp.40 = getv %tmp.39 :COLOR_TRANSPARENT;
+        invoke %tmp.35 %tmp.36(%tmp.38, %tmp.40);
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 314 2 ]
+        %tmp.41 = lgetv %dc;
+        symbol [ dc %tmp.41 314 2 4 ];
+        symbol [ setPenWidth %tmp.42 314 5 16 ];
+        %tmp.42 = getv function %tmp.41 :setPenWidth;
+        %tmp.43 = 1;
+        invoke %tmp.41 %tmp.42(%tmp.43);
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 315 2 ]
+        %tmp.44 = self;
+        symbol [ plotCoordToWatchCoord %tmp.45 315 2 23 ];
+        %tmp.45 = getv function %tmp.44 :plotCoordToWatchCoord;
+        %tmp.46 = lgetv %dc;
+        symbol [ dc %tmp.46 315 24 26 ];
+        %tmp.47 = lgetv %DX;
+        symbol [ DX %tmp.47 315 28 30 ];
+        %tmp.48 = lgetv %DY;
+        symbol [ DY %tmp.48 315 32 34 ];
+        %tmp.49 = lgetv %width;
+        symbol [ width %tmp.49 315 36 41 ];
+        %tmp.50 = lgetv %height;
+        symbol [ height %tmp.50 315 43 49 ];
+        symbol [ m_PlotMaxData %tmp.52 315 51 64 ];
+        %tmp.52 = getv ? :m_PlotMaxData;
+        symbol [ m_PlotMinData %tmp.54 315 66 79 ];
+        %tmp.54 = getv ? :m_PlotMinData;
+        %tmp.55 = lgetv %DisplayAbsicce.3;
+        symbol [ DisplayAbsicce %tmp.55 315 81 95 ];
+        %tmp.56 = 0;
+        invoke %tmp.44 %tmp.45(%tmp.46, %tmp.47, %tmp.48, %tmp.49, %tmp.50, %tmp.52, %tmp.54, %tmp.55, %tmp.56);
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 316 2 ]
+        %tmp.57 = self;
+        symbol [ plotCoordToWatchCoord %tmp.58 316 2 23 ];
+        %tmp.58 = getv function %tmp.57 :plotCoordToWatchCoord;
+        %tmp.59 = lgetv %dc;
+        symbol [ dc %tmp.59 316 24 26 ];
+        %tmp.60 = lgetv %DX;
+        symbol [ DX %tmp.60 316 28 30 ];
+        %tmp.61 = lgetv %DY;
+        symbol [ DY %tmp.61 316 32 34 ];
+        %tmp.62 = lgetv %width;
+        symbol [ width %tmp.62 316 36 41 ];
+        %tmp.63 = lgetv %height;
+        symbol [ height %tmp.63 316 43 49 ];
+        symbol [ m_PlotMaxData %tmp.65 316 51 64 ];
+        %tmp.65 = getv ? :m_PlotMaxData;
+        symbol [ m_PlotMinData %tmp.67 316 66 79 ];
+        %tmp.67 = getv ? :m_PlotMinData;
+        %tmp.68 = lgetv %DisplayAbsicce.3;
+        symbol [ DisplayAbsicce %tmp.68 316 81 95 ];
+        symbol [ m_Size %tmp.70 316 97 103 ];
+        %tmp.70 = getv ? :m_Size;
+        %tmp.71 = 2;
+        %tmp.72 = sub %tmp.70 %tmp.71;
+        invoke %tmp.57 %tmp.58(%tmp.59, %tmp.60, %tmp.61, %tmp.62, %tmp.63, %tmp.65, %tmp.67, %tmp.68, %tmp.72);
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 318 2 ]
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_318_2_321_2_if_stmt:
+        %tmp.73 = lgetv %DisplayAbsicce.3;
+        symbol [ DisplayAbsicce %tmp.73 318 6 20 ];
+        %tmp.74 = 1;
+        %tmp.75 = add %tmp.73 %tmp.74;
+        symbol [ m_PlotMaxData %tmp.77 318 25 38 ];
+        %tmp.77 = getv ? :m_PlotMaxData;
+        %tmp.78 = lt %tmp.75 %tmp.77;
+        bf %tmp.78 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_318_2_321_2_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_318_2_321_2_if_true:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_318_39_321_2_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 319 3 ]
+        %tmp.79 = self;
+        symbol [ plotCoordToWatchCoord %tmp.80 319 3 24 ];
+        %tmp.80 = getv function %tmp.79 :plotCoordToWatchCoord;
+        %tmp.81 = lgetv %dc;
+        symbol [ dc %tmp.81 319 25 27 ];
+        %tmp.82 = lgetv %DX;
+        symbol [ DX %tmp.82 319 29 31 ];
+        %tmp.83 = lgetv %DY;
+        symbol [ DY %tmp.83 319 33 35 ];
+        %tmp.84 = lgetv %width;
+        symbol [ width %tmp.84 319 37 42 ];
+        %tmp.85 = lgetv %height;
+        symbol [ height %tmp.85 319 44 50 ];
+        symbol [ m_PlotMaxData %tmp.87 319 52 65 ];
+        %tmp.87 = getv ? :m_PlotMaxData;
+        symbol [ m_PlotMinData %tmp.89 319 67 80 ];
+        %tmp.89 = getv ? :m_PlotMinData;
+        %tmp.90 = lgetv %DisplayAbsicce.3;
+        symbol [ DisplayAbsicce %tmp.90 319 82 96 ];
+        %tmp.91 = 1;
+        %tmp.92 = add %tmp.90 %tmp.91;
+        %tmp.93 = 0;
+        invoke %tmp.79 %tmp.80(%tmp.81, %tmp.82, %tmp.83, %tmp.84, %tmp.85, %tmp.87, %tmp.89, %tmp.92, %tmp.93);
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 320 3 ]
+        %tmp.94 = self;
+        symbol [ plotCoordToWatchCoord %tmp.95 320 3 24 ];
+        %tmp.95 = getv function %tmp.94 :plotCoordToWatchCoord;
+        %tmp.96 = lgetv %dc;
+        symbol [ dc %tmp.96 320 25 27 ];
+        %tmp.97 = lgetv %DX;
+        symbol [ DX %tmp.97 320 29 31 ];
+        %tmp.98 = lgetv %DY;
+        symbol [ DY %tmp.98 320 33 35 ];
+        %tmp.99 = lgetv %width;
+        symbol [ width %tmp.99 320 37 42 ];
+        %tmp.100 = lgetv %height;
+        symbol [ height %tmp.100 320 44 50 ];
+        symbol [ m_PlotMaxData %tmp.102 320 52 65 ];
+        %tmp.102 = getv ? :m_PlotMaxData;
+        symbol [ m_PlotMinData %tmp.104 320 67 80 ];
+        %tmp.104 = getv ? :m_PlotMinData;
+        %tmp.105 = lgetv %DisplayAbsicce.3;
+        symbol [ DisplayAbsicce %tmp.105 320 82 96 ];
+        %tmp.106 = 1;
+        %tmp.107 = add %tmp.105 %tmp.106;
+        symbol [ m_Size %tmp.109 320 100 106 ];
+        %tmp.109 = getv ? :m_Size;
+        %tmp.110 = 2;
+        %tmp.111 = sub %tmp.109 %tmp.110;
+        invoke %tmp.94 %tmp.95(%tmp.96, %tmp.97, %tmp.98, %tmp.99, %tmp.100, %tmp.102, %tmp.104, %tmp.107, %tmp.111);
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_318_39_321_2_stop:
+        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_318_2_321_2_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_318_2_321_2_if_end:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 322 2 ]
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_322_2_325_2_if_stmt:
+        %tmp.112 = lgetv %DisplayAbsicce.3;
+        symbol [ DisplayAbsicce %tmp.112 322 6 20 ];
+        %tmp.113 = 1;
+        %tmp.114 = sub %tmp.112 %tmp.113;
+        symbol [ m_PlotMinData %tmp.116 322 25 38 ];
+        %tmp.116 = getv ? :m_PlotMinData;
+        %tmp.117 = gt %tmp.114 %tmp.116;
+        bf %tmp.117 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_322_2_325_2_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_322_2_325_2_if_true:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_322_39_325_2_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 323 3 ]
+        %tmp.118 = self;
+        symbol [ plotCoordToWatchCoord %tmp.119 323 3 24 ];
+        %tmp.119 = getv function %tmp.118 :plotCoordToWatchCoord;
+        %tmp.120 = lgetv %dc;
+        symbol [ dc %tmp.120 323 25 27 ];
+        %tmp.121 = lgetv %DX;
+        symbol [ DX %tmp.121 323 29 31 ];
+        %tmp.122 = lgetv %DY;
+        symbol [ DY %tmp.122 323 33 35 ];
+        %tmp.123 = lgetv %width;
+        symbol [ width %tmp.123 323 37 42 ];
+        %tmp.124 = lgetv %height;
+        symbol [ height %tmp.124 323 44 50 ];
+        symbol [ m_PlotMaxData %tmp.126 323 52 65 ];
+        %tmp.126 = getv ? :m_PlotMaxData;
+        symbol [ m_PlotMinData %tmp.128 323 67 80 ];
+        %tmp.128 = getv ? :m_PlotMinData;
+        %tmp.129 = lgetv %DisplayAbsicce.3;
+        symbol [ DisplayAbsicce %tmp.129 323 82 96 ];
+        %tmp.130 = 1;
+        %tmp.131 = sub %tmp.129 %tmp.130;
+        %tmp.132 = 0;
+        invoke %tmp.118 %tmp.119(%tmp.120, %tmp.121, %tmp.122, %tmp.123, %tmp.124, %tmp.126, %tmp.128, %tmp.131, %tmp.132);
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 324 3 ]
+        %tmp.133 = self;
+        symbol [ plotCoordToWatchCoord %tmp.134 324 3 24 ];
+        %tmp.134 = getv function %tmp.133 :plotCoordToWatchCoord;
+        %tmp.135 = lgetv %dc;
+        symbol [ dc %tmp.135 324 25 27 ];
+        %tmp.136 = lgetv %DX;
+        symbol [ DX %tmp.136 324 29 31 ];
+        %tmp.137 = lgetv %DY;
+        symbol [ DY %tmp.137 324 33 35 ];
+        %tmp.138 = lgetv %width;
+        symbol [ width %tmp.138 324 37 42 ];
+        %tmp.139 = lgetv %height;
+        symbol [ height %tmp.139 324 44 50 ];
+        symbol [ m_PlotMaxData %tmp.141 324 52 65 ];
+        %tmp.141 = getv ? :m_PlotMaxData;
+        symbol [ m_PlotMinData %tmp.143 324 67 80 ];
+        %tmp.143 = getv ? :m_PlotMinData;
+        %tmp.144 = lgetv %DisplayAbsicce.3;
+        symbol [ DisplayAbsicce %tmp.144 324 82 96 ];
+        %tmp.145 = 1;
+        %tmp.146 = sub %tmp.144 %tmp.145;
+        symbol [ m_Size %tmp.148 324 100 106 ];
+        %tmp.148 = getv ? :m_Size;
+        %tmp.149 = 2;
+        %tmp.150 = sub %tmp.148 %tmp.149;
+        invoke %tmp.133 %tmp.134(%tmp.135, %tmp.136, %tmp.137, %tmp.138, %tmp.139, %tmp.141, %tmp.143, %tmp.146, %tmp.150);
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_322_39_325_2_stop:
+        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_322_2_325_2_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_322_2_325_2_if_end:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 330 2 ]
+        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_288_1_351_1_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_288_1_351_1_stop" ]
+        %sinceNow.4 = local;
+        symbol [ sinceNow %sinceNow.4 330 6 14 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 331 2 ]
+        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_288_1_351_1_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_288_1_351_1_stop" ]
+        %Data.5 = local;
+        symbol [ Data %Data.5 331 6 10 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 332 2 ]
+        %tmp.151 = lgetv %dc;
+        symbol [ dc %tmp.151 332 2 4 ];
+        symbol [ setPenWidth %tmp.152 332 5 16 ];
+        %tmp.152 = getv function %tmp.151 :setPenWidth;
+        %tmp.153 = 7;
+        invoke %tmp.151 %tmp.152(%tmp.153);
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 333 2 ]
+        %tmp.154 = lgetv %dc;
+        symbol [ dc %tmp.154 333 2 4 ];
+        symbol [ setColor %tmp.155 333 5 13 ];
+        %tmp.155 = getv function %tmp.154 :setColor;
+        symbol [ Graphics %tmp.156 333 14 22 ];
+        %tmp.156 = getm $.Toybox.Graphics;
+        symbol [ COLOR_BLACK %tmp.157 333 23 34 ];
+        %tmp.157 = getv %tmp.156 :COLOR_BLACK;
+        symbol [ Graphics %tmp.158 333 36 44 ];
+        %tmp.158 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.159 333 45 62 ];
+        %tmp.159 = getv %tmp.158 :COLOR_TRANSPARENT;
+        invoke %tmp.154 %tmp.155(%tmp.157, %tmp.159);
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 334 2 ]
+        for @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_334_2_339_2_for_test @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_334_2_339_2_for_incr @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_334_2_339_2_for_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_334_2_339_2_for_init:
+        %tmp.160 = 0;
+        lputv %sinceNow.4 %tmp.160;
+        symbol [ sinceNow %sinceNow.4 334 7 15 ];
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_334_2_339_2_for_test:
+        %tmp.161 = lgetv %sinceNow.4;
+        symbol [ sinceNow %tmp.161 334 21 29 ];
+        symbol [ m_Size %tmp.163 334 32 38 ];
+        %tmp.163 = getv ? :m_Size;
+        %tmp.164 = 1;
+        %tmp.165 = sub %tmp.163 %tmp.164;
+        %tmp.166 = lt %tmp.161 %tmp.165;
+        bf %tmp.166 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_334_2_339_2_for_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_334_2_339_2_for_begin:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_334_58_339_2_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 335 9 ]
+        %tmp.167 = self;
+        symbol [ getSmoothedData %tmp.168 335 16 31 ];
+        %tmp.168 = getv function %tmp.167 :getSmoothedData;
+        %tmp.169 = lgetv %sinceNow.4;
+        symbol [ sinceNow %tmp.169 335 32 40 ];
+        %tmp.170 = invoke %tmp.167 %tmp.168(%tmp.169);
+        lputv %Data.5 %tmp.170;
+        symbol [ Data %Data.5 335 9 13 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 336 3 ]
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_336_3_338_3_if_stmt:
+        %tmp.171 = lgetv %Data.5;
+        symbol [ Data %tmp.171 336 7 11 ];
+        %tmp.172 = 900;
+        %tmp.173 = lt %tmp.171 %tmp.172;
+        bf %tmp.173 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_336_3_338_3_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_336_3_338_3_if_true:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_336_16_338_3_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 337 4 ]
+        %tmp.174 = self;
+        symbol [ plotCoordToWatchCoord %tmp.175 337 4 25 ];
+        %tmp.175 = getv function %tmp.174 :plotCoordToWatchCoord;
+        %tmp.176 = lgetv %dc;
+        symbol [ dc %tmp.176 337 26 28 ];
+        %tmp.177 = lgetv %DX;
+        symbol [ DX %tmp.177 337 30 32 ];
+        %tmp.178 = lgetv %DY;
+        symbol [ DY %tmp.178 337 34 36 ];
+        %tmp.179 = lgetv %width;
+        symbol [ width %tmp.179 337 38 43 ];
+        %tmp.180 = lgetv %height;
+        symbol [ height %tmp.180 337 45 51 ];
+        symbol [ m_PlotMaxData %tmp.182 337 53 66 ];
+        %tmp.182 = getv ? :m_PlotMaxData;
+        symbol [ m_PlotMinData %tmp.184 337 68 81 ];
+        %tmp.184 = getv ? :m_PlotMinData;
+        %tmp.185 = lgetv %Data.5;
+        symbol [ Data %tmp.185 337 83 87 ];
+        %tmp.186 = lgetv %sinceNow.4;
+        symbol [ sinceNow %tmp.186 337 89 97 ];
+        invoke %tmp.174 %tmp.175(%tmp.176, %tmp.177, %tmp.178, %tmp.179, %tmp.180, %tmp.182, %tmp.184, %tmp.185, %tmp.186);
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_336_16_338_3_stop:
+        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_336_3_338_3_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_336_3_338_3_if_end:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_334_58_339_2_stop:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_334_2_339_2_for_incr:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 334 ]
+        %tmp.187 = lgetv %sinceNow.4;
+        symbol [ sinceNow %tmp.187 334 42 50 ];
+        %tmp.188 = 1;
+        %tmp.189 = add %tmp.187 %tmp.188;
+        lputv %sinceNow.4 %tmp.189;
+        symbol [ sinceNow %sinceNow.4 334 42 50 ];
+        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_334_2_339_2_for_test;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_334_2_339_2_for_end:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 340 2 ]
+        %tmp.190 = lgetv %dc;
+        symbol [ dc %tmp.190 340 2 4 ];
+        symbol [ setPenWidth %tmp.191 340 5 16 ];
+        %tmp.191 = getv function %tmp.190 :setPenWidth;
+        %tmp.192 = 3;
+        invoke %tmp.190 %tmp.191(%tmp.192);
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 341 2 ]
+        %tmp.193 = lgetv %dc;
+        symbol [ dc %tmp.193 341 2 4 ];
+        symbol [ setColor %tmp.194 341 5 13 ];
+        %tmp.194 = getv function %tmp.193 :setColor;
+        symbol [ Graphics %tmp.195 341 14 22 ];
+        %tmp.195 = getm $.Toybox.Graphics;
+        symbol [ COLOR_GREEN %tmp.196 341 23 34 ];
+        %tmp.196 = getv %tmp.195 :COLOR_GREEN;
+        symbol [ Graphics %tmp.197 341 36 44 ];
+        %tmp.197 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.198 341 45 62 ];
+        %tmp.198 = getv %tmp.197 :COLOR_TRANSPARENT;
+        invoke %tmp.193 %tmp.194(%tmp.196, %tmp.198);
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 343 2 ]
+        for @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_343_2_349_2_for_test @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_343_2_349_2_for_incr @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_343_2_349_2_for_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_343_2_349_2_for_init:
+        %tmp.199 = 0;
+        lputv %sinceNow.4 %tmp.199;
+        symbol [ sinceNow %sinceNow.4 343 7 15 ];
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_343_2_349_2_for_test:
+        %tmp.200 = lgetv %sinceNow.4;
+        symbol [ sinceNow %tmp.200 343 21 29 ];
+        symbol [ m_Size %tmp.202 343 32 38 ];
+        %tmp.202 = getv ? :m_Size;
+        %tmp.203 = lt %tmp.200 %tmp.202;
+        bf %tmp.203 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_343_2_349_2_for_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_343_2_349_2_for_begin:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_343_56_349_2_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 344 12 ]
+        %tmp.204 = self;
+        symbol [ getSmoothedData %tmp.205 344 19 34 ];
+        %tmp.205 = getv function %tmp.204 :getSmoothedData;
+        %tmp.206 = lgetv %sinceNow.4;
+        symbol [ sinceNow %tmp.206 344 35 43 ];
+        %tmp.207 = invoke %tmp.204 %tmp.205(%tmp.206);
+        lputv %Data.5 %tmp.207;
+        symbol [ Data %Data.5 344 12 16 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 346 3 ]
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_346_3_348_3_if_stmt:
+        %tmp.208 = lgetv %Data.5;
+        symbol [ Data %tmp.208 346 7 11 ];
+        %tmp.209 = 900;
+        %tmp.210 = lt %tmp.208 %tmp.209;
+        bf %tmp.210 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_346_3_348_3_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_346_3_348_3_if_true:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_346_16_348_3_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 347 4 ]
+        %tmp.211 = self;
+        symbol [ plotCoordToWatchCoord %tmp.212 347 4 25 ];
+        %tmp.212 = getv function %tmp.211 :plotCoordToWatchCoord;
+        %tmp.213 = lgetv %dc;
+        symbol [ dc %tmp.213 347 26 28 ];
+        %tmp.214 = lgetv %DX;
+        symbol [ DX %tmp.214 347 30 32 ];
+        %tmp.215 = lgetv %DY;
+        symbol [ DY %tmp.215 347 34 36 ];
+        %tmp.216 = lgetv %width;
+        symbol [ width %tmp.216 347 38 43 ];
+        %tmp.217 = lgetv %height;
+        symbol [ height %tmp.217 347 45 51 ];
+        symbol [ m_PlotMaxData %tmp.219 347 53 66 ];
+        %tmp.219 = getv ? :m_PlotMaxData;
+        symbol [ m_PlotMinData %tmp.221 347 68 81 ];
+        %tmp.221 = getv ? :m_PlotMinData;
+        %tmp.222 = lgetv %Data.5;
+        symbol [ Data %tmp.222 347 83 87 ];
+        %tmp.223 = lgetv %sinceNow.4;
+        symbol [ sinceNow %tmp.223 347 89 97 ];
+        invoke %tmp.211 %tmp.212(%tmp.213, %tmp.214, %tmp.215, %tmp.216, %tmp.217, %tmp.219, %tmp.221, %tmp.222, %tmp.223);
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_346_16_348_3_stop:
+        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_346_3_348_3_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_346_3_348_3_if_end:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_343_56_349_2_stop:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_343_2_349_2_for_incr:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 343 ]
+        %tmp.224 = lgetv %sinceNow.4;
+        symbol [ sinceNow %tmp.224 343 40 48 ];
+        %tmp.225 = 1;
+        %tmp.226 = add %tmp.224 %tmp.225;
+        lputv %sinceNow.4 %tmp.226;
+        symbol [ sinceNow %sinceNow.4 343 40 48 ];
+        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_343_2_349_2_for_test;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_343_2_349_2_for_end:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_288_1_351_1_stop:
+    }
+    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc"; @line = 360; @symbol_functiondef = [plotCoordToWatchCoord,360,10,31]; @symbol_param<0> = [dc,360,32,34]; @symbol_param<1> = [DX,360,36,38]; @symbol_param<2> = [DY,360,40,42]; @symbol_param<3> = [width,360,44,49]; @symbol_param<4> = [height,360,51,57]; @symbol_param<5> = [dataMax,360,59,66]; @symbol_param<6> = [dataMin,360,68,75]; @symbol_param<7> = [data,360,77,81]; @symbol_param<8> = [time,360,83,87]; ]
+    function plotCoordToWatchCoord(dc, DX, DY, width, height, dataMax, dataMin, data, time) {
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_360_88_388_1_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 361 2 ]
+        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_360_88_388_1_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_360_88_388_1_stop" ]
+        %WatchX.1 = local;
+        symbol [ WatchX %WatchX.1 361 6 12 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 362 2 ]
+        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_360_88_388_1_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_360_88_388_1_stop" ]
+        %WatchY.2 = local;
+        symbol [ WatchY %WatchY.2 362 6 12 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 365 2 ]
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_365_2_371_2_if_stmt:
+        %tmp.1 = lgetv %dataMax;
+        symbol [ dataMax %tmp.1 365 8 15 ];
+        symbol [ toFloat %tmp.2 365 16 23 ];
+        %tmp.2 = getv function %tmp.1 :toFloat;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        %tmp.4 = lgetv %dataMin;
+        symbol [ dataMin %tmp.4 365 26 33 ];
+        %tmp.5 = sub %tmp.3 %tmp.4;
+        %tmp.6 = 0.0;
+        %tmp.7 = eq %tmp.5 %tmp.6;
+        bf %tmp.7 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_365_2_371_2_if_else_false;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_365_2_371_2_if_true:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_365_44_368_2_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 367 3 ]
+        ret ?;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_365_44_368_2_stop:
+        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_365_2_371_2_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_365_2_371_2_if_else_false:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_368_9_371_2_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 369 3 ]
+        %tmp.8 = lgetv %DX;
+        symbol [ DX %tmp.8 369 12 14 ];
+        %tmp.9 = lgetv %width;
+        symbol [ width %tmp.9 369 17 22 ];
+        %tmp.10 = add %tmp.8 %tmp.9;
+        %tmp.11 = lgetv %time;
+        symbol [ time %tmp.11 369 27 31 ];
+        symbol [ toFloat %tmp.12 369 32 39 ];
+        %tmp.12 = getv function %tmp.11 :toFloat;
+        %tmp.13 = invoke %tmp.11 %tmp.12();
+        symbol [ m_Size %tmp.15 369 42 48 ];
+        %tmp.15 = getv ? :m_Size;
+        symbol [ toFloat %tmp.16 369 49 56 ];
+        %tmp.16 = getv function %tmp.15 :toFloat;
+        %tmp.17 = invoke %tmp.15 %tmp.16();
+        %tmp.18 = div %tmp.13 %tmp.17;
+        %tmp.19 = lgetv %width;
+        symbol [ width %tmp.19 369 60 65 ];
+        symbol [ toFloat %tmp.20 369 66 73 ];
+        %tmp.20 = getv function %tmp.19 :toFloat;
+        %tmp.21 = invoke %tmp.19 %tmp.20();
+        %tmp.22 = mul %tmp.18 %tmp.21;
+        %tmp.23 = sub %tmp.10 %tmp.22;
+        lputv %WatchX.1 %tmp.23;
+        symbol [ WatchX %WatchX.1 369 3 9 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 370 3 ]
+        %tmp.24 = lgetv %DY;
+        symbol [ DY %tmp.24 370 12 14 ];
+        %tmp.25 = lgetv %height;
+        symbol [ height %tmp.25 370 17 23 ];
+        %tmp.26 = lgetv %dataMax;
+        symbol [ dataMax %tmp.26 370 28 35 ];
+        symbol [ toFloat %tmp.27 370 36 43 ];
+        %tmp.27 = getv function %tmp.26 :toFloat;
+        %tmp.28 = invoke %tmp.26 %tmp.27();
+        %tmp.29 = lgetv %data;
+        symbol [ data %tmp.29 370 46 50 ];
+        %tmp.30 = sub %tmp.28 %tmp.29;
+        %tmp.31 = lgetv %dataMax;
+        symbol [ dataMax %tmp.31 370 53 60 ];
+        symbol [ toFloat %tmp.32 370 61 68 ];
+        %tmp.32 = getv function %tmp.31 :toFloat;
+        %tmp.33 = invoke %tmp.31 %tmp.32();
+        %tmp.34 = lgetv %dataMin;
+        symbol [ dataMin %tmp.34 370 71 78 ];
+        %tmp.35 = sub %tmp.33 %tmp.34;
+        %tmp.36 = div %tmp.30 %tmp.35;
+        %tmp.37 = mul %tmp.25 %tmp.36;
+        %tmp.38 = add %tmp.24 %tmp.37;
+        lputv %WatchY.2 %tmp.38;
+        symbol [ WatchY %WatchY.2 370 3 9 ];
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_368_9_371_2_stop:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_365_2_371_2_if_end:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 374 2 ]
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_374_2_377_2_if_stmt:
+        symbol [ m_PrevWatchX %tmp.40 374 6 18 ];
+        %tmp.40 = getv ? :m_PrevWatchX;
+        %tmp.41 = null;
+        %tmp.42 = eq %tmp.40 %tmp.41;
+        bf %tmp.42 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_374_2_377_2_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_374_2_377_2_if_true:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_374_25_377_2_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 375 3 ]
+        %tmp.43 = lgetv %WatchX.1;
+        symbol [ WatchX %tmp.43 375 18 24 ];
+        symbol [ m_PrevWatchX ? 375 3 15 ];
+        putv self :m_PrevWatchX %tmp.43;
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 376 3 ]
+        %tmp.44 = lgetv %WatchY.2;
+        symbol [ WatchY %tmp.44 376 18 24 ];
+        symbol [ m_PrevWatchY ? 376 3 15 ];
+        putv self :m_PrevWatchY %tmp.44;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_374_25_377_2_stop:
+        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_374_2_377_2_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_374_2_377_2_if_end:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 379 2 ]
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_379_2_384_2_if_stmt:
+        %tmp.45 = lgetv %time;
+        symbol [ time %tmp.45 379 6 10 ];
+        %tmp.46 = 0;
+        %tmp.47 = eq %tmp.45 %tmp.46;
+        bf %tmp.47 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_379_2_384_2_if_false;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_379_2_384_2_if_true:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_379_14_382_2_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 380 3 ]
+        %tmp.48 = lgetv %WatchX.1;
+        symbol [ WatchX %tmp.48 380 18 24 ];
+        symbol [ m_PrevWatchX ? 380 3 15 ];
+        putv self :m_PrevWatchX %tmp.48;
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 381 3 ]
+        %tmp.49 = lgetv %WatchY.2;
+        symbol [ WatchY %tmp.49 381 18 24 ];
+        symbol [ m_PrevWatchY ? 381 3 15 ];
+        putv self :m_PrevWatchY %tmp.49;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_379_14_382_2_stop:
+        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_379_2_384_2_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_379_2_384_2_if_false:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 382 9 ]
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_382_9_384_2_if_stmt:
+        %tmp.50 = lgetv %time;
+        symbol [ time %tmp.50 382 13 17 ];
+        symbol [ m_Size %tmp.52 382 18 24 ];
+        %tmp.52 = getv ? :m_Size;
+        %tmp.53 = 1;
+        %tmp.54 = sub %tmp.52 %tmp.53;
+        %tmp.55 = lt %tmp.50 %tmp.54;
+        bf %tmp.55 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_382_9_384_2_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_382_9_384_2_if_true:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_382_27_384_2_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 383 3 ]
+        %tmp.56 = lgetv %dc;
+        symbol [ dc %tmp.56 383 3 5 ];
+        symbol [ drawLine %tmp.57 383 6 14 ];
+        %tmp.57 = getv function %tmp.56 :drawLine;
+        symbol [ m_PrevWatchX %tmp.59 383 15 27 ];
+        %tmp.59 = getv ? :m_PrevWatchX;
+        symbol [ m_PrevWatchY %tmp.61 383 29 41 ];
+        %tmp.61 = getv ? :m_PrevWatchY;
+        %tmp.62 = lgetv %WatchX.1;
+        symbol [ WatchX %tmp.62 383 43 49 ];
+        %tmp.63 = lgetv %WatchY.2;
+        symbol [ WatchY %tmp.63 383 51 57 ];
+        invoke %tmp.56 %tmp.57(%tmp.59, %tmp.61, %tmp.62, %tmp.63);
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_382_27_384_2_stop:
+        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_382_9_384_2_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_382_9_384_2_if_end:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_379_2_384_2_if_end:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 386 2 ]
+        %tmp.64 = lgetv %WatchX.1;
+        symbol [ WatchX %tmp.64 386 17 23 ];
+        symbol [ m_PrevWatchX ? 386 2 14 ];
+        putv self :m_PrevWatchX %tmp.64;
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc" 387 2 ]
+        %tmp.65 = lgetv %WatchY.2;
+        symbol [ WatchY %tmp.65 387 17 23 ];
+        symbol [ m_PrevWatchY ? 387 2 14 ];
+        putv self :m_PrevWatchY %tmp.65;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDynamics_mc_360_88_388_1_stop:
+    }
+}
+[ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDynamics.mc"; @line = 2; ]
+<init> {
+}

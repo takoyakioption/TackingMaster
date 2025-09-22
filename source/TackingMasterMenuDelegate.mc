@@ -101,20 +101,16 @@ class Menu2SampleSubMenuDelegate extends WatchUi.Menu2InputDelegate {
         //Draw Boat
         var MenuItem = item.getId();
  //       System.println("Menu2SampleSubMenuDelegate::onSelect() - iD=" + MenuItem + " enabled=" + item.isEnabled() );
-        if (MenuItem.equals("idDrawBoat")){
-//	        System.println("Menu2SampleSubMenuDelegate::onSelect()::DrawBoat");
-    		Application.Storage.setValue("DrawBoat", item.isEnabled()); 
-    	} else if (MenuItem.equals("idDrawNWSE")){
-//	        System.println("Menu2SampleSubMenuDelegate::onSelect()::DrawNWSE");
-    		Application.Storage.setValue("DrawNWSE", item.isEnabled()); 
-		} else if (MenuItem.equals("idDrawSpeedPlot")){
-//	        System.println("Menu2SampleSubMenuDelegate::onSelect()::DrawSpeedPlot");
-    		Application.Storage.setValue("DrawSpeedPlot", item.isEnabled()); 
-		} else if (MenuItem.equals("idDrawPolarCogPlot")){
-//	        System.println("Menu2SampleSubMenuDelegate::onSelect()::DrawPolarCogPlot");
-    		Application.Storage.setValue("DrawPolarCogPlot", item.isEnabled()); 
-		} else {
-//	        System.println("Menu2SampleSubMenuDelegate::onSelect()::else");
+        var toggle = item as WatchUi.ToggleMenuItem;
+        if (toggle == null) { return; }
+        if (MenuItem.equals("idDrawBoat")) {
+        	Application.Storage.setValue("DrawBoat", toggle.isEnabled());
+        } else if (MenuItem.equals("idDrawNWSE")) {
+        	Application.Storage.setValue("DrawNWSE", toggle.isEnabled());
+        } else if (MenuItem.equals("idDrawSpeedPlot")) {
+        	Application.Storage.setValue("DrawSpeedPlot", toggle.isEnabled());
+        } else if (MenuItem.equals("idDrawPolarCogPlot")) {
+        	Application.Storage.setValue("DrawPolarCogPlot", toggle.isEnabled());
         }
 
         WatchUi.requestUpdate();
