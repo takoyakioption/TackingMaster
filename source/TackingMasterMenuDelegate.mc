@@ -7,12 +7,11 @@ using Toybox.Math;
 // Find COG / Heading
 //===================
 function getCOG() {
-	var positionInfo = Position.getInfo();
-	var Heading_deg = 0;
-	if(positionInfo!=null){
-		Heading_deg = (positionInfo.heading)/Math.PI*180;
-	}
-	return Heading_deg;
+    var positionInfo = Position.getInfo();
+    if (positionInfo != null && positionInfo.heading != null) {
+        return (positionInfo.heading) / Math.PI * 180;
+    }
+    return 0;
 }
 
 
@@ -32,6 +31,7 @@ class TackingMasterMenuDelegate extends WatchUi.Menu2InputDelegate {
 	        var WindDirection = COG-45;
         	Application.Storage.setValue("WindDirection", WindDirection);
 	        WatchUi.popView(WatchUi.SLIDE_DOWN);
+            return;
         } else if ( item.getId().equals("idSetStarbWD") ) {
             //Set starboard tack
 //          System.println("TackingMasterMenuDelegate::onSelect() - idSetStarbWD");
@@ -39,6 +39,7 @@ class TackingMasterMenuDelegate extends WatchUi.Menu2InputDelegate {
 	        var WindDirection = COG+45;
         	Application.Storage.setValue("WindDirection", WindDirection);
 	        WatchUi.popView(WatchUi.SLIDE_DOWN);
+            return;
         } else if ( item.getId().equals("idSettings") ) {
 //          System.println("TackingMasterMenuDelegate::onSelect() - idSettings");
             var settingsMenu = new WatchUi.Menu2({:title=>WatchUi.loadResource(Rez.Strings.menu_label_Settings)});
@@ -51,35 +52,24 @@ class TackingMasterMenuDelegate extends WatchUi.Menu2InputDelegate {
 			var strDrawSpeedPlot = WatchUi.loadResource(Rez.Strings.menu_label_DrawSpeedPlot);
 			var strDrawPolarCogPlot = WatchUi.loadResource(Rez.Strings.menu_label_DrawPolarCogPlot);
 
-    		// Get settings
-    		var bDrawBoat = Application.Storage.getValue("DrawBoat");   	
-    		if (bDrawBoat!=false) {bDrawBoat = true;} 
-    			else {bDrawBoat = false;}
-    		var bDrawNWSE = Application.Storage.getValue("DrawNWSE");   
-    		if (bDrawNWSE!=false) {bDrawNWSE = true;} 
-    			else {bDrawNWSE = false;}
-    		var bDrawSpeedPlot = Application.Storage.getValue("DrawSpeedPlot");   
-    		if (bDrawSpeedPlot!=false) {bDrawSpeedPlot = true;} 
-    			else {bDrawSpeedPlot = false;}
-    		var bDrawPolarCogPlot = Application.Storage.getValue("DrawPolarCogPlot");   
-    		if (bDrawPolarCogPlot!=false) {bDrawPolarCogPlot = true;} 
-    			else {bDrawPolarCogPlot = false;}
+            // Load current toggles (normalize to Boolean)
+            // NOTE: Storage may return Null; treat anything other than 'false' as 'true'
+            var bDrawBoat        = (Application.Storage.getValue("DrawBoat")        != false);
+            var bDrawNWSE        = (Application.Storage.getValue("DrawNWSE")        != false);
+            var bDrawSpeedPlot   = (Application.Storage.getValue("DrawSpeedPlot")   != false);
+            var bDrawPolarCogPlot= (Application.Storage.getValue("DrawPolarCogPlot")!= false);
 
+            // Build the settings menu first
+    		settingsMenu.addItem(new WatchUi.ToggleMenuItem(strDrawBoat,         {:enabled=>strShow, :disabled=>strHide}, "idDrawBoat",        bDrawBoat,        {:alignment=>WatchUi.MenuItem.MENU_ITEM_LABEL_ALIGN_LEFT}));
+            settingsMenu.addItem(new WatchUi.ToggleMenuItem(strDrawNWSE,         {:enabled=>strShow, :disabled=>strHide}, "idDrawNWSE",        bDrawNWSE,        {:alignment=>WatchUi.MenuItem.MENU_ITEM_LABEL_ALIGN_LEFT}));
+            settingsMenu.addItem(new WatchUi.ToggleMenuItem(strDrawSpeedPlot,    {:enabled=>strShow, :disabled=>strHide}, "idDrawSpeedPlot",   bDrawSpeedPlot,   {:alignment=>WatchUi.MenuItem.MENU_ITEM_LABEL_ALIGN_LEFT}));
+            settingsMenu.addItem(new WatchUi.ToggleMenuItem(strDrawPolarCogPlot, {:enabled=>strShow, :disabled=>strHide}, "idDrawPolarCogPlot",bDrawPolarCogPlot,{:alignment=>WatchUi.MenuItem.MENU_ITEM_LABEL_ALIGN_LEFT}));
 
-			//Build the settings-menu
-            settingsMenu.addItem(new WatchUi.ToggleMenuItem(strDrawBoat, {:enabled=>strShow, :disabled=>strHide}, "idDrawBoat", bDrawBoat, {:alignment=>WatchUi.MenuItem.MENU_ITEM_LABEL_ALIGN_LEFT}));
-            WatchUi.pushView(settingsMenu, new Menu2SampleSubMenuDelegate(), WatchUi.SLIDE_UP );
-            settingsMenu.addItem(new WatchUi.ToggleMenuItem(strDrawNWSE, {:enabled=>strShow, :disabled=>strHide}, "idDrawNWSE", bDrawNWSE, {:alignment=>WatchUi.MenuItem.MENU_ITEM_LABEL_ALIGN_LEFT}));
-            WatchUi.pushView(settingsMenu, new Menu2SampleSubMenuDelegate(), WatchUi.SLIDE_UP );
-            settingsMenu.addItem(new WatchUi.ToggleMenuItem(strDrawSpeedPlot, {:enabled=>strShow, :disabled=>strHide}, "idDrawSpeedPlot", bDrawSpeedPlot, {:alignment=>WatchUi.MenuItem.MENU_ITEM_LABEL_ALIGN_LEFT}));
-            WatchUi.pushView(settingsMenu, new Menu2SampleSubMenuDelegate(), WatchUi.SLIDE_UP );
-            settingsMenu.addItem(new WatchUi.ToggleMenuItem(strDrawPolarCogPlot, {:enabled=>strShow, :disabled=>strHide}, "idDrawPolarCogPlot", bDrawPolarCogPlot, {:alignment=>WatchUi.MenuItem.MENU_ITEM_LABEL_ALIGN_LEFT}));
-            WatchUi.pushView(settingsMenu, new Menu2SampleSubMenuDelegate(), WatchUi.SLIDE_UP );
-/*
-        } else {
-            WatchUi.requestUpdate();
-*/
+            // ...then push the submenu ONCE.
+			WatchUi.pushView(settingsMenu, new Menu2SampleSubMenuDelegate(), WatchUi.SLIDE_UP);
+            return;
         }
+        return;
     }
     
     function onBack() {
@@ -102,7 +92,6 @@ class Menu2SampleSubMenuDelegate extends WatchUi.Menu2InputDelegate {
         var MenuItem = item.getId();
  //       System.println("Menu2SampleSubMenuDelegate::onSelect() - iD=" + MenuItem + " enabled=" + item.isEnabled() );
         var toggle = item as WatchUi.ToggleMenuItem;
-        if (toggle == null) { return; }
         if (MenuItem.equals("idDrawBoat")) {
         	Application.Storage.setValue("DrawBoat", toggle.isEnabled());
         } else if (MenuItem.equals("idDrawNWSE")) {
@@ -118,10 +107,10 @@ class Menu2SampleSubMenuDelegate extends WatchUi.Menu2InputDelegate {
 
     function onBack() {
 //        System.println("Menu2SampleSubMenuDelegate::onBack()");
+        // Pop only this submenu. The parent menu remains on the stack.
         WatchUi.popView(WatchUi.SLIDE_DOWN);
-        WatchUi.popView(WatchUi.SLIDE_DOWN);
-        WatchUi.popView(WatchUi.SLIDE_DOWN);
-        WatchUi.popView(WatchUi.SLIDE_DOWN);
+        // Optional: request a redraw of the parent menu/view
+        // WatchUi.requestUpdate();
     }
 
     function onDone() {
