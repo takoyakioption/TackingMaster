@@ -1,3 +1,5 @@
+// TackingMasterDelegate.mc
+
 using Toybox.WatchUi;
 using Toybox.System as System;
 
@@ -27,29 +29,33 @@ class TackingMasterDelegate extends WatchUi.BehaviorDelegate {
 	// @param evt KEY_XXX enum value, KEY_DOWN, KEY_UP, KEY_ENTER, KEY_ESC
     // @return true if handled, false otherwise
     function onKey(keyEvent){
-        System.println(keyEvent.getKey());
         
-        if (keyEvent.getKey()==KEY_ENTER){
+        var key = keyEvent.getKey();
+        System.println(key);
+
+       if (key==KEY_ENTER){
         	//Nothing happens on ENTER
             System.println("KEY_ENTER");
-        }
-        else if (keyEvent.getKey()==KEY_UP){
+            return true;
+       } else if (key==KEY_UP){
 	        //Press UP to increase WindDirection with 5 degrees
 	        var WindDirection = Application.Storage.getValue("WindDirection");
         	WindDirection += 5;
         	Application.Storage.setValue("WindDirection", WindDirection);
 	        System.println("TackingMasterView.initialize - WindDirection=" + WindDirection);
-        }
-        else if (keyEvent.getKey()==KEY_DOWN){
+            return true;
+       } else if (key==KEY_DOWN){        
 	        //Press DOWN to decrease WindDirection with 5 degrees
 	        var WindDirection = Application.Storage.getValue("WindDirection");
         	WindDirection -= 5;
         	Application.Storage.setValue("WindDirection", WindDirection);
 //	        System.println("TackingMasterView.initialize - WindDirection=" + WindDirection);
-        }
-        else if (keyEvent.getKey()==KEY_ESC){
+            return true;
+       } else if (key==KEY_ESC){
             System.println("KEY_ESC");
+            return true;
         }
+        return false;
     }
     
 }

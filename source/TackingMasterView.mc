@@ -1,3 +1,5 @@
+// TackingMasterView.mc
+
 using Toybox.WatchUi;
 using Toybox.System as System;
 using Toybox.Graphics;
@@ -6,13 +8,6 @@ using Toybox.Timer;
 using Toybox.Position;
 using Toybox.Math;
 
-var myCount =  0;
-
-
-function timerCallback() {
-    myCount += 1;
-    WatchUi.requestUpdate();
-}
 
 function reduse_deg(deg) {
 	if (deg<0) 		{	deg += 360; }
@@ -27,6 +22,7 @@ function reduse_deg(deg) {
 class TackingMasterView extends WatchUi.View {
 
 	//Member variables
+	var m_timer as Timer.Timer;
 	var m_screenShape;
 	var m_TackAngle = 90;
 	var m_posnInfo = null;
@@ -52,10 +48,10 @@ class TackingMasterView extends WatchUi.View {
     function initialize() {
         View.initialize();
 //        System.println("TackingMasterView.initialize");
-        m_screenShape = System.getDeviceSettings().screenShape;
+        m_timer = new Timer.Timer();
+		m_screenShape = System.getDeviceSettings().screenShape;
 
 		// Get the WindDirection from the settings-storage
-        var app = App.getApp();
         var WindDirection = Application.Storage.getValue("WindDirection");
         
         if (WindDirection==null){
@@ -86,12 +82,11 @@ class TackingMasterView extends WatchUi.View {
     function onLayout(dc) {
         setLayout(Rez.Layouts.MainLayout(dc)); 
 //		System.println("Load resources");
-		
-		// Create a counter that increments by one each second
-		var myTimer = new Timer.Timer();
-		myTimer.start(method(:timerCallback), 1000, true);
-
     }
+
+	function onTimer() as Void {
+		WatchUi.requestUpdate();
+	}
 
     //=====================
     // Called when this View is brought to the foreground. Restore
@@ -99,6 +94,10 @@ class TackingMasterView extends WatchUi.View {
     // loading resources into memory. 
     //=====================
     function onShow() { 
+
+		m_timer.stop();
+		m_timer.start(method(:onTimer), 1000, true);
+
     	//Update after changing settings
    		m_bDrawBoat = Application.Storage.getValue("DrawBoat");
    		if (m_bDrawBoat==null){m_bDrawBoat = true;}
@@ -184,7 +183,9 @@ class TackingMasterView extends WatchUi.View {
 		moveToOrigoC(dc, -m_width*Math.sin(Math.PI/4), -m_height*Math.sin(Math.PI/4));
 		lineToOrigoC(dc, 0, 0);
 		lineToOrigoC(dc,  m_width*Math.sin(Math.PI/4), -m_height*Math.sin(Math.PI/4));
-		dc.drawArc( m_width/2, m_height/2, m_height/2-20, dc.ARC_CLOCKWISE, 180-m_TackAngle/2, m_TackAngle/2);
+		dc.drawArc(m_width/2, m_height/2, m_height/2-20,
+			Graphics.ARC_CLOCKWISE,
+			180 - m_TackAngle/2, m_TackAngle/2);
         
 		// Draw numbers for wind directions
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
@@ -224,7 +225,8 @@ class TackingMasterView extends WatchUi.View {
     // state of this View here. This includes freeing resources from
     // memory.
     function onHide() {
-    }
+		m_timer.stop();
+	}
 
 
     // Draws the clock tick marks around the outside edges of the screen.
