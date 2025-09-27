@@ -17,11 +17,7 @@ using Toybox.Math as Math;
 using Toybox.Application as Application;
 using Toybox.Lang as Lang;
 
-// ---------------------------------------------------------------------------
 // Helper: Current COG in degrees [0..360)
-// Precond.: Position.getInfo() may be null; heading is radians when present.
-// Side fx : None.
-// ---------------------------------------------------------------------------
 function getCOG() as Lang.Float {
     var info = Position.getInfo();
     if (info != null && info.heading != null) {
@@ -30,22 +26,18 @@ function getCOG() as Lang.Float {
     return 0.0;
 }
 
-// ============================================================================
 // First-level Menu2 delegate (Port/Starb/Settings)
-// ============================================================================
 class TackingMasterMenuDelegate extends WatchUi.Menu2InputDelegate {
 
     function initialize() {
         Menu2InputDelegate.initialize();
     }
 
-    // Purpose : Handle selections on the legacy top-level menu.
     function onSelect(item) {
         var id = item.getId();
         if (id == null) { return; } // defensive
 
         if (id.equals("idSetPortWD")) {
-            // Set WindDirection = COG - 45°  (persist as Long [0..359])
             var cog = getCOG();
             var wd  = normalize360i(cog - 45.0);
             Application.Storage.setValue("WindDirection", wd);
@@ -54,7 +46,6 @@ class TackingMasterMenuDelegate extends WatchUi.Menu2InputDelegate {
             return;
 
         } else if (id.equals("idSetStarbWD")) {
-            // Set WindDirection = COG + 45°  (persist as Long [0..359])
             var cog2 = getCOG();
             var wd2  = normalize360i(cog2 + 45.0);
             Application.Storage.setValue("WindDirection", wd2);
@@ -63,24 +54,22 @@ class TackingMasterMenuDelegate extends WatchUi.Menu2InputDelegate {
             return;
 
         } else if (id.equals("idSettings")) {
-            // Build Settings submenu (Menu2 with toggles)
             var settingsMenu = new WatchUi.Menu2({
                 :title => WatchUi.loadResource(Rez.Strings.menu_label_Settings),
                 :focus => 0
             });
 
-            // Optional footer hint (guard for older runtimes)
             try { settingsMenu.setFooter("Tap to toggle • BACK to close"); } catch(e) {}
 
-            // Resources
             var strDrawBoat       = WatchUi.loadResource(Rez.Strings.menu_label_DrawBoat);
             var strShow           = WatchUi.loadResource(Rez.Strings.menu_label_Show);
             var strHide           = WatchUi.loadResource(Rez.Strings.menu_label_Hide);
             var strDrawNWSE       = WatchUi.loadResource(Rez.Strings.menu_label_DrawNWSE);
             var strDrawSpeedPlot  = WatchUi.loadResource(Rez.Strings.menu_label_DrawSpeedPlot);
             var strDrawPolarCog   = WatchUi.loadResource(Rez.Strings.menu_label_DrawPolarCogPlot);
+            var strDrawTWA        = WatchUi.loadResource(Rez.Strings.menu_label_DrawTWA);
+            var strDrawVMG        = WatchUi.loadResource(Rez.Strings.menu_label_DrawVMG);
 
-            // read-with-default then persist (do not leave Nulls)
             var v;
 
             v = Application.Storage.getValue("DrawBoat");
@@ -99,7 +88,14 @@ class TackingMasterMenuDelegate extends WatchUi.Menu2InputDelegate {
             if (v == null) { v = false; Application.Storage.setValue("DrawPolarCogPlot", v); }
             var bDrawPolarCog = (v != false);
 
-            // Toggle items (IDs must match Menu2SampleSubMenuDelegate)
+            v = Application.Storage.getValue("DrawTWA");
+            if (v == null) { v = true; Application.Storage.setValue("DrawTWA", v); }
+            var bDrawTWA = (v != false);
+
+            v = Application.Storage.getValue("DrawVMG");
+            if (v == null) { v = true; Application.Storage.setValue("DrawVMG", v); }
+            var bDrawVMG = (v != false);
+
             settingsMenu.addItem(new WatchUi.ToggleMenuItem(
                 strDrawBoat, {:enabled=>strShow, :disabled=>strHide}, "idDrawBoat", bDrawBoat,
                 {:alignment=>WatchUi.MenuItem.MENU_ITEM_LABEL_ALIGN_LEFT}));
@@ -116,22 +112,25 @@ class TackingMasterMenuDelegate extends WatchUi.Menu2InputDelegate {
                 strDrawPolarCog, {:enabled=>strShow, :disabled=>strHide}, "idDrawPolarCogPlot", bDrawPolarCog,
                 {:alignment=>WatchUi.MenuItem.MENU_ITEM_LABEL_ALIGN_LEFT}));
 
-            // Push submenu; actual persistence happens in Menu2SampleSubMenuDelegate
+            settingsMenu.addItem(new WatchUi.ToggleMenuItem(
+                strDrawTWA, {:enabled=>strShow, :disabled=>strHide}, "idDrawTWA", bDrawTWA,
+                {:alignment=>WatchUi.MenuItem.MENU_ITEM_LABEL_ALIGN_LEFT}));
+
+            settingsMenu.addItem(new WatchUi.ToggleMenuItem(
+                strDrawVMG, {:enabled=>strShow, :disabled=>strHide}, "idDrawVMG", bDrawVMG,
+                {:alignment=>WatchUi.MenuItem.MENU_ITEM_LABEL_ALIGN_LEFT}));
+
             WatchUi.pushView(settingsMenu, new Menu2SampleSubMenuDelegate(), WatchUi.SLIDE_UP);
             return;
         }
     }
 
-    // Purpose : Close this Menu2 and return to previous view.
     function onBack() {
         WatchUi.popView(WatchUi.SLIDE_DOWN);
     }
 }
 
-// ============================================================================
 // Settings submenu delegate (toggle persistence)
-// ============================================================================
-// Purpose : Persist toggles after they flip (flip happens before onSelect).
 class Menu2SampleSubMenuDelegate extends WatchUi.Menu2InputDelegate {
 
     function initialize() {
@@ -139,7 +138,6 @@ class Menu2SampleSubMenuDelegate extends WatchUi.Menu2InputDelegate {
     }
 
     function onSelect(item) {
-        // ToggleMenuItem flips state BEFORE this callback (API spec).
         var id = item.getId();
         if (id == null) { return; }
 
@@ -154,18 +152,20 @@ class Menu2SampleSubMenuDelegate extends WatchUi.Menu2InputDelegate {
             Application.Storage.setValue("DrawSpeedPlot", toggle.isEnabled());
         } else if (id.equals("idDrawPolarCogPlot")) {
             Application.Storage.setValue("DrawPolarCogPlot", toggle.isEnabled());
+        } else if (id.equals("idDrawDrawTWA")) {
+            Application.Storage.setValue("DrawTWA", toggle.isEnabled());
+        } else if (id.equals("idDrawVMG")) {
+            Application.Storage.setValue("DrawPDrawVMG", toggle.isEnabled());
         }
 
         WatchUi.requestUpdate();
     }
 
     function onBack() {
-        // Pop only this submenu; parent menu remains beneath
         WatchUi.popView(WatchUi.SLIDE_DOWN);
     }
 
     function onDone() {
-        // Close submenu when done
         WatchUi.popView(WatchUi.SLIDE_DOWN);
     }
 }

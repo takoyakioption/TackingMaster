@@ -136,6 +136,113 @@ C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterMath_mc_26_4_26_
     ret %tmp.22;
 C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterMath_mc_23_55_28_0_stop:
 }
+[ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterMath.mc"; @line = 33; @symbol_functiondef = [normalize180f,33,9,22]; @symbol_param<0> = [deg,33,23,26]; @symbol_param<0>_type<0> = [Lang,33,30,34]; @symbol_param<0>_type<1> = [Float,33,35,40]; @symbol_return<0> = [Lang,33,45,49]; @symbol_return<1> = [Float,33,50,55]; ]
+function normalize180f(deg as Lang.Float) as Lang.Float {
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterMath_mc_33_56_37_0_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterMath.mc" 34 4 ]
+    [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterMath_mc_33_56_37_0_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterMath_mc_33_56_37_0_stop" ]
+    %a.1 = local;
+    symbol [ a %a.1 34 8 9 ];
+    %tmp.1 = self;
+    symbol [ normalize360f %tmp.2 34 12 25 ];
+    %tmp.2 = getv function %tmp.1 :normalize360f;
+    %tmp.3 = lgetv %deg;
+    symbol [ deg %tmp.3 34 26 29 ];
+    %tmp.4 = invoke %tmp.1 %tmp.2(%tmp.3);
+    lputv %a.1 %tmp.4;
+    symbol [ a %a.1 34 8 9 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterMath.mc" 35 4 ]
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterMath_mc_35_4_35_34_if_stmt:
+    %tmp.5 = lgetv %a.1;
+    symbol [ a %tmp.5 35 8 9 ];
+    %tmp.6 = 180.0;
+    %tmp.7 = gte %tmp.5 %tmp.6;
+    bf %tmp.7 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterMath_mc_35_4_35_34_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterMath_mc_35_4_35_34_if_true:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterMath_mc_35_20_35_34_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterMath.mc" 35 22 ]
+    %tmp.8 = lgetv %a.1;
+    symbol [ a %tmp.8 35 22 23 ];
+    %tmp.9 = 360.0;
+    %tmp.10 = sub %tmp.8 %tmp.9;
+    lputv %a.1 %tmp.10;
+    symbol [ a %a.1 35 22 23 ];
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterMath_mc_35_20_35_34_stop:
+    goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterMath_mc_35_4_35_34_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterMath_mc_35_4_35_34_if_end:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterMath.mc" 36 4 ]
+    %tmp.11 = lgetv %a.1;
+    symbol [ a %tmp.11 36 11 12 ];
+    ret %tmp.11;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterMath_mc_33_56_37_0_stop:
+}
+[ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterMath.mc"; @line = 42; @symbol_functiondef = [normalize180i,42,9,22]; @symbol_param<0> = [deg,42,23,26]; @symbol_param<0>_type<0> = [Lang,42,30,34]; @symbol_param<0>_type<1> = [Float,42,35,40]; @symbol_return<0> = [Lang,42,45,49]; @symbol_return<1> = [Long,42,50,54]; ]
+function normalize180i(deg as Lang.Float) as Lang.Long {
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterMath_mc_42_55_47_0_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterMath.mc" 43 4 ]
+    [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterMath_mc_42_55_47_0_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterMath_mc_42_55_47_0_stop" ]
+    %r.1 = local;
+    symbol [ r %r.1 43 8 9 ];
+    symbol [ Math %tmp.1 43 12 16 ];
+    %tmp.1 = getm $.Toybox.Math;
+    symbol [ round %tmp.2 43 17 22 ];
+    %tmp.2 = getv function %tmp.1 :round;
+    %tmp.3 = self;
+    symbol [ normalize180f %tmp.4 43 23 36 ];
+    %tmp.4 = getv function %tmp.3 :normalize180f;
+    %tmp.5 = lgetv %deg;
+    symbol [ deg %tmp.5 43 37 40 ];
+    %tmp.6 = invoke %tmp.3 %tmp.4(%tmp.5);
+    %tmp.7 = invoke %tmp.1 %tmp.2(%tmp.6);
+    symbol [ toLong %tmp.8 43 43 49 ];
+    %tmp.8 = getv function %tmp.7 :toLong;
+    %tmp.9 = invoke %tmp.7 %tmp.8();
+    lputv %r.1 %tmp.9;
+    symbol [ r %r.1 43 8 9 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterMath.mc" 44 4 ]
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterMath_mc_44_4_44_30_if_stmt:
+    %tmp.10 = lgetv %r.1;
+    symbol [ r %tmp.10 44 8 9 ];
+    %tmp.11 = 180;
+    %tmp.12 = gt %tmp.10 %tmp.11;
+    bf %tmp.12 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterMath_mc_44_4_44_30_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterMath_mc_44_4_44_30_if_true:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterMath_mc_44_18_44_30_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterMath.mc" 44 20 ]
+    %tmp.13 = lgetv %r.1;
+    symbol [ r %tmp.13 44 20 21 ];
+    %tmp.14 = 360;
+    %tmp.15 = sub %tmp.13 %tmp.14;
+    lputv %r.1 %tmp.15;
+    symbol [ r %r.1 44 20 21 ];
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterMath_mc_44_18_44_30_stop:
+    goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterMath_mc_44_4_44_30_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterMath_mc_44_4_44_30_if_end:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterMath.mc" 45 4 ]
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterMath_mc_45_4_45_30_if_stmt:
+    %tmp.16 = lgetv %r.1;
+    symbol [ r %tmp.16 45 8 9 ];
+    %tmp.17 = -180;
+    %tmp.18 = lt %tmp.16 %tmp.17;
+    bf %tmp.18 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterMath_mc_45_4_45_30_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterMath_mc_45_4_45_30_if_true:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterMath_mc_45_18_45_30_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterMath.mc" 45 20 ]
+    %tmp.19 = lgetv %r.1;
+    symbol [ r %tmp.19 45 20 21 ];
+    %tmp.20 = 360;
+    %tmp.21 = add %tmp.19 %tmp.20;
+    lputv %r.1 %tmp.21;
+    symbol [ r %r.1 45 20 21 ];
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterMath_mc_45_18_45_30_stop:
+    goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterMath_mc_45_4_45_30_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterMath_mc_45_4_45_30_if_end:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterMath.mc" 46 4 ]
+    %tmp.22 = lgetv %r.1;
+    symbol [ r %tmp.22 46 11 12 ];
+    ret %tmp.22;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterMath_mc_42_55_47_0_stop:
+}
 [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterMath.mc"; @line = 8; ]
 <init> {
 }

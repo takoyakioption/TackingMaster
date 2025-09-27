@@ -26,3 +26,22 @@ function normalize360i(deg as Lang.Float) as Lang.Long {
     if (r < 0)    { r += 360; }
     return r;
 }
+
+// ----------------------------------------------------------------------------
+// [-180, 180) float normalization without '%'.
+// Returns Float in [-180.0, 180.0).
+function normalize180f(deg as Lang.Float) as Lang.Float {
+    var a = normalize360f(deg);
+    if (a >= 180.0) { a -= 360.0; }
+    return a;
+}
+
+// ----------------------------------------------------------------------------
+// [-180, 180] integer normalization (rounded).
+// Returns Long in [-180, 180].
+function normalize180i(deg as Lang.Float) as Lang.Long {
+    var r = Math.round(normalize180f(deg)).toLong();
+    if (r > 180)  { r -= 360; }
+    if (r < -180) { r += 360; }
+    return r;
+}

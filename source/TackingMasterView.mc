@@ -1,19 +1,16 @@
 // ============================================================================
-// TackingMasterView.mc  (bata.2)
+// TackingMasterView.mc  (bata.2 + static-bg for hash marks)
 // ----------------------------------------------------------------------------
 // Purpose:
 //   Render the top screen (wind, boat, COG/SOG, plots). States that affect
 //   drawing (WindDirection, DrawBoat/NWSE/Speed/Polar) are reloaded from
 //   Application.Storage on every onUpdate() so Action Menu toggles reflect
 //   immediately without leaving the app.
-// ----------------------------------------------------------------------------
 // Notes:
-//   - Call WatchUi.requestUpdate() right after changing any Storage value.
-//   - Angle normalization avoids '%' (float-safe for Monkey C).
-//   - WindDirection & laylines are kept as integers (Long).
-//   - COG (m_COG_deg) remains float.
-//   - A 1 Hz timer keeps the view fresh for time/position updates.
-//   - Low-speed COG stabilization (< 0.3 m/s) prevents jitter.
+//   - BufferedBitmap caches only truly static graphics (outer tick ring).
+//   - Angle normalization avoids '%' (float-safe).
+//   - WindDirection & laylines are integers (Long). COG is Float.
+//   - Low-speed COG stabilization (< 0.3 m/s).
 // ============================================================================
 
 using Toybox.WatchUi;
@@ -23,6 +20,7 @@ using Toybox.Application as Application;
 using Toybox.Timer;
 using Toybox.Position;
 using Toybox.Math;
+using Toybox.Lang as Lang;
 
 // Unit/threshold constants
 const MS_TO_KNOT = 1.9438444924406;     // m/s -> knots
@@ -39,45 +37,49 @@ class TackingMasterView extends WatchUi.View {
     var m_width;
     var m_height;
 
-    // Wind parameters (integers for screen labels)
+    // Wind parameters
     var m_TackAngle = 90;          // total tack angle in degrees
     var m_WindDirection;           // Long 0..359
-    var m_WindDirStarboard;        // Long 0..359 (wind + tack/2)
-    var m_WindDirPort;             // Long 0..359 (wind - tack/2)
+    var m_WindDirStarboard;        // Long 0..359
+    var m_WindDirPort;             // Long 0..359
 
     // Position/Speed
-    var m_posnInfo = null;         // last Position.Info
+    var m_posnInfo = null;
     var m_COG_deg = 0.0;           // float 0..360
-    var m_lastStableCOG = 0.0;     // keep last reliable COG for low speed
-    var m_Speed_kn = 0.0;          // float knots
+    var m_lastStableCOG = 0.0;
+    var m_Speed_kn = 0.0;          // float knotsS
 
-    // UI toggles (read from Storage)
+    // UI toggles (Storage)
     var m_bDrawBoat;
     var m_bDrawNWSE;
     var m_bDrawSpeedPlot;
-    var m_bDrawOrthogonalCogPlot;  // currently fixed false (legacy feature)
+    var m_bDrawOrthogonalCogPlot;  // currently fixed false
     var m_bDrawPolarCogPlot;
+    var m_bDrawTWA;                 // show/hide TWA text
+    var m_bDrawVMG;                 // show/hide VMG text
 
     // Drawing parameters / state
     var m_CogDotSize = 8;
     var m_boatScale = 1.2;
 
     // Dynamics (history buffers)
-    // For watches with watchdog_count=120000, TackingMasterDynamics <= 110 is suggested.
-    var m_SpeedHistory = new TackingMasterDynamics(100, false); // standard 120 (2 min)
-    var m_CogHistory   = new TackingMasterDynamics(100, true);  // standard 120 (2 min)
+    var m_SpeedHistory = new TackingMasterDynamics(100, false);
+    var m_CogHistory   = new TackingMasterDynamics(100, true);
 
     // Previous line origin (for helper drawing funcs)
     var prevX = 0;
     var prevY = 0;
 
+    // Static background (outer ticks) cached as BufferedBitmap reference
+    var m_bgRing   as Graphics.BufferedBitmapReference or Null;
+    var m_bgW      as Lang.Number = -1;
+    var m_bgH      as Lang.Number = -1;
+
     // -----------------------------------------------------------------------
     // initialize
     // -----------------------------------------------------------------------
-    // Purpose : One-time setup when this View is instantiated. Create timer and
-    //           cache static device settings. Do NOT cache Storage-backed
-    //           toggles here; they will be synced in onUpdate().
-    // Side fx : Ensures WindDirection exists in Storage (read-with-default).
+    // Purpose : One-time setup when this View is created.
+    // Effects : Creates timer, caches device shape, ensures initial Storage keys.
     function initialize() {
         View.initialize();
 
@@ -96,13 +98,15 @@ class TackingMasterView extends WatchUi.View {
         m_bDrawNWSE              = true;
         m_bDrawSpeedPlot         = true;
         m_bDrawPolarCogPlot      = true;
-        m_bDrawOrthogonalCogPlot = false;
+        m_bDrawOrthogonalCogPlot = true;
+        m_bDrawTWA               = true;
+        m_bDrawVMG               = true;
     }
 
     // -----------------------------------------------------------------------
     // onLayout
     // -----------------------------------------------------------------------
-    // Purpose : Load layout resources. Called when the view’s layout is set up.
+    // Purpose : Load and set the view layout when required by the framework.
     function onLayout(dc) {
         setLayout(Rez.Layouts.MainLayout(dc));
     }
@@ -110,8 +114,8 @@ class TackingMasterView extends WatchUi.View {
     // -----------------------------------------------------------------------
     // onTimer
     // -----------------------------------------------------------------------
-    // Purpose : Timer callback fired once per second to request a redraw so
-    //           that live data keeps updating even without user interaction.
+    // Purpose : Periodic callback (1 Hz) to keep the screen updated.
+    // Effects : Triggers a redraw.
     function onTimer() as Void {
         WatchUi.requestUpdate();
     }
@@ -119,8 +123,8 @@ class TackingMasterView extends WatchUi.View {
     // -----------------------------------------------------------------------
     // onShow
     // -----------------------------------------------------------------------
-    // Purpose : Called when the View is brought to the foreground.
-    // Side fx : Start the timer and force an initial update.
+    // Purpose : Called when the View becomes visible.
+    // Effects : Starts the refresh timer and triggers an initial update.
     function onShow() {
         m_timer.stop();
         m_timer.start(method(:onTimer), 1000, true); // 1 Hz refresh
@@ -130,17 +134,72 @@ class TackingMasterView extends WatchUi.View {
     // -----------------------------------------------------------------------
     // setPosition
     // -----------------------------------------------------------------------
-    // Purpose : Accept latest Position.Info pushed from controller and request redraw.
+    // Purpose : Receive latest Position.Info from the controller.
+    // Effects : Stores info and requests a redraw.
     function setPosition(info) {
         m_posnInfo = info;
         WatchUi.requestUpdate();
     }
 
     // -----------------------------------------------------------------------
+    // rebuildStaticBgIfNeeded
+    // -----------------------------------------------------------------------
+    // Purpose : Ensure the static BufferedBitmap (outer tick ring) exists and
+    //           matches current width/height. Falls back to dynamic drawing
+    //           when unsupported/unavailable.
+    // Effects : May (re)allocate a buffered bitmap reference, or clear it.
+    function rebuildStaticBgIfNeeded() {
+        // Guard: invalid geometry → do nothing
+        if (m_width == null || m_height == null || m_width <= 0 || m_height <= 0) {
+            m_bgRing = null; m_bgW = -1; m_bgH = -1;
+            return;
+        }
+
+        // Already built for this size → reuse
+        if (m_bgRing != null && m_bgW == m_width && m_bgH == m_height) {
+            return;
+        }
+
+        // Runtime feature detection: old runtimes may not provide this API
+        if (!(Graphics has :createBufferedBitmap)) {
+            m_bgRing = null; m_bgW = -1; m_bgH = -1;
+            return;
+        }
+
+        // Try to build the buffered background; on failure, fall back
+        try {
+            // Create a buffered bitmap REFERENCE (memory-friendly). Keep the
+            // palette minimal (black/blue) to reduce footprint.
+            var bbRef = Graphics.createBufferedBitmap({
+                :width  => m_width,
+                :height => m_height,
+                :palette => [ Graphics.COLOR_BLACK, Graphics.COLOR_BLUE ]
+            });
+
+            // Obtain the underlying instance and a drawing context for it
+            var bb  = bbRef.get();
+            var bdc = bb.getDc();
+
+            // Clear and draw only truly static elements (outer tick ring)
+            bdc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
+            bdc.clear();
+            drawHashMarks(bdc);
+
+            // Cache the reference; drawing can blit the reference directly
+            m_bgRing = bbRef;
+            m_bgW = m_width; m_bgH = m_height;
+
+        } catch(e) {
+            // Low memory or device-specific differences → safe fallback
+            m_bgRing = null; m_bgW = -1; m_bgH = -1;
+        }
+    }
+
+    // -----------------------------------------------------------------------
     // syncStateFromStorage
     // -----------------------------------------------------------------------
-    // Purpose : Pull the latest values from Application.Storage and derive
-    //           wind-related angles. Called at the start of onUpdate().
+    // Purpose : Sync UI-affecting state from Storage to local fields.
+    // Effects : Writes defaults back to Storage when keys are missing.
     function syncStateFromStorage() {
         // WindDirection (default 100 deg, persist default if missing)
         var wd = Application.Storage.getValue("WindDirection");
@@ -152,7 +211,7 @@ class TackingMasterView extends WatchUi.View {
         // Force integer (Long) for wind direction and laylines
         m_WindDirection = normalize360i(wd.toFloat());
 
-        var tackHalf = Math.round(m_TackAngle / 2).toLong(); // e.g., 45
+        var tackHalf = Math.round(m_TackAngle / 2).toLong();
         m_WindDirStarboard = normalize360i((m_WindDirection + tackHalf).toFloat());
         m_WindDirPort      = normalize360i((m_WindDirection - tackHalf).toFloat());
 
@@ -175,29 +234,39 @@ class TackingMasterView extends WatchUi.View {
         if (v == null) { v = false; Application.Storage.setValue("DrawPolarCogPlot", v); }
         m_bDrawPolarCogPlot = (v != false);
 
-        // Orthogonal plot is currently a fixed feature toggle in code
+        // Orthogonal plot is currently fixed off
         m_bDrawOrthogonalCogPlot = false;
+
+        v = Application.Storage.getValue("DrawTWA");
+        if (v == null) { v = true; Application.Storage.setValue("DrawTWA", v); }
+        m_bDrawTWA = (v != false);
+
+        v = Application.Storage.getValue("DrawVMG");
+        if (v == null) { v = true; Application.Storage.setValue("DrawVMG", v); }
+        m_bDrawVMG = (v != false);
     }
 
     // -----------------------------------------------------------------------
     // onUpdate
     // -----------------------------------------------------------------------
-    // Purpose : Main drawing routine. Steps:
-    // 1) Let the base class render layout.
-    // 2) Sync state from Storage (wind & toggles) for immediate reflection.
-    // 3) Read latest COG/SOG from last Position.Info (with low-speed guard).
-    // 4) Draw UI layers (ticks, cardinal letters, boat, laylines, plots, data).
+    // Purpose : Main drawing routine for the view.
+    // Steps   :
+    //   1) Base layout
+    //   2) Sync state from Storage
+    //   3) Compute COG/SOG with guards (low-speed stabilization)
+    //   4) Update histories when valid
+    //   5) Draw static layer (buffered) + dynamic layers
     function onUpdate(dc) {
         m_width  = dc.getWidth();
         m_height = dc.getHeight();
 
-        // Draw base layout first.
+        // Base layout
         View.onUpdate(dc);
 
-        // Always read the latest wind & toggles from Storage.
+        // Sync state from Storage
         syncStateFromStorage();
 
-        // Compute COG and SOG with null/low-speed guards.
+        // Compute COG/SOG with guards
         var headingRad = (m_posnInfo != null) ? m_posnInfo.heading : null;
         var speedMs    = (m_posnInfo != null) ? m_posnInfo.speed   : null;
         var hasHeading = (headingRad != null);
@@ -206,15 +275,13 @@ class TackingMasterView extends WatchUi.View {
         m_Speed_kn = hasSpeed ? (speedMs * MS_TO_KNOT) : 0.0;
 
         if (hasHeading && hasSpeed && speedMs >= COG_STABLE_SOG_THRESHOLD) {
-            // Normal update
             m_COG_deg = normalize360f(headingRad / Math.PI * 180.0);
             m_lastStableCOG = m_COG_deg;
         } else {
-            // Low speed / Null: keep last stable COG
             m_COG_deg = m_lastStableCOG;
         }
 
-        // Update histories
+        // Update histories (avoid junk/invalid values)
         if (m_Speed_kn >= 0.0 && m_Speed_kn < 99.9) {
             m_SpeedHistory.push(m_Speed_kn);
         }
@@ -224,8 +291,14 @@ class TackingMasterView extends WatchUi.View {
 
         // --- Drawing sequence ---------------------------------------------
 
-        // 1) Ticks around the edge
-        drawHashMarks(dc);
+        // 1) Static outer ticks (BufferedBitmap) or fallback
+        rebuildStaticBgIfNeeded();
+        if (m_bgRing != null) {
+            dc.drawBitmap(0, 0, m_bgRing);
+        } else {
+            // Fallback: draw dynamically when no static cache is available
+            drawHashMarks(dc);
+        }
 
         // 2) Cardinal letters (N/E/S/W) relative to wind if enabled
         drawNorth(dc);
@@ -258,7 +331,10 @@ class TackingMasterView extends WatchUi.View {
         // 8) Speed plot / text
         drawSpeedPlot(dc);
 
-        // 9) COG value inside a circle
+        // 9) TWA / VMG text overlays
+        drawTwaVmg(dc);
+
+        // 10) COG value inside a circle
         var fontHeight = dc.getFontHeight(Graphics.FONT_TINY);
         dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
         dc.fillCircle(m_width/2, m_height/2, 25);
@@ -267,8 +343,8 @@ class TackingMasterView extends WatchUi.View {
         dc.setColor(Graphics.COLOR_YELLOW, Graphics.COLOR_BLACK);
         dc.drawText(m_width/2, m_height/2 - fontHeight/2, Graphics.FONT_TINY, m_COG_deg.toNumber(), Graphics.TEXT_JUSTIFY_CENTER);
 
-        // 10) Time text
-        var myTime = System.getClockTime(); // ClockTime object
+        // 11) Time text
+        var myTime = System.getClockTime();
         var myTimeText = myTime.hour.format("%02d") + ":" + myTime.min.format("%02d") + ":" + myTime.sec.format("%02d");
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
         dc.drawText(m_width/2, m_height/2 + 70, Graphics.FONT_XTINY, myTimeText, Graphics.TEXT_JUSTIFY_CENTER);
@@ -277,15 +353,18 @@ class TackingMasterView extends WatchUi.View {
     // -----------------------------------------------------------------------
     // onHide
     // -----------------------------------------------------------------------
-    // Purpose : Called when the view is removed from the screen. Stop timers.
+    // Purpose : Stop timers and release bitmap references when the view hides.
+    // Effects : Clears buffered background so it will be rebuilt on next show.
     function onHide() {
         m_timer.stop();
+        m_bgRing = null; m_bgW = -1; m_bgH = -1;
     }
 
     // -----------------------------------------------------------------------
-    // drawHashMarks
+    // drawHashMarks (static-safe: used by buffered bg builder)
     // -----------------------------------------------------------------------
-    // Purpose : Draw tick marks around screen edges (round vs rectangular).
+    // Purpose : Draw the outer tick ring (independent of wind).
+    // Notes   : Safe to cache; does not include wind-relative elements.
     function drawHashMarks(dc) {
         dc.setColor(Graphics.COLOR_BLUE, Graphics.COLOR_TRANSPARENT);
         dc.setPenWidth(2);
@@ -315,7 +394,7 @@ class TackingMasterView extends WatchUi.View {
                 dc.drawLine(sX, sY, eX, eY);
             }
         } else {
-            // Rectangular: simple top/bottom ticks at quarter points
+            // Rectangular: top/bottom ticks at quarter points
             var coords = [0, m_width / 4, (3 * m_width) / 4, m_width];
             for (var k = 0; k < coords.size(); k += 1) {
                 var dx = ((m_width / 2.0) - coords[k]) / (m_height / 2.0);
@@ -329,19 +408,15 @@ class TackingMasterView extends WatchUi.View {
     }
 
     // -----------------------------------------------------------------------
-    // drawNorth
+    // drawNorth (dynamic: depends on wind)
     // -----------------------------------------------------------------------
-    // Purpose : Draw cardinal letters (N/E/S/W) around the circumference
-    //           relative to the current wind direction (if enabled).
+    // Purpose : Draw cardinal letters (N/E/S/W) relative to current wind.
     function drawNorth(dc) {
-        if (!m_bDrawNWSE) {
-            return;
-        }
+        if (!m_bDrawNWSE) { return; }
 
         dc.setColor(Graphics.COLOR_BLUE, Graphics.COLOR_BLACK);
         var fontHeight = dc.getFontHeight(Graphics.FONT_TINY);
 
-        // Each letter is rotated by wind direction (E is at windDir, etc.)
         var i = -(m_WindDirection + 90) / 180.0 * Math.PI;
         var X = ((m_width / 2) - 20) * Math.cos(i);
         var Y = ((m_height / 2) - 20) * Math.sin(i);
@@ -364,10 +439,9 @@ class TackingMasterView extends WatchUi.View {
     }
 
     // -----------------------------------------------------------------------
-    // drawCogDot
+    // drawCogDot (dynamic)
     // -----------------------------------------------------------------------
-    // Purpose : Draw a dot on the circumference representing current COG
-    //           relative to wind-aligned screen coordinates.
+    // Purpose : Draw the current COG as a dot on the circumference.
     function drawCogDot(dc) {
         var i = -(m_WindDirection + 90 - m_COG_deg) / 180.0 * Math.PI;
         var X = ((m_width / 2) - m_CogDotSize) * Math.cos(i);
@@ -380,20 +454,15 @@ class TackingMasterView extends WatchUi.View {
     }
 
     // -----------------------------------------------------------------------
-    // drawBoat
+    // drawBoat (dynamic)
     // -----------------------------------------------------------------------
     // Purpose : Draw a boat silhouette rotated to wind-relative COG.
-    //           Skips drawing if the DrawBoat toggle is off.
     function drawBoat(dc) {
-        if (!m_bDrawBoat) {
-            return;
-        }
+        if (!m_bDrawBoat) { return; }
 
-        // Wind-relative rotation (align hull with COG in wind frame)
         var WD = -(m_WindDirection + 90 - m_COG_deg) / 180.0 * Math.PI;
         WD = WD + Math.PI / 2;
 
-        // Boat polygon (local coordinates)
         var arrayBoat = [
             [+  0, - 50], [+  6, - 40], [+ 10, - 30], [+ 13, - 20], [+ 15, - 10],
             [+ 16, -  0], [+ 17, + 20], [+ 17, + 30], [+ 16, + 40], [+ 13, + 50],
@@ -401,7 +470,6 @@ class TackingMasterView extends WatchUi.View {
             [- 15, - 10], [- 13, - 20], [- 10, - 30], [-  6, - 40], [-  0, - 50]
         ];
 
-        // Scale polygon
         m_boatScale = 1.2;
         for (var i = 0; i < arrayBoat.size(); i += 1) {
             arrayBoat[i][0] = arrayBoat[i][0] * m_boatScale;
@@ -427,7 +495,7 @@ class TackingMasterView extends WatchUi.View {
     // -----------------------------------------------------------------------
     // drawSpeedPlot
     // -----------------------------------------------------------------------
-    // Purpose : Draw speed history plot when enabled; otherwise draw SOG text.
+    // Purpose : Draw the speed history (strip chart) or just the SOG text.
     function drawSpeedPlot(dc) {
         var plotWidth  = (m_width / 2) + 5;
         var plotHeight = 35;
@@ -448,19 +516,17 @@ class TackingMasterView extends WatchUi.View {
     // -----------------------------------------------------------------------
     // drawCogPlot
     // -----------------------------------------------------------------------
-    // Purpose : Draw COG history: orthogonal plot (if enabled) and/or polar plot (if enabled).
+    // Purpose : Draw the COG histories: optional orthogonal plot and/or polar plot.
     function drawCogPlot(dc) {
         var plotWidth  = m_width / 2;
         var plotHeight = 35;
 
-        // Orthogonal COG plot (currently off by default)
         if (m_bDrawOrthogonalCogPlot) {
             dc.setColor(Graphics.COLOR_YELLOW, Graphics.COLOR_TRANSPARENT);
             dc.setPenWidth(2);
             m_CogHistory.drawPlot(10, m_height/2 + 33, plotWidth, plotHeight, dc);
         }
 
-        // Polar COG plot (overlay with thicker black under yellow)
         if (m_bDrawPolarCogPlot) {
             dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
             dc.setPenWidth(4);
@@ -473,20 +539,42 @@ class TackingMasterView extends WatchUi.View {
     }
 
     // -----------------------------------------------------------------------
-    // moveToOrigoC
+    // drawTwaVmg (dynamic)
     // -----------------------------------------------------------------------
-    // Purpose : Move the "pen" to (x, y) in a coordinate system with origin at screen
-    //           center. Subsequent lineToOrigoC() uses this as the starting point.
-    function moveToOrigoC(dc, x, y) {
-        prevX = x;
-        prevY = y;
+    // Purpose : Draw textual TWA (deg) and VMG (kn) overlays when enabled.
+    // Notes   : TWA uses signed convention [-180, 180]: starboard positive,
+    //           port negative. VMG is signed: upwind positive, downwind negative.
+    function drawTwaVmg(dc) {
+        if (!m_bDrawTWA && !m_bDrawVMG) { return; }
+
+        // Compute signed TWA relative to wind (deg)
+        var twaF = normalize180f(m_WindDirection.toFloat() - m_COG_deg);
+        var twaI = Math.round(twaF).toLong();
+
+        // Compute VMG (kn): SOG * cos(TWA)
+        var twaRad = twaF / 180.0 * Math.PI;
+        var vmg = m_Speed_kn * Math.cos(twaRad);
+
+        // Compose strings (explicit '+' for positive)
+        var twaText = "TWA " + ((twaI > 0) ? ("+" + twaI) : ("" + twaI)) + "°";
+        var vmgText = "VMG " + ((vmg >= 0.0) ? ("+" + vmg.format("%.1f")) : vmg.format("%.1f")) + " kn";
+
+        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+        if (m_bDrawTWA) {
+            dc.drawText(m_width * 0.25, m_height/2, Graphics.FONT_XTINY, twaText, Graphics.TEXT_JUSTIFY_CENTER);
+        }
+        if (m_bDrawVMG) {
+            dc.drawText(m_width * 0.77, m_height/2, Graphics.FONT_XTINY, vmgText, Graphics.TEXT_JUSTIFY_CENTER);
+        }
     }
 
+
     // -----------------------------------------------------------------------
-    // lineToOrigoC
+    // moveToOrigoC / lineToOrigoC
     // -----------------------------------------------------------------------
-    // Purpose : Draw a line from the last moveToOrigoC() position to (nextX, nextY)
-    //           in the same center-origin coordinate system.
+    // Purpose : Helpers for drawing with screen-center origin coordinates.
+    function moveToOrigoC(dc, x, y) { prevX = x; prevY = y; }
+
     function lineToOrigoC(dc, nextX, nextY) {
         dc.drawLine((m_width/2) + prevX, (m_height/2) + prevY,
                     (m_width/2) + nextX, (m_height/2) + nextY);

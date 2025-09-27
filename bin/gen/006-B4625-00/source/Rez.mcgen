@@ -31,6 +31,7 @@ module Rez {
     module Strings {
         (:initialized) var menu_label_Starb as ResourceId;
         (:initialized) var menu_label_Show as ResourceId;
+        (:initialized) var menu_label_DrawTWA as ResourceId;
         (:initialized) var menu_label_DrawNWSE as ResourceId;
         (:initialized) var menu_label_DrawBoat as ResourceId;
         (:initialized) var menu_label_Port as ResourceId;
@@ -38,6 +39,7 @@ module Rez {
         (:initialized) var menu_label_Hide as ResourceId;
         (:initialized) var AppName as ResourceId;
         (:initialized) var menu_label_Menu as ResourceId;
+        (:initialized) var menu_label_DrawVMG as ResourceId;
         (:initialized) var menu_label_Set_Direction as ResourceId;
         (:initialized) var menu_label_Settings as ResourceId;
         (:initialized) var menu_label_DrawSpeedPlot as ResourceId;

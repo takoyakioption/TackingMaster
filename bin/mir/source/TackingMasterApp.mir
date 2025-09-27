@@ -1,127 +1,127 @@
-[ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterApp.mc"; @line = 11; @symbol_usingdef<0> = [Toybox,11,6,12]; @symbol_usingdef<1> = [Application,11,13,24]; ]
-using Toybox.Application;
-[ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterApp.mc"; @line = 12; @symbol_usingdef<0> = [Toybox,12,6,12]; @symbol_usingdef<1> = [Application,12,13,24]; @symbol_usingAlias = [Application,12,28,39]; ]
+[ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterApp.mc"; @line = 11; @symbol_usingdef<0> = [Toybox,11,6,12]; @symbol_usingdef<1> = [Application,11,13,24]; @symbol_usingAlias = [Application,11,28,39]; ]
 using Toybox.Application as :Application;
-[ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterApp.mc"; @line = 13; @symbol_usingdef<0> = [Toybox,13,6,12]; @symbol_usingdef<1> = [WatchUi,13,13,20]; ]
+[ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterApp.mc"; @line = 12; @symbol_usingdef<0> = [Toybox,12,6,12]; @symbol_usingdef<1> = [WatchUi,12,13,20]; ]
 using Toybox.WatchUi;
-[ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterApp.mc"; @line = 14; @symbol_usingdef<0> = [Toybox,14,6,12]; @symbol_usingdef<1> = [System,14,13,19]; @symbol_usingAlias = [System,14,23,29]; ]
+[ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterApp.mc"; @line = 13; @symbol_usingdef<0> = [Toybox,13,6,12]; @symbol_usingdef<1> = [System,13,13,19]; @symbol_usingAlias = [System,13,23,29]; ]
 using Toybox.System as :System;
-[ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterApp.mc"; @line = 15; @symbol_usingdef<0> = [Toybox,15,6,12]; @symbol_usingdef<1> = [Position,15,13,21]; @symbol_usingAlias = [Position,15,25,33]; ]
+[ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterApp.mc"; @line = 14; @symbol_usingdef<0> = [Toybox,14,6,12]; @symbol_usingdef<1> = [Position,14,13,21]; @symbol_usingAlias = [Position,14,25,33]; ]
 using Toybox.Position as :Position;
-[ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterApp.mc"; @line = 18; @symbol_classdef = [TackingMasterApp,18,6,22]; @symbol_extends<0> = [Application,18,31,42]; @symbol_extends<1> = [AppBase,18,43,50]; ]
+[ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterApp.mc"; @line = 17; @symbol_classdef = [TackingMasterApp,17,6,22]; @symbol_extends<0> = [Application,17,31,42]; @symbol_extends<1> = [AppBase,17,43,50]; ]
 class TackingMasterApp extends Application.AppBase {
-    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterApp.mc"; @line = 18; ]
+    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterApp.mc"; @line = 17; ]
     <init> {
     }
-    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterApp.mc"; @line = 18; ]
+    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterApp.mc"; @line = 17; ]
     static
     <init> {
     }
-    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterApp.mc"; @line = 20; @position = 8; @symbol_vardef = [m_TackingMasterView,20,8,27]; ]
+    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterApp.mc"; @line = 19; @position = 8; @symbol_vardef = [m_TackingMasterView,19,8,27]; ]
     var m_TackingMasterView;
-    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterApp.mc"; @line = 21; @position = 8; @symbol_vardef = [m_TackingMasterDelegate,21,8,31]; ]
+    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterApp.mc"; @line = 20; @position = 8; @symbol_vardef = [m_TackingMasterDelegate,20,8,31]; ]
     var m_TackingMasterDelegate;
-    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterApp.mc"; @line = 25; @symbol_functiondef = [initialize,25,13,23]; ]
+    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterApp.mc"; @line = 23; @symbol_functiondef = [initialize,23,13,23]; ]
     function initialize() as Void {
-C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterApp_mc_25_26_27_4_start:
-[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterApp.mc" 26 8 ]
-        symbol [ AppBase %tmp.2 26 8 15 ];
-        %tmp.2 = getv ? :AppBase;
-        symbol [ initialize %tmp.3 26 16 26 ];
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterApp_mc_23_26_25_4_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterApp.mc" 24 8 ]
+        symbol [ Application %tmp.1 24 8 19 ];
+        %tmp.1 = getm $.Toybox.Application;
+        symbol [ AppBase %tmp.2 24 20 27 ];
+        %tmp.2 = getv %tmp.1 :AppBase;
+        symbol [ initialize %tmp.3 24 28 38 ];
         %tmp.3 = getv function %tmp.2 :initialize;
         invoke %tmp.2 %tmp.3();
-C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterApp_mc_25_26_27_4_stop:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterApp_mc_23_26_25_4_stop:
     }
-    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterApp.mc"; @line = 33; @symbol_functiondef = [onStart,33,13,20]; @symbol_param<0> = [state,33,21,26]; ]
+    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterApp.mc"; @line = 29; @symbol_functiondef = [onStart,29,13,20]; @symbol_param<0> = [state,29,21,26]; ]
     function onStart(state) {
-C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterApp_mc_33_28_35_4_start:
-[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterApp.mc" 34 8 ]
-        symbol [ Position %tmp.1 34 8 16 ];
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterApp_mc_29_28_31_4_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterApp.mc" 30 8 ]
+        symbol [ Position %tmp.1 30 8 16 ];
         %tmp.1 = getm $.Toybox.Position;
-        symbol [ enableLocationEvents %tmp.2 34 17 37 ];
+        symbol [ enableLocationEvents %tmp.2 30 17 37 ];
         %tmp.2 = getv function %tmp.1 :enableLocationEvents;
-        symbol [ Position %tmp.3 34 38 46 ];
+        symbol [ Position %tmp.3 30 38 46 ];
         %tmp.3 = getm $.Toybox.Position;
-        symbol [ LOCATION_CONTINUOUS %tmp.4 34 47 66 ];
+        symbol [ LOCATION_CONTINUOUS %tmp.4 30 47 66 ];
         %tmp.4 = getv %tmp.3 :LOCATION_CONTINUOUS;
         %tmp.5 = self;
-        symbol [ method %tmp.6 34 68 74 ];
+        symbol [ method %tmp.6 30 68 74 ];
         %tmp.6 = getv function %tmp.5 :method;
         %tmp.8 = const :onPosition;
-        symbol [ onPosition %tmp.8 34 76 86 const ];
+        symbol [ onPosition %tmp.8 30 76 86 const ];
         %tmp.9 = invoke %tmp.5 %tmp.6(%tmp.8);
         invoke %tmp.1 %tmp.2(%tmp.4, %tmp.9);
-C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterApp_mc_33_28_35_4_stop:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterApp_mc_29_28_31_4_stop:
     }
-    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterApp.mc"; @line = 39; @symbol_functiondef = [onStop,39,13,19]; @symbol_param<0> = [state,39,20,25]; ]
+    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterApp.mc"; @line = 35; @symbol_functiondef = [onStop,35,13,19]; @symbol_param<0> = [state,35,20,25]; ]
     function onStop(state) {
-C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterApp_mc_39_27_41_4_start:
-[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterApp.mc" 40 8 ]
-        symbol [ Position %tmp.1 40 8 16 ];
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterApp_mc_35_27_37_4_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterApp.mc" 36 8 ]
+        symbol [ Position %tmp.1 36 8 16 ];
         %tmp.1 = getm $.Toybox.Position;
-        symbol [ enableLocationEvents %tmp.2 40 17 37 ];
+        symbol [ enableLocationEvents %tmp.2 36 17 37 ];
         %tmp.2 = getv function %tmp.1 :enableLocationEvents;
-        symbol [ Position %tmp.3 40 38 46 ];
+        symbol [ Position %tmp.3 36 38 46 ];
         %tmp.3 = getm $.Toybox.Position;
-        symbol [ LOCATION_DISABLE %tmp.4 40 47 63 ];
+        symbol [ LOCATION_DISABLE %tmp.4 36 47 63 ];
         %tmp.4 = getv %tmp.3 :LOCATION_DISABLE;
         %tmp.5 = null;
         invoke %tmp.1 %tmp.2(%tmp.4, %tmp.5);
-C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterApp_mc_39_27_41_4_stop:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterApp_mc_35_27_37_4_stop:
     }
-    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterApp.mc"; @line = 45; @symbol_functiondef = [onPosition,45,13,23]; @symbol_param<0> = [info,45,24,28]; @symbol_param<0>_type<0> = [Position,45,32,40]; @symbol_param<0>_type<1> = [Info,45,41,45]; ]
+    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterApp.mc"; @line = 40; @symbol_functiondef = [onPosition,40,13,23]; @symbol_param<0> = [info,40,24,28]; @symbol_param<0>_type<0> = [Position,40,32,40]; @symbol_param<0>_type<1> = [Info,40,41,45]; ]
     function onPosition(info as Position.Info) as Void {
-C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterApp_mc_45_55_49_4_start:
-[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterApp.mc" 46 8 ]
-C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterApp_mc_46_8_48_8_if_stmt:
-        symbol [ m_TackingMasterView %tmp.2 46 12 31 ];
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterApp_mc_40_55_44_4_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterApp.mc" 41 8 ]
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterApp_mc_41_8_43_8_if_stmt:
+        symbol [ m_TackingMasterView %tmp.2 41 12 31 ];
         %tmp.2 = getv ? :m_TackingMasterView;
         %tmp.3 = null;
         %tmp.4 = ne %tmp.2 %tmp.3;
-        bf %tmp.4 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterApp_mc_46_8_48_8_if_end;
-C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterApp_mc_46_8_48_8_if_true:
-C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterApp_mc_46_41_48_8_start:
-[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterApp.mc" 47 12 ]
-        symbol [ m_TackingMasterView %tmp.6 47 12 31 ];
+        bf %tmp.4 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterApp_mc_41_8_43_8_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterApp_mc_41_8_43_8_if_true:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterApp_mc_41_41_43_8_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterApp.mc" 42 12 ]
+        symbol [ m_TackingMasterView %tmp.6 42 12 31 ];
         %tmp.6 = getv ? :m_TackingMasterView;
         %tmp.7 = as %tmp.6 { (!Null) };
-        symbol [ setPosition %tmp.8 47 32 43 ];
+        symbol [ setPosition %tmp.8 42 32 43 ];
         %tmp.8 = getv function %tmp.7 :setPosition;
         %tmp.9 = lgetv %info;
-        symbol [ info %tmp.9 47 44 48 ];
+        symbol [ info %tmp.9 42 44 48 ];
         invoke %tmp.7 %tmp.8(%tmp.9);
-C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterApp_mc_46_41_48_8_stop:
-        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterApp_mc_46_8_48_8_if_end;
-C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterApp_mc_46_8_48_8_if_end:
-C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterApp_mc_45_55_49_4_stop:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterApp_mc_41_41_43_8_stop:
+        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterApp_mc_41_8_43_8_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterApp_mc_41_8_43_8_if_end:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterApp_mc_40_55_44_4_stop:
     }
-    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterApp.mc"; @line = 52; @symbol_functiondef = [getInitialView,52,13,27]; ]
+    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterApp.mc"; @line = 47; @symbol_functiondef = [getInitialView,47,13,27]; ]
     function getInitialView() {
-C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterApp_mc_52_30_56_4_start:
-[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterApp.mc" 53 8 ]
-        symbol [ TackingMasterView %tmp.4 53 38 55 ];
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterApp_mc_47_30_51_4_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterApp.mc" 48 8 ]
+        symbol [ TackingMasterView %tmp.4 48 38 55 ];
         %tmp.4 = getv ? :TackingMasterView;
         %tmp.1 = newc %tmp.4 ();
-        symbol [ m_TackingMasterView ? 53 8 27 ];
+        symbol [ m_TackingMasterView ? 48 8 27 ];
         putv self :m_TackingMasterView %tmp.1;
-[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterApp.mc" 54 8 ]
-        symbol [ TackingMasterDelegate %tmp.8 54 38 59 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterApp.mc" 49 8 ]
+        symbol [ TackingMasterDelegate %tmp.8 49 38 59 ];
         %tmp.8 = getv ? :TackingMasterDelegate;
         %tmp.5 = newc %tmp.8 ();
-        symbol [ m_TackingMasterDelegate ? 54 8 31 ];
+        symbol [ m_TackingMasterDelegate ? 49 8 31 ];
         putv self :m_TackingMasterDelegate %tmp.5;
-[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterApp.mc" 55 8 ]
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterApp.mc" 50 8 ]
         %tmp.9 = newa 2;
-        symbol [ m_TackingMasterView %tmp.11 55 17 36 ];
+        symbol [ m_TackingMasterView %tmp.11 50 17 36 ];
         %tmp.11 = getv ? :m_TackingMasterView;
         %tmp.12 = dup %tmp.9;
         %tmp.13 = aputv %tmp.12 0 %tmp.11;
-        symbol [ m_TackingMasterDelegate %tmp.15 55 38 61 ];
+        symbol [ m_TackingMasterDelegate %tmp.15 50 38 61 ];
         %tmp.15 = getv ? :m_TackingMasterDelegate;
         %tmp.16 = dup %tmp.13;
         %tmp.17 = aputv %tmp.16 1 %tmp.15;
         ret %tmp.17;
-C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterApp_mc_52_30_56_4_stop:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterApp_mc_47_30_51_4_stop:
     }
 }
 [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterApp.mc"; @line = 11; ]

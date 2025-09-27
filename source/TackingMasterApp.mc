@@ -1,5 +1,5 @@
 // ============================================================================
-// TackingMasterApp.mc  (bata.2)
+// TackingMasterApp.mc  (bata.2 + static-bg ready)
 // ----------------------------------------------------------------------------
 // Purpose  : Application entry point for TackingMaster.
 // Precond. : Device runtime provides WatchUi and Position modules.
@@ -8,8 +8,7 @@
 //            (single source of truth: Application.Storage).
 // ============================================================================
 
-using Toybox.Application;                    // for AppBase.initialize()
-using Toybox.Application as Application;     // guideline: always alias Application
+using Toybox.Application as Application;
 using Toybox.WatchUi;
 using Toybox.System as System;
 using Toybox.Position as Position;
@@ -21,15 +20,12 @@ class TackingMasterApp extends Application.AppBase {
     var m_TackingMasterDelegate;
 
     // Purpose : Standard base-class initialization.
-    // Side fx : None.
     function initialize() {
-        AppBase.initialize(); // Alternatively: Application.AppBase.initialize();
+        Application.AppBase.initialize();
     }
 
     // Purpose : Start services when the app launches.
     // Side fx : Starts continuous location updates and registers onPosition().
-    // Note    : Storage defaults are resolved in View.onUpdate()
-    //           to avoid duplicate writes and ensure consistency.
     function onStart(state) {
         Position.enableLocationEvents(Position.LOCATION_CONTINUOUS, method(:onPosition));
     }
@@ -41,7 +37,6 @@ class TackingMasterApp extends Application.AppBase {
     }
 
     // Purpose : Receive GPS updates and pass them to the View.
-    // Side fx : View.setPosition() will request a UI update internally.
     function onPosition(info as Position.Info) as Void {
         if (m_TackingMasterView != null) {
             m_TackingMasterView.setPosition(info);
