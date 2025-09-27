@@ -1,615 +1,1551 @@
-[ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc"; @line = 3; @symbol_usingdef<0> = [Toybox,3,6,12]; @symbol_usingdef<1> = [WatchUi,3,13,20]; ]
+[ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc"; @line = 7; @symbol_usingdef<0> = [Toybox,7,6,12]; @symbol_usingdef<1> = [WatchUi,7,13,20]; ]
 using Toybox.WatchUi;
-[ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc"; @line = 4; @symbol_usingdef<0> = [Toybox,4,6,12]; @symbol_usingdef<1> = [System,4,13,19]; @symbol_usingAlias = [System,4,23,29]; ]
+[ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc"; @line = 8; @symbol_usingdef<0> = [Toybox,8,6,12]; @symbol_usingdef<1> = [System,8,13,19]; @symbol_usingAlias = [System,8,23,29]; ]
 using Toybox.System as :System;
-[ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc"; @line = 9; @symbol_classdef = [TackingMasterDelegate,9,6,27]; @symbol_extends<0> = [WatchUi,9,36,43]; @symbol_extends<1> = [BehaviorDelegate,9,44,60]; ]
-class TackingMasterDelegate extends WatchUi.BehaviorDelegate {
-    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc"; @line = 9; ]
-    <init> {
-    }
-    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc"; @line = 9; ]
-    static
-    <init> {
-    }
-    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc"; @line = 11; @symbol_functiondef = [initialize,11,13,23]; ]
-    function initialize() as Void {
-C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_11_26_13_4_start:
-[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 12 8 ]
-        symbol [ BehaviorDelegate %tmp.2 12 8 24 ];
-        %tmp.2 = getv ? :BehaviorDelegate;
-        symbol [ initialize %tmp.3 12 25 35 ];
-        %tmp.3 = getv function %tmp.2 :initialize;
-        invoke %tmp.2 %tmp.3();
-C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_11_26_13_4_stop:
-    }
-    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc"; @line = 15; @symbol_functiondef = [onMenu,15,13,19]; ]
-    function onMenu() {
-C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_15_22_27_4_start:
-[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 19 8 ]
-        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_15_22_27_4_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_15_22_27_4_stop" ]
-        %menu.1 = local;
-        symbol [ menu %menu.1 19 12 16 ];
-        symbol [ WatchUi %tmp.3 19 23 30 ];
-        %tmp.3 = getm $.Toybox.WatchUi;
-        symbol [ Menu2 %tmp.4 19 31 36 ];
-        %tmp.4 = getv function ? %tmp.3 :Menu2;
-        %tmp.5 = newd 1;
-        %tmp.7 = const :title;
-        symbol [ title %tmp.7 19 39 44 const ];
-        symbol [ DrawableMenuTitle %tmp.11 19 50 67 ];
-        %tmp.11 = getv ? :DrawableMenuTitle;
-        %tmp.8 = newc %tmp.11 ();
-        %tmp.12 = dup %tmp.5;
-        %tmp.13 = aputv %tmp.12 %tmp.7 %tmp.8;
-        %tmp.1 = newc %tmp.4 (%tmp.13);
-        lputv %menu.1 %tmp.1;
-        symbol [ menu %menu.1 19 12 16 ];
-[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 22 8 ]
-        %tmp.14 = lgetv %menu.1;
-        symbol [ menu %tmp.14 22 8 12 ];
-        symbol [ addItem %tmp.15 22 13 20 ];
-        %tmp.15 = getv function %tmp.14 :addItem;
-        symbol [ WatchUi %tmp.18 22 25 32 ];
-        %tmp.18 = getm $.Toybox.WatchUi;
-        symbol [ MenuItem %tmp.19 22 33 41 ];
-        %tmp.19 = getv function ? %tmp.18 :MenuItem;
-        symbol [ WatchUi %tmp.20 22 42 49 ];
-        %tmp.20 = getm $.Toybox.WatchUi;
-        symbol [ loadResource %tmp.21 22 50 62 ];
-        %tmp.21 = getv function %tmp.20 :loadResource;
-        symbol [ Rez %tmp.23 22 63 66 ];
-        %tmp.23 = getv ? :Rez;
-        symbol [ Strings %tmp.24 22 67 74 ];
-        %tmp.24 = getv %tmp.23 :Strings;
-        symbol [ menu_label_Port %tmp.25 22 75 90 ];
-        %tmp.25 = getv %tmp.24 :menu_label_Port;
-        %tmp.26 = invoke %tmp.20 %tmp.21(%tmp.25);
-        symbol [ WatchUi %tmp.27 22 93 100 ];
-        %tmp.27 = getm $.Toybox.WatchUi;
-        symbol [ loadResource %tmp.28 22 101 113 ];
-        %tmp.28 = getv function %tmp.27 :loadResource;
-        symbol [ Rez %tmp.30 22 114 117 ];
-        %tmp.30 = getv ? :Rez;
-        symbol [ Strings %tmp.31 22 118 125 ];
-        %tmp.31 = getv %tmp.30 :Strings;
-        symbol [ menu_label_Set_Direction %tmp.32 22 126 150 ];
-        %tmp.32 = getv %tmp.31 :menu_label_Set_Direction;
-        %tmp.33 = invoke %tmp.27 %tmp.28(%tmp.32);
-        %tmp.34 = "idSetPortWD";
-        %tmp.35 = null;
-        %tmp.16 = newc %tmp.19 (%tmp.26, %tmp.33, %tmp.34, %tmp.35);
-        invoke %tmp.14 %tmp.15(%tmp.16);
-[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 23 8 ]
-        %tmp.36 = lgetv %menu.1;
-        symbol [ menu %tmp.36 23 8 12 ];
-        symbol [ addItem %tmp.37 23 13 20 ];
-        %tmp.37 = getv function %tmp.36 :addItem;
-        symbol [ WatchUi %tmp.40 23 25 32 ];
-        %tmp.40 = getm $.Toybox.WatchUi;
-        symbol [ MenuItem %tmp.41 23 33 41 ];
-        %tmp.41 = getv function ? %tmp.40 :MenuItem;
-        symbol [ WatchUi %tmp.42 23 42 49 ];
-        %tmp.42 = getm $.Toybox.WatchUi;
-        symbol [ loadResource %tmp.43 23 50 62 ];
-        %tmp.43 = getv function %tmp.42 :loadResource;
-        symbol [ Rez %tmp.45 23 63 66 ];
-        %tmp.45 = getv ? :Rez;
-        symbol [ Strings %tmp.46 23 67 74 ];
-        %tmp.46 = getv %tmp.45 :Strings;
-        symbol [ menu_label_Starb %tmp.47 23 75 91 ];
-        %tmp.47 = getv %tmp.46 :menu_label_Starb;
-        %tmp.48 = invoke %tmp.42 %tmp.43(%tmp.47);
-        symbol [ WatchUi %tmp.49 23 94 101 ];
-        %tmp.49 = getm $.Toybox.WatchUi;
-        symbol [ loadResource %tmp.50 23 102 114 ];
-        %tmp.50 = getv function %tmp.49 :loadResource;
-        symbol [ Rez %tmp.52 23 115 118 ];
-        %tmp.52 = getv ? :Rez;
-        symbol [ Strings %tmp.53 23 119 126 ];
-        %tmp.53 = getv %tmp.52 :Strings;
-        symbol [ menu_label_Set_Direction %tmp.54 23 127 151 ];
-        %tmp.54 = getv %tmp.53 :menu_label_Set_Direction;
-        %tmp.55 = invoke %tmp.49 %tmp.50(%tmp.54);
-        %tmp.56 = "idSetStarbWD";
-        %tmp.57 = null;
-        %tmp.38 = newc %tmp.41 (%tmp.48, %tmp.55, %tmp.56, %tmp.57);
-        invoke %tmp.36 %tmp.37(%tmp.38);
-[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 24 8 ]
-        %tmp.58 = lgetv %menu.1;
-        symbol [ menu %tmp.58 24 8 12 ];
-        symbol [ addItem %tmp.59 24 13 20 ];
-        %tmp.59 = getv function %tmp.58 :addItem;
-        symbol [ WatchUi %tmp.62 24 25 32 ];
-        %tmp.62 = getm $.Toybox.WatchUi;
-        symbol [ MenuItem %tmp.63 24 33 41 ];
-        %tmp.63 = getv function ? %tmp.62 :MenuItem;
-        symbol [ WatchUi %tmp.64 24 42 49 ];
-        %tmp.64 = getm $.Toybox.WatchUi;
-        symbol [ loadResource %tmp.65 24 50 62 ];
-        %tmp.65 = getv function %tmp.64 :loadResource;
-        symbol [ Rez %tmp.67 24 63 66 ];
-        %tmp.67 = getv ? :Rez;
-        symbol [ Strings %tmp.68 24 67 74 ];
-        %tmp.68 = getv %tmp.67 :Strings;
-        symbol [ menu_label_Settings %tmp.69 24 75 94 ];
-        %tmp.69 = getv %tmp.68 :menu_label_Settings;
-        %tmp.70 = invoke %tmp.64 %tmp.65(%tmp.69);
-        %tmp.71 = null;
-        %tmp.72 = "idSettings";
-        %tmp.73 = null;
-        %tmp.60 = newc %tmp.63 (%tmp.70, %tmp.71, %tmp.72, %tmp.73);
-        invoke %tmp.58 %tmp.59(%tmp.60);
-[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 25 8 ]
-        symbol [ WatchUi %tmp.74 25 8 15 ];
-        %tmp.74 = getm $.Toybox.WatchUi;
-        symbol [ pushView %tmp.75 25 16 24 ];
-        %tmp.75 = getv function %tmp.74 :pushView;
-        %tmp.76 = lgetv %menu.1;
-        symbol [ menu %tmp.76 25 25 29 ];
-        symbol [ TackingMasterMenuDelegate %tmp.80 25 35 60 ];
-        %tmp.80 = getv ? :TackingMasterMenuDelegate;
-        %tmp.77 = newc %tmp.80 ();
-        symbol [ WatchUi %tmp.81 25 64 71 ];
-        %tmp.81 = getm $.Toybox.WatchUi;
-        symbol [ SLIDE_UP %tmp.82 25 72 80 ];
-        %tmp.82 = getv %tmp.81 :SLIDE_UP;
-        invoke %tmp.74 %tmp.75(%tmp.76, %tmp.77, %tmp.82);
-[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 26 8 ]
-        %tmp.83 = true;
-        ret %tmp.83;
-C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_15_22_27_4_stop:
-    }
-    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc"; @line = 31; @symbol_functiondef = [onKey,31,13,18]; @symbol_param<0> = [keyEvent,31,19,27]; ]
-    function onKey(keyEvent) {
-C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_31_28_59_4_start:
-[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 33 8 ]
-        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_31_28_59_4_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_31_28_59_4_stop" ]
-        %key.1 = local;
-        symbol [ key %key.1 33 12 15 ];
-        %tmp.1 = lgetv %keyEvent;
-        symbol [ keyEvent %tmp.1 33 18 26 ];
-        symbol [ getKey %tmp.2 33 27 33 ];
-        %tmp.2 = getv function %tmp.1 :getKey;
-        %tmp.3 = invoke %tmp.1 %tmp.2();
-        lputv %key.1 %tmp.3;
-        symbol [ key %key.1 33 12 15 ];
-[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 34 8 ]
-        symbol [ System %tmp.4 34 8 14 ];
-        %tmp.4 = getm $.Toybox.System;
-        symbol [ println %tmp.5 34 15 22 ];
-        %tmp.5 = getv function %tmp.4 :println;
-        %tmp.6 = lgetv %key.1;
-        symbol [ key %tmp.6 34 23 26 ];
-        invoke %tmp.4 %tmp.5(%tmp.6);
-[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 36 7 ]
-C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_36_7_57_8_if_stmt:
-        %tmp.7 = lgetv %key.1;
-        symbol [ key %tmp.7 36 11 14 ];
-        symbol [ KEY_ENTER %tmp.9 36 16 25 ];
-        %tmp.9 = getv ? :KEY_ENTER;
-        %tmp.10 = eq %tmp.7 %tmp.9;
-        bf %tmp.10 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_36_7_57_8_if_false;
-C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_36_7_57_8_if_true:
-C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_36_26_40_7_start:
-[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 38 12 ]
-        symbol [ System %tmp.11 38 12 18 ];
-        %tmp.11 = getm $.Toybox.System;
-        symbol [ println %tmp.12 38 19 26 ];
-        %tmp.12 = getv function %tmp.11 :println;
-        %tmp.13 = "KEY_ENTER";
-        invoke %tmp.11 %tmp.12(%tmp.13);
-[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 39 12 ]
-        %tmp.14 = true;
-        ret %tmp.14;
-C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_36_26_40_7_stop:
-        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_36_7_57_8_if_end;
-C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_36_7_57_8_if_false:
-[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 40 14 ]
-C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_40_14_57_8_if_stmt:
-        %tmp.15 = lgetv %key.1;
-        symbol [ key %tmp.15 40 18 21 ];
-        symbol [ KEY_UP %tmp.17 40 23 29 ];
-        %tmp.17 = getv ? :KEY_UP;
-        %tmp.18 = eq %tmp.15 %tmp.17;
-        bf %tmp.18 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_40_14_57_8_if_false;
-C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_40_14_57_8_if_true:
-C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_40_30_47_7_start:
-[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 42 9 ]
-        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_40_30_47_7_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_40_30_47_7_stop" ]
-        %WindDirection.2 = local;
-        symbol [ WindDirection %WindDirection.2 42 13 26 ];
-        symbol [ Application %tmp.20 42 29 40 ];
-        %tmp.20 = getv ? :Application;
-        symbol [ Storage %tmp.21 42 41 48 ];
-        %tmp.21 = getv %tmp.20 :Storage;
-        symbol [ getValue %tmp.22 42 49 57 ];
-        %tmp.22 = getv function %tmp.21 :getValue;
-        %tmp.23 = "WindDirection";
-        %tmp.24 = invoke %tmp.21 %tmp.22(%tmp.23);
-        lputv %WindDirection.2 %tmp.24;
-        symbol [ WindDirection %WindDirection.2 42 13 26 ];
-[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 43 9 ]
-        %tmp.25 = lgetv %WindDirection.2;
-        symbol [ WindDirection %tmp.25 43 9 22 ];
-        %tmp.26 = 5;
-        %tmp.27 = add %tmp.25 %tmp.26;
-        lputv %WindDirection.2 %tmp.27;
-        symbol [ WindDirection %WindDirection.2 43 9 22 ];
-[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 44 9 ]
-        symbol [ Application %tmp.29 44 9 20 ];
-        %tmp.29 = getv ? :Application;
-        symbol [ Storage %tmp.30 44 21 28 ];
-        %tmp.30 = getv %tmp.29 :Storage;
-        symbol [ setValue %tmp.31 44 29 37 ];
-        %tmp.31 = getv function %tmp.30 :setValue;
-        %tmp.32 = "WindDirection";
-        %tmp.33 = lgetv %WindDirection.2;
-        symbol [ WindDirection %tmp.33 44 55 68 ];
-        invoke %tmp.30 %tmp.31(%tmp.32, %tmp.33);
-[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 45 9 ]
-        symbol [ System %tmp.34 45 9 15 ];
-        %tmp.34 = getm $.Toybox.System;
-        symbol [ println %tmp.35 45 16 23 ];
-        %tmp.35 = getv function %tmp.34 :println;
-        %tmp.36 = "TackingMasterView.initialize - WindDirection=";
-        %tmp.37 = lgetv %WindDirection.2;
-        symbol [ WindDirection %tmp.37 45 74 87 ];
-        %tmp.38 = add %tmp.36 %tmp.37;
-        invoke %tmp.34 %tmp.35(%tmp.38);
-[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 46 12 ]
-        %tmp.39 = true;
-        ret %tmp.39;
-C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_40_30_47_7_stop:
-        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_40_14_57_8_if_end;
-C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_40_14_57_8_if_false:
-[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 47 14 ]
-C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_47_14_57_8_if_stmt:
-        %tmp.40 = lgetv %key.1;
-        symbol [ key %tmp.40 47 18 21 ];
-        symbol [ KEY_DOWN %tmp.42 47 23 31 ];
-        %tmp.42 = getv ? :KEY_DOWN;
-        %tmp.43 = eq %tmp.40 %tmp.42;
-        bf %tmp.43 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_47_14_57_8_if_false;
-C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_47_14_57_8_if_true:
-C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_47_32_54_7_start:
-[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 49 9 ]
-        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_47_32_54_7_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_47_32_54_7_stop" ]
-        %WindDirection.3 = local;
-        symbol [ WindDirection %WindDirection.3 49 13 26 ];
-        symbol [ Application %tmp.45 49 29 40 ];
-        %tmp.45 = getv ? :Application;
-        symbol [ Storage %tmp.46 49 41 48 ];
-        %tmp.46 = getv %tmp.45 :Storage;
-        symbol [ getValue %tmp.47 49 49 57 ];
-        %tmp.47 = getv function %tmp.46 :getValue;
-        %tmp.48 = "WindDirection";
-        %tmp.49 = invoke %tmp.46 %tmp.47(%tmp.48);
-        lputv %WindDirection.3 %tmp.49;
-        symbol [ WindDirection %WindDirection.3 49 13 26 ];
-[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 50 9 ]
-        %tmp.50 = lgetv %WindDirection.3;
-        symbol [ WindDirection %tmp.50 50 9 22 ];
-        %tmp.51 = 5;
-        %tmp.52 = sub %tmp.50 %tmp.51;
-        lputv %WindDirection.3 %tmp.52;
-        symbol [ WindDirection %WindDirection.3 50 9 22 ];
-[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 51 9 ]
-        symbol [ Application %tmp.54 51 9 20 ];
-        %tmp.54 = getv ? :Application;
-        symbol [ Storage %tmp.55 51 21 28 ];
-        %tmp.55 = getv %tmp.54 :Storage;
-        symbol [ setValue %tmp.56 51 29 37 ];
-        %tmp.56 = getv function %tmp.55 :setValue;
-        %tmp.57 = "WindDirection";
-        %tmp.58 = lgetv %WindDirection.3;
-        symbol [ WindDirection %tmp.58 51 55 68 ];
-        invoke %tmp.55 %tmp.56(%tmp.57, %tmp.58);
-[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 53 12 ]
-        %tmp.59 = true;
-        ret %tmp.59;
-C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_47_32_54_7_stop:
-        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_47_14_57_8_if_end;
-C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_47_14_57_8_if_false:
-[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 54 14 ]
-C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_54_14_57_8_if_stmt:
-        %tmp.60 = lgetv %key.1;
-        symbol [ key %tmp.60 54 18 21 ];
-        symbol [ KEY_ESC %tmp.62 54 23 30 ];
-        %tmp.62 = getv ? :KEY_ESC;
-        %tmp.63 = eq %tmp.60 %tmp.62;
-        bf %tmp.63 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_54_14_57_8_if_end;
-C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_54_14_57_8_if_true:
-C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_54_31_57_8_start:
-[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 55 12 ]
-        symbol [ System %tmp.64 55 12 18 ];
-        %tmp.64 = getm $.Toybox.System;
-        symbol [ println %tmp.65 55 19 26 ];
-        %tmp.65 = getv function %tmp.64 :println;
-        %tmp.66 = "KEY_ESC";
-        invoke %tmp.64 %tmp.65(%tmp.66);
-[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 56 12 ]
-        %tmp.67 = true;
-        ret %tmp.67;
-C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_54_31_57_8_stop:
-        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_54_14_57_8_if_end;
-C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_54_14_57_8_if_end:
-C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_47_14_57_8_if_end:
-C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_40_14_57_8_if_end:
-C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_36_7_57_8_if_end:
-[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 58 8 ]
-        %tmp.68 = false;
-        ret %tmp.68;
-C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_31_28_59_4_stop:
-    }
+[ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc"; @line = 9; @symbol_usingdef<0> = [Toybox,9,6,12]; @symbol_usingdef<1> = [Application,9,13,24]; @symbol_usingAlias = [Application,9,28,39]; ]
+using Toybox.Application as :Application;
+[ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc"; @line = 10; @symbol_usingdef<0> = [Toybox,10,6,12]; @symbol_usingdef<1> = [Position,10,13,21]; @symbol_usingAlias = [Position,10,25,33]; ]
+using Toybox.Position as :Position;
+[ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc"; @line = 11; @symbol_usingdef<0> = [Toybox,11,6,12]; @symbol_usingdef<1> = [Math,11,13,17]; @symbol_usingAlias = [Math,11,21,25]; ]
+using Toybox.Math as :Math;
+[ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc"; @line = 12; @symbol_usingdef<0> = [Toybox,12,6,12]; @symbol_usingdef<1> = [Lang,12,13,17]; @symbol_usingAlias = [Lang,12,21,25]; ]
+using Toybox.Lang as :Lang;
+[ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc"; @line = 13; @symbol_usingdef<0> = [Toybox,13,6,12]; @symbol_usingdef<1> = [Graphics,13,13,21]; ]
+using Toybox.Graphics;
+[ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc"; @line = 19; @symbol_functiondef = [normalizeAngle,19,9,23]; @symbol_param<0> = [deg,19,24,27]; @symbol_param<0>_type<0> = [Lang,19,31,35]; @symbol_param<0>_type<1> = [Float,19,36,41]; @symbol_return<0> = [Lang,19,46,50]; @symbol_return<1> = [Float,19,51,56]; ]
+function normalizeAngle(deg as Lang.Float) as Lang.Float {
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_19_57_24_0_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 20 4 ]
+    [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_19_57_24_0_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_19_57_24_0_stop" ]
+    %turns.1 = local;
+    symbol [ turns %turns.1 20 8 13 ];
+    symbol [ Math %tmp.1 20 16 20 ];
+    %tmp.1 = getm $.Toybox.Math;
+    symbol [ floor %tmp.2 20 21 26 ];
+    %tmp.2 = getv function %tmp.1 :floor;
+    %tmp.3 = lgetv %deg;
+    symbol [ deg %tmp.3 20 27 30 ];
+    %tmp.4 = 360.0;
+    %tmp.5 = div %tmp.3 %tmp.4;
+    %tmp.6 = invoke %tmp.1 %tmp.2(%tmp.5);
+    lputv %turns.1 %tmp.6;
+    symbol [ turns %turns.1 20 8 13 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 21 4 ]
+    [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_19_57_24_0_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_19_57_24_0_stop" ]
+    %a.2 = local;
+    symbol [ a %a.2 21 8 9 ];
+    %tmp.7 = lgetv %deg;
+    symbol [ deg %tmp.7 21 12 15 ];
+    %tmp.8 = lgetv %turns.1;
+    symbol [ turns %tmp.8 21 19 24 ];
+    %tmp.9 = 360.0;
+    %tmp.10 = mul %tmp.8 %tmp.9;
+    %tmp.11 = sub %tmp.7 %tmp.10;
+    lputv %a.2 %tmp.11;
+    symbol [ a %a.2 21 8 9 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 22 4 ]
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_22_4_22_31_if_stmt:
+    %tmp.12 = lgetv %a.2;
+    symbol [ a %tmp.12 22 8 9 ];
+    %tmp.13 = 0.0;
+    %tmp.14 = lt %tmp.12 %tmp.13;
+    bf %tmp.14 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_22_4_22_31_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_22_4_22_31_if_true:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_22_17_22_31_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 22 19 ]
+    %tmp.15 = lgetv %a.2;
+    symbol [ a %tmp.15 22 19 20 ];
+    %tmp.16 = 360.0;
+    %tmp.17 = add %tmp.15 %tmp.16;
+    lputv %a.2 %tmp.17;
+    symbol [ a %a.2 22 19 20 ];
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_22_17_22_31_stop:
+    goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_22_4_22_31_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_22_4_22_31_if_end:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 23 4 ]
+    %tmp.18 = lgetv %a.2;
+    symbol [ a %tmp.18 23 11 12 ];
+    ret %tmp.18;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_19_57_24_0_stop:
 }
-[ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc"; @line = 65; @symbol_classdef = [DrawableMenuTitle,65,6,23]; @symbol_extends<0> = [WatchUi,65,32,39]; @symbol_extends<1> = [Drawable,65,40,48]; ]
+[ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc"; @line = 29; @symbol_classdef = [DrawableMenuTitle,29,6,23]; @symbol_extends<0> = [WatchUi,29,32,39]; @symbol_extends<1> = [Drawable,29,40,48]; ]
 class DrawableMenuTitle extends WatchUi.Drawable {
-    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc"; @line = 65; ]
+    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc"; @line = 29; ]
     <init> {
     }
-    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc"; @line = 65; ]
+    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc"; @line = 29; ]
     static
     <init> {
     }
-    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc"; @line = 66; @position = 8; @symbol_vardef = [mIsTitleSelected,66,8,24]; ]
+    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc"; @line = 30; @position = 8; @symbol_vardef = [mIsTitleSelected,30,8,24]; ]
     var mIsTitleSelected = false;
-    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc"; @line = 68; @symbol_functiondef = [initialize,68,13,23]; ]
+    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc"; @line = 32; @symbol_functiondef = [initialize,32,13,23]; ]
     function initialize() as Void {
-C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_68_26_70_4_start:
-[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 69 8 ]
-        symbol [ Drawable %tmp.2 69 8 16 ];
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_32_26_32_53_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 32 28 ]
+        symbol [ Drawable %tmp.2 32 28 36 ];
         %tmp.2 = getv ? :Drawable;
-        symbol [ initialize %tmp.3 69 17 27 ];
+        symbol [ initialize %tmp.3 32 37 47 ];
         %tmp.3 = getv function %tmp.2 :initialize;
         %tmp.4 = newd 0;
         invoke %tmp.2 %tmp.3(%tmp.4);
-C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_68_26_70_4_stop:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_32_26_32_53_stop:
     }
-    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc"; @line = 72; @symbol_functiondef = [setSelected,72,13,24]; @symbol_param<0> = [isTitleSelected,72,25,40]; ]
+    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc"; @line = 33; @symbol_functiondef = [setSelected,33,13,24]; @symbol_param<0> = [isTitleSelected,33,25,40]; ]
     function setSelected(isTitleSelected) {
-C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_72_42_74_4_start:
-[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 73 8 ]
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_33_42_33_80_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 33 44 ]
         %tmp.1 = lgetv %isTitleSelected;
-        symbol [ isTitleSelected %tmp.1 73 27 42 ];
-        symbol [ mIsTitleSelected ? 73 8 24 ];
+        symbol [ isTitleSelected %tmp.1 33 63 78 ];
+        symbol [ mIsTitleSelected ? 33 44 60 ];
         putv self :mIsTitleSelected %tmp.1;
-C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_72_42_74_4_stop:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_33_42_33_80_stop:
     }
-    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc"; @line = 77; @symbol_functiondef = [draw,77,13,17]; @symbol_param<0> = [dc,77,18,20]; ]
+    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc"; @line = 35; @symbol_functiondef = [draw,35,13,17]; @symbol_param<0> = [dc,35,18,20]; ]
     function draw(dc) {
-C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_77_22_96_4_start:
-[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 78 8 ]
-        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_77_22_96_4_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_77_22_96_4_stop" ]
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_35_22_55_4_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 36 8 ]
+        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_35_22_55_4_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_35_22_55_4_stop" ]
         %spacing.1 = local;
-        symbol [ spacing %spacing.1 78 12 19 ];
+        symbol [ spacing %spacing.1 36 12 19 ];
         %tmp.1 = 2;
         lputv %spacing.1 %tmp.1;
-        symbol [ spacing %spacing.1 78 12 19 ];
-[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 79 8 ]
-        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_77_22_96_4_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_77_22_96_4_stop" ]
+        symbol [ spacing %spacing.1 36 12 19 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 37 8 ]
+        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_35_22_55_4_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_35_22_55_4_stop" ]
         %strMenu.2 = local;
-        symbol [ strMenu %strMenu.2 79 12 19 ];
-        symbol [ WatchUi %tmp.2 79 20 27 ];
+        symbol [ strMenu %strMenu.2 37 12 19 ];
+        symbol [ WatchUi %tmp.2 37 22 29 ];
         %tmp.2 = getm $.Toybox.WatchUi;
-        symbol [ loadResource %tmp.3 79 28 40 ];
+        symbol [ loadResource %tmp.3 37 30 42 ];
         %tmp.3 = getv function %tmp.2 :loadResource;
-        symbol [ Rez %tmp.5 79 41 44 ];
+        symbol [ Rez %tmp.5 37 43 46 ];
         %tmp.5 = getv ? :Rez;
-        symbol [ Strings %tmp.6 79 45 52 ];
+        symbol [ Strings %tmp.6 37 47 54 ];
         %tmp.6 = getv %tmp.5 :Strings;
-        symbol [ menu_label_Menu %tmp.7 79 53 68 ];
+        symbol [ menu_label_Menu %tmp.7 37 55 70 ];
         %tmp.7 = getv %tmp.6 :menu_label_Menu;
         %tmp.8 = invoke %tmp.2 %tmp.3(%tmp.7);
         lputv %strMenu.2 %tmp.8;
-        symbol [ strMenu %strMenu.2 79 12 19 ];
-[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 80 8 ]
-        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_77_22_96_4_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_77_22_96_4_stop" ]
+        symbol [ strMenu %strMenu.2 37 12 19 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 38 8 ]
+        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_35_22_55_4_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_35_22_55_4_stop" ]
         %appIcon.3 = local;
-        symbol [ appIcon %appIcon.3 80 12 19 ];
-        symbol [ WatchUi %tmp.9 80 22 29 ];
+        symbol [ appIcon %appIcon.3 38 12 19 ];
+        symbol [ WatchUi %tmp.9 38 22 29 ];
         %tmp.9 = getm $.Toybox.WatchUi;
-        symbol [ loadResource %tmp.10 80 30 42 ];
+        symbol [ loadResource %tmp.10 38 30 42 ];
         %tmp.10 = getv function %tmp.9 :loadResource;
-        symbol [ Rez %tmp.12 80 43 46 ];
+        symbol [ Rez %tmp.12 38 43 46 ];
         %tmp.12 = getv ? :Rez;
-        symbol [ Drawables %tmp.13 80 47 56 ];
+        symbol [ Drawables %tmp.13 38 47 56 ];
         %tmp.13 = getv %tmp.12 :Drawables;
-        symbol [ LauncherIcon %tmp.14 80 57 69 ];
+        symbol [ LauncherIcon %tmp.14 38 57 69 ];
         %tmp.14 = getv %tmp.13 :LauncherIcon;
         %tmp.15 = invoke %tmp.9 %tmp.10(%tmp.14);
         lputv %appIcon.3 %tmp.15;
-        symbol [ appIcon %appIcon.3 80 12 19 ];
-[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 81 8 ]
-        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_77_22_96_4_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_77_22_96_4_stop" ]
-        %bitmapWidth.4 = local;
-        symbol [ bitmapWidth %bitmapWidth.4 81 12 23 ];
+        symbol [ appIcon %appIcon.3 38 12 19 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 39 8 ]
+        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_35_22_55_4_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_35_22_55_4_stop" ]
+        %bitmapW.4 = local;
+        symbol [ bitmapW %bitmapW.4 39 12 19 ];
         %tmp.16 = lgetv %appIcon.3;
-        symbol [ appIcon %tmp.16 81 26 33 ];
-        symbol [ getWidth %tmp.17 81 34 42 ];
+        symbol [ appIcon %tmp.16 39 22 29 ];
+        symbol [ getWidth %tmp.17 39 30 38 ];
         %tmp.17 = getv function %tmp.16 :getWidth;
         %tmp.18 = invoke %tmp.16 %tmp.17();
-        lputv %bitmapWidth.4 %tmp.18;
-        symbol [ bitmapWidth %bitmapWidth.4 81 12 23 ];
-[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 82 8 ]
-        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_77_22_96_4_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_77_22_96_4_stop" ]
-        %labelWidth.5 = local;
-        symbol [ labelWidth %labelWidth.5 82 12 22 ];
+        lputv %bitmapW.4 %tmp.18;
+        symbol [ bitmapW %bitmapW.4 39 12 19 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 40 8 ]
+        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_35_22_55_4_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_35_22_55_4_stop" ]
+        %labelW.5 = local;
+        symbol [ labelW %labelW.5 40 12 18 ];
         %tmp.19 = lgetv %dc;
-        symbol [ dc %tmp.19 82 25 27 ];
-        symbol [ getTextWidthInPixels %tmp.20 82 28 48 ];
+        symbol [ dc %tmp.19 40 22 24 ];
+        symbol [ getTextWidthInPixels %tmp.20 40 25 45 ];
         %tmp.20 = getv function %tmp.19 :getTextWidthInPixels;
         %tmp.21 = lgetv %strMenu.2;
-        symbol [ strMenu %tmp.21 82 49 56 ];
-        symbol [ Graphics %tmp.23 82 58 66 ];
-        %tmp.23 = getv ? :Graphics;
-        symbol [ FONT_MEDIUM %tmp.24 82 67 78 ];
-        %tmp.24 = getv %tmp.23 :FONT_MEDIUM;
-        %tmp.25 = invoke %tmp.19 %tmp.20(%tmp.21, %tmp.24);
-        lputv %labelWidth.5 %tmp.25;
-        symbol [ labelWidth %labelWidth.5 82 12 22 ];
-[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 84 8 ]
-        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_77_22_96_4_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_77_22_96_4_stop" ]
+        symbol [ strMenu %tmp.21 40 46 53 ];
+        symbol [ Graphics %tmp.22 40 55 63 ];
+        %tmp.22 = getm $.Toybox.Graphics;
+        symbol [ FONT_MEDIUM %tmp.23 40 64 75 ];
+        %tmp.23 = getv %tmp.22 :FONT_MEDIUM;
+        %tmp.24 = invoke %tmp.19 %tmp.20(%tmp.21, %tmp.23);
+        lputv %labelW.5 %tmp.24;
+        symbol [ labelW %labelW.5 40 12 18 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 42 8 ]
+        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_35_22_55_4_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_35_22_55_4_stop" ]
         %bitmapX.6 = local;
-        symbol [ bitmapX %bitmapX.6 84 12 19 ];
-        %tmp.26 = lgetv %dc;
-        symbol [ dc %tmp.26 84 23 25 ];
-        symbol [ getWidth %tmp.27 84 26 34 ];
-        %tmp.27 = getv function %tmp.26 :getWidth;
-        %tmp.28 = invoke %tmp.26 %tmp.27();
-        %tmp.29 = lgetv %bitmapWidth.4;
-        symbol [ bitmapWidth %tmp.29 84 40 51 ];
-        %tmp.30 = lgetv %spacing.1;
-        symbol [ spacing %tmp.30 84 54 61 ];
-        %tmp.31 = add %tmp.29 %tmp.30;
-        %tmp.32 = lgetv %labelWidth.5;
-        symbol [ labelWidth %tmp.32 84 64 74 ];
-        %tmp.33 = add %tmp.31 %tmp.32;
-        %tmp.34 = sub %tmp.28 %tmp.33;
-        %tmp.35 = 2;
-        %tmp.36 = div %tmp.34 %tmp.35;
-        lputv %bitmapX.6 %tmp.36;
-        symbol [ bitmapX %bitmapX.6 84 12 19 ];
-[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 85 8 ]
-        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_77_22_96_4_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_77_22_96_4_stop" ]
+        symbol [ bitmapX %bitmapX.6 42 12 19 ];
+        %tmp.25 = lgetv %dc;
+        symbol [ dc %tmp.25 42 23 25 ];
+        symbol [ getWidth %tmp.26 42 26 34 ];
+        %tmp.26 = getv function %tmp.25 :getWidth;
+        %tmp.27 = invoke %tmp.25 %tmp.26();
+        %tmp.28 = lgetv %bitmapW.4;
+        symbol [ bitmapW %tmp.28 42 40 47 ];
+        %tmp.29 = lgetv %spacing.1;
+        symbol [ spacing %tmp.29 42 50 57 ];
+        %tmp.30 = add %tmp.28 %tmp.29;
+        %tmp.31 = lgetv %labelW.5;
+        symbol [ labelW %tmp.31 42 60 66 ];
+        %tmp.32 = add %tmp.30 %tmp.31;
+        %tmp.33 = sub %tmp.27 %tmp.32;
+        %tmp.34 = 2;
+        %tmp.35 = div %tmp.33 %tmp.34;
+        lputv %bitmapX.6 %tmp.35;
+        symbol [ bitmapX %bitmapX.6 42 12 19 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 43 8 ]
+        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_35_22_55_4_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_35_22_55_4_stop" ]
         %bitmapY.7 = local;
-        symbol [ bitmapY %bitmapY.7 85 12 19 ];
-        %tmp.37 = lgetv %dc;
-        symbol [ dc %tmp.37 85 23 25 ];
-        symbol [ getHeight %tmp.38 85 26 35 ];
-        %tmp.38 = getv function %tmp.37 :getHeight;
-        %tmp.39 = invoke %tmp.37 %tmp.38();
-        %tmp.40 = lgetv %appIcon.3;
-        symbol [ appIcon %tmp.40 85 40 47 ];
-        symbol [ getHeight %tmp.41 85 48 57 ];
-        %tmp.41 = getv function %tmp.40 :getHeight;
-        %tmp.42 = invoke %tmp.40 %tmp.41();
-        %tmp.43 = sub %tmp.39 %tmp.42;
-        %tmp.44 = 2;
-        %tmp.45 = div %tmp.43 %tmp.44;
-        lputv %bitmapY.7 %tmp.45;
-        symbol [ bitmapY %bitmapY.7 85 12 19 ];
-[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 86 8 ]
-        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_77_22_96_4_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_77_22_96_4_stop" ]
+        symbol [ bitmapY %bitmapY.7 43 12 19 ];
+        %tmp.36 = lgetv %dc;
+        symbol [ dc %tmp.36 43 23 25 ];
+        symbol [ getHeight %tmp.37 43 26 35 ];
+        %tmp.37 = getv function %tmp.36 :getHeight;
+        %tmp.38 = invoke %tmp.36 %tmp.37();
+        %tmp.39 = lgetv %appIcon.3;
+        symbol [ appIcon %tmp.39 43 40 47 ];
+        symbol [ getHeight %tmp.40 43 48 57 ];
+        %tmp.40 = getv function %tmp.39 :getHeight;
+        %tmp.41 = invoke %tmp.39 %tmp.40();
+        %tmp.42 = sub %tmp.38 %tmp.41;
+        %tmp.43 = 2;
+        %tmp.44 = div %tmp.42 %tmp.43;
+        lputv %bitmapY.7 %tmp.44;
+        symbol [ bitmapY %bitmapY.7 43 12 19 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 44 8 ]
+        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_35_22_55_4_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_35_22_55_4_stop" ]
         %labelX.8 = local;
-        symbol [ labelX %labelX.8 86 12 18 ];
-        %tmp.46 = lgetv %bitmapX.6;
-        symbol [ bitmapX %tmp.46 86 21 28 ];
-        %tmp.47 = lgetv %bitmapWidth.4;
-        symbol [ bitmapWidth %tmp.47 86 31 42 ];
-        %tmp.48 = add %tmp.46 %tmp.47;
-        %tmp.49 = lgetv %spacing.1;
-        symbol [ spacing %tmp.49 86 45 52 ];
-        %tmp.50 = add %tmp.48 %tmp.49;
-        lputv %labelX.8 %tmp.50;
-        symbol [ labelX %labelX.8 86 12 18 ];
-[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 87 8 ]
-        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_77_22_96_4_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_77_22_96_4_stop" ]
+        symbol [ labelX %labelX.8 44 12 18 ];
+        %tmp.45 = lgetv %bitmapX.6;
+        symbol [ bitmapX %tmp.45 44 22 29 ];
+        %tmp.46 = lgetv %bitmapW.4;
+        symbol [ bitmapW %tmp.46 44 32 39 ];
+        %tmp.47 = add %tmp.45 %tmp.46;
+        %tmp.48 = lgetv %spacing.1;
+        symbol [ spacing %tmp.48 44 42 49 ];
+        %tmp.49 = add %tmp.47 %tmp.48;
+        lputv %labelX.8 %tmp.49;
+        symbol [ labelX %labelX.8 44 12 18 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 45 8 ]
+        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_35_22_55_4_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_35_22_55_4_stop" ]
         %labelY.9 = local;
-        symbol [ labelY %labelY.9 87 12 18 ];
-        %tmp.51 = lgetv %dc;
-        symbol [ dc %tmp.51 87 21 23 ];
-        symbol [ getHeight %tmp.52 87 24 33 ];
-        %tmp.52 = getv function %tmp.51 :getHeight;
-        %tmp.53 = invoke %tmp.51 %tmp.52();
-        %tmp.54 = 2;
-        %tmp.55 = div %tmp.53 %tmp.54;
-        lputv %labelY.9 %tmp.55;
-        symbol [ labelY %labelY.9 87 12 18 ];
-[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 89 8 ]
-        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_77_22_96_4_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_77_22_96_4_stop" ]
+        symbol [ labelY %labelY.9 45 12 18 ];
+        %tmp.50 = lgetv %dc;
+        symbol [ dc %tmp.50 45 22 24 ];
+        symbol [ getHeight %tmp.51 45 25 34 ];
+        %tmp.51 = getv function %tmp.50 :getHeight;
+        %tmp.52 = invoke %tmp.50 %tmp.51();
+        %tmp.53 = 2;
+        %tmp.54 = div %tmp.52 %tmp.53;
+        lputv %labelY.9 %tmp.54;
+        symbol [ labelY %labelY.9 45 12 18 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 47 8 ]
+        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_35_22_55_4_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_35_22_55_4_stop" ]
         %bkColor.10 = local;
-        symbol [ bkColor %bkColor.10 89 12 19 ];
-C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_89_22_89_72_begin:
-        symbol [ mIsTitleSelected %tmp.57 89 22 38 ];
-        %tmp.57 = getv ? :mIsTitleSelected;
-        bf %tmp.57 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_89_22_89_72_false;
-C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_89_22_89_72_true:
-        symbol [ Graphics %tmp.59 89 41 49 ];
-        %tmp.59 = getv ? :Graphics;
-        symbol [ COLOR_BLUE %tmp.60 89 50 60 ];
-        %tmp.60 = getv %tmp.59 :COLOR_BLUE;
+        symbol [ bkColor %bkColor.10 47 12 19 ];
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_47_22_47_72_begin:
+        symbol [ mIsTitleSelected %tmp.56 47 22 38 ];
+        %tmp.56 = getv ? :mIsTitleSelected;
+        bf %tmp.56 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_47_22_47_72_false;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_47_22_47_72_true:
+        symbol [ Graphics %tmp.57 47 41 49 ];
+        %tmp.57 = getm $.Toybox.Graphics;
+        symbol [ COLOR_BLUE %tmp.58 47 50 60 ];
+        %tmp.58 = getv %tmp.57 :COLOR_BLUE;
+        push %tmp.58;
+        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_47_22_47_72_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_47_22_47_72_false:
+        symbol [ Graphics %tmp.59 47 63 71 ];
+        %tmp.59 = getm $.Toybox.Graphics;
+        symbol [ COLOR_BLACK %tmp.60 47 72 83 ];
+        %tmp.60 = getv %tmp.59 :COLOR_BLACK;
         push %tmp.60;
-        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_89_22_89_72_end;
-C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_89_22_89_72_false:
-        symbol [ Graphics %tmp.62 89 63 71 ];
-        %tmp.62 = getv ? :Graphics;
-        symbol [ COLOR_BLACK %tmp.63 89 72 83 ];
-        %tmp.63 = getv %tmp.62 :COLOR_BLACK;
-        push %tmp.63;
-C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_89_22_89_72_end:
-        %tmp.64 = phi [%tmp.57 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_89_22_89_72_begin] [%tmp.60 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_89_22_89_72_true] [%tmp.63 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_89_22_89_72_false] [%tmp.64 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_89_22_89_72_end];
-        lputv %bkColor.10 %tmp.64;
-        symbol [ bkColor %bkColor.10 89 12 19 ];
-[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 90 8 ]
-        %tmp.65 = lgetv %dc;
-        symbol [ dc %tmp.65 90 8 10 ];
-        symbol [ setColor %tmp.66 90 11 19 ];
-        %tmp.66 = getv function %tmp.65 :setColor;
-        %tmp.67 = lgetv %bkColor.10;
-        symbol [ bkColor %tmp.67 90 20 27 ];
-        %tmp.68 = lgetv %bkColor.10;
-        symbol [ bkColor %tmp.68 90 29 36 ];
-        invoke %tmp.65 %tmp.66(%tmp.67, %tmp.68);
-[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 91 8 ]
-        %tmp.69 = lgetv %dc;
-        symbol [ dc %tmp.69 91 8 10 ];
-        symbol [ clear %tmp.70 91 11 16 ];
-        %tmp.70 = getv function %tmp.69 :clear;
-        invoke %tmp.69 %tmp.70();
-[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 93 8 ]
-        %tmp.71 = lgetv %dc;
-        symbol [ dc %tmp.71 93 8 10 ];
-        symbol [ drawBitmap %tmp.72 93 11 21 ];
-        %tmp.72 = getv function %tmp.71 :drawBitmap;
-        %tmp.73 = lgetv %bitmapX.6;
-        symbol [ bitmapX %tmp.73 93 22 29 ];
-        %tmp.74 = lgetv %bitmapY.7;
-        symbol [ bitmapY %tmp.74 93 31 38 ];
-        %tmp.75 = lgetv %appIcon.3;
-        symbol [ appIcon %tmp.75 93 40 47 ];
-        invoke %tmp.71 %tmp.72(%tmp.73, %tmp.74, %tmp.75);
-[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 94 8 ]
-        %tmp.76 = lgetv %dc;
-        symbol [ dc %tmp.76 94 8 10 ];
-        symbol [ setColor %tmp.77 94 11 19 ];
-        %tmp.77 = getv function %tmp.76 :setColor;
-        symbol [ Graphics %tmp.79 94 20 28 ];
-        %tmp.79 = getv ? :Graphics;
-        symbol [ COLOR_WHITE %tmp.80 94 29 40 ];
-        %tmp.80 = getv %tmp.79 :COLOR_WHITE;
-        symbol [ Graphics %tmp.82 94 42 50 ];
-        %tmp.82 = getv ? :Graphics;
-        symbol [ COLOR_TRANSPARENT %tmp.83 94 51 68 ];
-        %tmp.83 = getv %tmp.82 :COLOR_TRANSPARENT;
-        invoke %tmp.76 %tmp.77(%tmp.80, %tmp.83);
-[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 95 8 ]
-        %tmp.84 = lgetv %dc;
-        symbol [ dc %tmp.84 95 8 10 ];
-        symbol [ drawText %tmp.85 95 11 19 ];
-        %tmp.85 = getv function %tmp.84 :drawText;
-        %tmp.86 = lgetv %labelX.8;
-        symbol [ labelX %tmp.86 95 20 26 ];
-        %tmp.87 = lgetv %labelY.9;
-        symbol [ labelY %tmp.87 95 28 34 ];
-        symbol [ Graphics %tmp.89 95 36 44 ];
-        %tmp.89 = getv ? :Graphics;
-        symbol [ FONT_MEDIUM %tmp.90 95 45 56 ];
-        %tmp.90 = getv %tmp.89 :FONT_MEDIUM;
-        %tmp.91 = lgetv %strMenu.2;
-        symbol [ strMenu %tmp.91 95 58 65 ];
-        symbol [ Graphics %tmp.93 95 67 75 ];
-        %tmp.93 = getv ? :Graphics;
-        symbol [ TEXT_JUSTIFY_LEFT %tmp.94 95 76 93 ];
-        %tmp.94 = getv %tmp.93 :TEXT_JUSTIFY_LEFT;
-        symbol [ Graphics %tmp.96 95 96 104 ];
-        %tmp.96 = getv ? :Graphics;
-        symbol [ TEXT_JUSTIFY_VCENTER %tmp.97 95 105 125 ];
-        %tmp.97 = getv %tmp.96 :TEXT_JUSTIFY_VCENTER;
-        %tmp.98 = bitor %tmp.94 %tmp.97;
-        invoke %tmp.84 %tmp.85(%tmp.86, %tmp.87, %tmp.90, %tmp.91, %tmp.98);
-C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_77_22_96_4_stop:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_47_22_47_72_end:
+        %tmp.61 = phi [%tmp.56 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_47_22_47_72_begin] [%tmp.58 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_47_22_47_72_true] [%tmp.60 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_47_22_47_72_false] [%tmp.61 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_47_22_47_72_end];
+        lputv %bkColor.10 %tmp.61;
+        symbol [ bkColor %bkColor.10 47 12 19 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 48 8 ]
+        %tmp.62 = lgetv %dc;
+        symbol [ dc %tmp.62 48 8 10 ];
+        symbol [ setColor %tmp.63 48 11 19 ];
+        %tmp.63 = getv function %tmp.62 :setColor;
+        %tmp.64 = lgetv %bkColor.10;
+        symbol [ bkColor %tmp.64 48 20 27 ];
+        %tmp.65 = lgetv %bkColor.10;
+        symbol [ bkColor %tmp.65 48 29 36 ];
+        invoke %tmp.62 %tmp.63(%tmp.64, %tmp.65);
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 49 8 ]
+        %tmp.66 = lgetv %dc;
+        symbol [ dc %tmp.66 49 8 10 ];
+        symbol [ clear %tmp.67 49 11 16 ];
+        %tmp.67 = getv function %tmp.66 :clear;
+        invoke %tmp.66 %tmp.67();
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 51 8 ]
+        %tmp.68 = lgetv %dc;
+        symbol [ dc %tmp.68 51 8 10 ];
+        symbol [ drawBitmap %tmp.69 51 11 21 ];
+        %tmp.69 = getv function %tmp.68 :drawBitmap;
+        %tmp.70 = lgetv %bitmapX.6;
+        symbol [ bitmapX %tmp.70 51 22 29 ];
+        %tmp.71 = lgetv %bitmapY.7;
+        symbol [ bitmapY %tmp.71 51 31 38 ];
+        %tmp.72 = lgetv %appIcon.3;
+        symbol [ appIcon %tmp.72 51 40 47 ];
+        invoke %tmp.68 %tmp.69(%tmp.70, %tmp.71, %tmp.72);
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 52 8 ]
+        %tmp.73 = lgetv %dc;
+        symbol [ dc %tmp.73 52 8 10 ];
+        symbol [ setColor %tmp.74 52 11 19 ];
+        %tmp.74 = getv function %tmp.73 :setColor;
+        symbol [ Graphics %tmp.75 52 20 28 ];
+        %tmp.75 = getm $.Toybox.Graphics;
+        symbol [ COLOR_WHITE %tmp.76 52 29 40 ];
+        %tmp.76 = getv %tmp.75 :COLOR_WHITE;
+        symbol [ Graphics %tmp.77 52 42 50 ];
+        %tmp.77 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.78 52 51 68 ];
+        %tmp.78 = getv %tmp.77 :COLOR_TRANSPARENT;
+        invoke %tmp.73 %tmp.74(%tmp.76, %tmp.78);
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 53 8 ]
+        %tmp.79 = lgetv %dc;
+        symbol [ dc %tmp.79 53 8 10 ];
+        symbol [ drawText %tmp.80 53 11 19 ];
+        %tmp.80 = getv function %tmp.79 :drawText;
+        %tmp.81 = lgetv %labelX.8;
+        symbol [ labelX %tmp.81 53 20 26 ];
+        %tmp.82 = lgetv %labelY.9;
+        symbol [ labelY %tmp.82 53 28 34 ];
+        symbol [ Graphics %tmp.83 53 36 44 ];
+        %tmp.83 = getm $.Toybox.Graphics;
+        symbol [ FONT_MEDIUM %tmp.84 53 45 56 ];
+        %tmp.84 = getv %tmp.83 :FONT_MEDIUM;
+        %tmp.85 = lgetv %strMenu.2;
+        symbol [ strMenu %tmp.85 53 58 65 ];
+        symbol [ Graphics %tmp.86 54 12 20 ];
+        %tmp.86 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_LEFT %tmp.87 54 21 38 ];
+        %tmp.87 = getv %tmp.86 :TEXT_JUSTIFY_LEFT;
+        symbol [ Graphics %tmp.88 54 41 49 ];
+        %tmp.88 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_VCENTER %tmp.89 54 50 70 ];
+        %tmp.89 = getv %tmp.88 :TEXT_JUSTIFY_VCENTER;
+        %tmp.90 = bitor %tmp.87 %tmp.89;
+        invoke %tmp.79 %tmp.80(%tmp.81, %tmp.82, %tmp.84, %tmp.85, %tmp.90);
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_35_22_55_4_stop:
     }
 }
-[ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc"; @line = 3; ]
+[ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc"; @line = 61; @symbol_classdef = [TackingMasterActionMenuDelegate,61,6,37]; @symbol_extends<0> = [WatchUi,61,46,53]; @symbol_extends<1> = [ActionMenuDelegate,61,54,72]; ]
+class TackingMasterActionMenuDelegate extends WatchUi.ActionMenuDelegate {
+    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc"; @line = 61; ]
+    <init> {
+    }
+    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc"; @line = 61; ]
+    static
+    <init> {
+    }
+    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc"; @line = 63; @symbol_functiondef = [initialize,63,13,23]; ]
+    function initialize() as Void {
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_63_26_63_61_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 63 28 ]
+        symbol [ ActionMenuDelegate %tmp.2 63 28 46 ];
+        %tmp.2 = getv ? :ActionMenuDelegate;
+        symbol [ initialize %tmp.3 63 47 57 ];
+        %tmp.3 = getv function %tmp.2 :initialize;
+        invoke %tmp.2 %tmp.3();
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_63_26_63_61_stop:
+    }
+    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc"; @line = 65; @symbol_functiondef = [onSelect,65,13,21]; @symbol_param<0> = [item,65,22,26]; @symbol_param<0>_type<0> = [WatchUi,65,30,37]; @symbol_param<0>_type<1> = [ActionMenuItem,65,38,52]; ]
+    function onSelect(item as WatchUi.ActionMenuItem) {
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_65_54_111_4_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 66 8 ]
+        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_65_54_111_4_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_65_54_111_4_stop" ]
+        %id.1 = local;
+        symbol [ id %id.1 66 12 14 ];
+        %tmp.1 = lgetv %item;
+        symbol [ item %tmp.1 66 17 21 ];
+        symbol [ getId %tmp.2 66 22 27 ];
+        %tmp.2 = getv function %tmp.1 :getId;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        lputv %id.1 %tmp.3;
+        symbol [ id %id.1 66 12 14 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 69 8 ]
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_69_8_74_8_if_stmt:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_69_12_69_48_begin:
+        %tmp.4 = lgetv %id.1;
+        symbol [ id %tmp.4 69 12 14 ];
+        %tmp.5 = null;
+        %tmp.6 = ne %tmp.4 %tmp.5;
+        bf %tmp.6 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_69_8_74_8_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_69_26_69_48_true:
+        %tmp.7 = lgetv %id.1;
+        symbol [ id %tmp.7 69 26 28 ];
+        %tmp.8 = as %tmp.7 { (!Null) };
+        symbol [ equals %tmp.9 69 29 35 ];
+        %tmp.9 = getv function %tmp.8 :equals;
+        %tmp.10 = "idSettings";
+        %tmp.11 = invoke %tmp.8 %tmp.9(%tmp.10);
+        push %tmp.11;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_69_26_69_48_end:
+        %tmp.12 = phi [%tmp.6 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_69_12_69_48_begin] [%tmp.11 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_69_26_69_48_true] [%tmp.12 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_69_26_69_48_end];
+        bf %tmp.12 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_69_8_74_8_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_69_8_74_8_if_true:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_69_51_74_8_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 70 12 ]
+        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_69_51_74_8_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_69_51_74_8_stop" ]
+        %settingsMenu.2 = local;
+        symbol [ settingsMenu %settingsMenu.2 70 16 28 ];
+        symbol [ WatchUi %tmp.15 70 35 42 ];
+        %tmp.15 = getm $.Toybox.WatchUi;
+        symbol [ Menu2 %tmp.16 70 43 48 ];
+        %tmp.16 = getv function ? %tmp.15 :Menu2;
+        %tmp.17 = newd 1;
+        %tmp.19 = const :title;
+        symbol [ title %tmp.19 70 51 56 const ];
+        symbol [ WatchUi %tmp.20 70 58 65 ];
+        %tmp.20 = getm $.Toybox.WatchUi;
+        symbol [ loadResource %tmp.21 70 66 78 ];
+        %tmp.21 = getv function %tmp.20 :loadResource;
+        symbol [ Rez %tmp.23 70 79 82 ];
+        %tmp.23 = getv ? :Rez;
+        symbol [ Strings %tmp.24 70 83 90 ];
+        %tmp.24 = getv %tmp.23 :Strings;
+        symbol [ menu_label_Settings %tmp.25 70 91 110 ];
+        %tmp.25 = getv %tmp.24 :menu_label_Settings;
+        %tmp.26 = invoke %tmp.20 %tmp.21(%tmp.25);
+        %tmp.27 = dup %tmp.17;
+        %tmp.28 = aputv %tmp.27 %tmp.19 %tmp.26;
+        %tmp.13 = newc %tmp.16 (%tmp.28);
+        lputv %settingsMenu.2 %tmp.13;
+        symbol [ settingsMenu %settingsMenu.2 70 16 28 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 72 12 ]
+        symbol [ WatchUi %tmp.29 72 12 19 ];
+        %tmp.29 = getm $.Toybox.WatchUi;
+        symbol [ pushView %tmp.30 72 20 28 ];
+        %tmp.30 = getv function %tmp.29 :pushView;
+        %tmp.31 = lgetv %settingsMenu.2;
+        symbol [ settingsMenu %tmp.31 72 29 41 ];
+        symbol [ Menu2SampleSubMenuDelegate %tmp.35 72 47 73 ];
+        %tmp.35 = getv ? :Menu2SampleSubMenuDelegate;
+        %tmp.32 = newc %tmp.35 ();
+        symbol [ WatchUi %tmp.36 72 77 84 ];
+        %tmp.36 = getm $.Toybox.WatchUi;
+        symbol [ SLIDE_UP %tmp.37 72 85 93 ];
+        %tmp.37 = getv %tmp.36 :SLIDE_UP;
+        invoke %tmp.29 %tmp.30(%tmp.31, %tmp.32, %tmp.37);
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 73 12 ]
+        ret ?;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_69_51_74_8_stop:
+        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_69_8_74_8_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_69_8_74_8_if_end:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 77 8 ]
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_77_8_97_8_if_stmt:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_77_12_77_50_begin:
+        %tmp.38 = lgetv %id.1;
+        symbol [ id %tmp.38 77 12 14 ];
+        %tmp.39 = null;
+        %tmp.40 = ne %tmp.38 %tmp.39;
+        bf %tmp.40 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_77_8_97_8_if_false;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_77_26_77_50_true:
+        %tmp.41 = lgetv %id.1;
+        symbol [ id %tmp.41 77 26 28 ];
+        %tmp.42 = as %tmp.41 { (!Null) };
+        symbol [ equals %tmp.43 77 29 35 ];
+        %tmp.43 = getv function %tmp.42 :equals;
+        %tmp.44 = "idToggleBoat";
+        %tmp.45 = invoke %tmp.42 %tmp.43(%tmp.44);
+        push %tmp.45;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_77_26_77_50_end:
+        %tmp.46 = phi [%tmp.40 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_77_12_77_50_begin] [%tmp.45 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_77_26_77_50_true] [%tmp.46 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_77_26_77_50_end];
+        bf %tmp.46 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_77_8_97_8_if_false;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_77_8_97_8_if_true:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_77_53_82_8_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 78 12 ]
+        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_77_53_82_8_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_77_53_82_8_stop" ]
+        %v.3 = local;
+        symbol [ v %v.3 78 16 17 ];
+        symbol [ Application %tmp.47 78 21 32 ];
+        %tmp.47 = getm $.Toybox.Application;
+        symbol [ Storage %tmp.48 78 33 40 ];
+        %tmp.48 = getv %tmp.47 :Storage;
+        symbol [ getValue %tmp.49 78 41 49 ];
+        %tmp.49 = getv function %tmp.48 :getValue;
+        %tmp.50 = "DrawBoat";
+        %tmp.51 = invoke %tmp.48 %tmp.49(%tmp.50);
+        %tmp.52 = false;
+        %tmp.53 = ne %tmp.51 %tmp.52;
+        lputv %v.3 %tmp.53;
+        symbol [ v %v.3 78 16 17 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 79 12 ]
+        symbol [ Application %tmp.54 79 12 23 ];
+        %tmp.54 = getm $.Toybox.Application;
+        symbol [ Storage %tmp.55 79 24 31 ];
+        %tmp.55 = getv %tmp.54 :Storage;
+        symbol [ setValue %tmp.56 79 32 40 ];
+        %tmp.56 = getv function %tmp.55 :setValue;
+        %tmp.57 = "DrawBoat";
+        %tmp.58 = lgetv %v.3;
+        symbol [ v %tmp.58 79 54 55 ];
+        %tmp.59 = not %tmp.58;
+        invoke %tmp.55 %tmp.56(%tmp.57, %tmp.59);
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 80 12 ]
+        symbol [ WatchUi %tmp.60 80 12 19 ];
+        %tmp.60 = getm $.Toybox.WatchUi;
+        symbol [ requestUpdate %tmp.61 80 20 33 ];
+        %tmp.61 = getv function %tmp.60 :requestUpdate;
+        invoke %tmp.60 %tmp.61();
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 81 12 ]
+        ret ?;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_77_53_82_8_stop:
+        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_77_8_97_8_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_77_8_97_8_if_false:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 82 15 ]
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_82_15_97_8_if_stmt:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_82_19_82_57_begin:
+        %tmp.62 = lgetv %id.1;
+        symbol [ id %tmp.62 82 19 21 ];
+        %tmp.63 = null;
+        %tmp.64 = ne %tmp.62 %tmp.63;
+        bf %tmp.64 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_82_15_97_8_if_false;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_82_33_82_57_true:
+        %tmp.65 = lgetv %id.1;
+        symbol [ id %tmp.65 82 33 35 ];
+        %tmp.66 = as %tmp.65 { (!Null) };
+        symbol [ equals %tmp.67 82 36 42 ];
+        %tmp.67 = getv function %tmp.66 :equals;
+        %tmp.68 = "idToggleNWSE";
+        %tmp.69 = invoke %tmp.66 %tmp.67(%tmp.68);
+        push %tmp.69;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_82_33_82_57_end:
+        %tmp.70 = phi [%tmp.64 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_82_19_82_57_begin] [%tmp.69 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_82_33_82_57_true] [%tmp.70 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_82_33_82_57_end];
+        bf %tmp.70 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_82_15_97_8_if_false;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_82_15_97_8_if_true:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_82_60_87_8_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 83 12 ]
+        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_82_60_87_8_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_82_60_87_8_stop" ]
+        %v2.4 = local;
+        symbol [ v2 %v2.4 83 16 18 ];
+        symbol [ Application %tmp.71 83 22 33 ];
+        %tmp.71 = getm $.Toybox.Application;
+        symbol [ Storage %tmp.72 83 34 41 ];
+        %tmp.72 = getv %tmp.71 :Storage;
+        symbol [ getValue %tmp.73 83 42 50 ];
+        %tmp.73 = getv function %tmp.72 :getValue;
+        %tmp.74 = "DrawNWSE";
+        %tmp.75 = invoke %tmp.72 %tmp.73(%tmp.74);
+        %tmp.76 = false;
+        %tmp.77 = ne %tmp.75 %tmp.76;
+        lputv %v2.4 %tmp.77;
+        symbol [ v2 %v2.4 83 16 18 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 84 12 ]
+        symbol [ Application %tmp.78 84 12 23 ];
+        %tmp.78 = getm $.Toybox.Application;
+        symbol [ Storage %tmp.79 84 24 31 ];
+        %tmp.79 = getv %tmp.78 :Storage;
+        symbol [ setValue %tmp.80 84 32 40 ];
+        %tmp.80 = getv function %tmp.79 :setValue;
+        %tmp.81 = "DrawNWSE";
+        %tmp.82 = lgetv %v2.4;
+        symbol [ v2 %tmp.82 84 54 56 ];
+        %tmp.83 = not %tmp.82;
+        invoke %tmp.79 %tmp.80(%tmp.81, %tmp.83);
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 85 12 ]
+        symbol [ WatchUi %tmp.84 85 12 19 ];
+        %tmp.84 = getm $.Toybox.WatchUi;
+        symbol [ requestUpdate %tmp.85 85 20 33 ];
+        %tmp.85 = getv function %tmp.84 :requestUpdate;
+        invoke %tmp.84 %tmp.85();
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 86 12 ]
+        ret ?;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_82_60_87_8_stop:
+        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_82_15_97_8_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_82_15_97_8_if_false:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 87 15 ]
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_87_15_97_8_if_stmt:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_87_19_87_58_begin:
+        %tmp.86 = lgetv %id.1;
+        symbol [ id %tmp.86 87 19 21 ];
+        %tmp.87 = null;
+        %tmp.88 = ne %tmp.86 %tmp.87;
+        bf %tmp.88 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_87_15_97_8_if_false;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_87_33_87_58_true:
+        %tmp.89 = lgetv %id.1;
+        symbol [ id %tmp.89 87 33 35 ];
+        %tmp.90 = as %tmp.89 { (!Null) };
+        symbol [ equals %tmp.91 87 36 42 ];
+        %tmp.91 = getv function %tmp.90 :equals;
+        %tmp.92 = "idToggleSpeed";
+        %tmp.93 = invoke %tmp.90 %tmp.91(%tmp.92);
+        push %tmp.93;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_87_33_87_58_end:
+        %tmp.94 = phi [%tmp.88 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_87_19_87_58_begin] [%tmp.93 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_87_33_87_58_true] [%tmp.94 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_87_33_87_58_end];
+        bf %tmp.94 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_87_15_97_8_if_false;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_87_15_97_8_if_true:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_87_61_92_8_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 88 12 ]
+        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_87_61_92_8_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_87_61_92_8_stop" ]
+        %v3.5 = local;
+        symbol [ v3 %v3.5 88 16 18 ];
+        symbol [ Application %tmp.95 88 22 33 ];
+        %tmp.95 = getm $.Toybox.Application;
+        symbol [ Storage %tmp.96 88 34 41 ];
+        %tmp.96 = getv %tmp.95 :Storage;
+        symbol [ getValue %tmp.97 88 42 50 ];
+        %tmp.97 = getv function %tmp.96 :getValue;
+        %tmp.98 = "DrawSpeedPlot";
+        %tmp.99 = invoke %tmp.96 %tmp.97(%tmp.98);
+        %tmp.100 = false;
+        %tmp.101 = ne %tmp.99 %tmp.100;
+        lputv %v3.5 %tmp.101;
+        symbol [ v3 %v3.5 88 16 18 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 89 12 ]
+        symbol [ Application %tmp.102 89 12 23 ];
+        %tmp.102 = getm $.Toybox.Application;
+        symbol [ Storage %tmp.103 89 24 31 ];
+        %tmp.103 = getv %tmp.102 :Storage;
+        symbol [ setValue %tmp.104 89 32 40 ];
+        %tmp.104 = getv function %tmp.103 :setValue;
+        %tmp.105 = "DrawSpeedPlot";
+        %tmp.106 = lgetv %v3.5;
+        symbol [ v3 %tmp.106 89 59 61 ];
+        %tmp.107 = not %tmp.106;
+        invoke %tmp.103 %tmp.104(%tmp.105, %tmp.107);
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 90 12 ]
+        symbol [ WatchUi %tmp.108 90 12 19 ];
+        %tmp.108 = getm $.Toybox.WatchUi;
+        symbol [ requestUpdate %tmp.109 90 20 33 ];
+        %tmp.109 = getv function %tmp.108 :requestUpdate;
+        invoke %tmp.108 %tmp.109();
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 91 12 ]
+        ret ?;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_87_61_92_8_stop:
+        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_87_15_97_8_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_87_15_97_8_if_false:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 92 15 ]
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_92_15_97_8_if_stmt:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_92_19_92_58_begin:
+        %tmp.110 = lgetv %id.1;
+        symbol [ id %tmp.110 92 19 21 ];
+        %tmp.111 = null;
+        %tmp.112 = ne %tmp.110 %tmp.111;
+        bf %tmp.112 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_92_15_97_8_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_92_33_92_58_true:
+        %tmp.113 = lgetv %id.1;
+        symbol [ id %tmp.113 92 33 35 ];
+        %tmp.114 = as %tmp.113 { (!Null) };
+        symbol [ equals %tmp.115 92 36 42 ];
+        %tmp.115 = getv function %tmp.114 :equals;
+        %tmp.116 = "idTogglePolar";
+        %tmp.117 = invoke %tmp.114 %tmp.115(%tmp.116);
+        push %tmp.117;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_92_33_92_58_end:
+        %tmp.118 = phi [%tmp.112 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_92_19_92_58_begin] [%tmp.117 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_92_33_92_58_true] [%tmp.118 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_92_33_92_58_end];
+        bf %tmp.118 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_92_15_97_8_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_92_15_97_8_if_true:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_92_61_97_8_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 93 12 ]
+        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_92_61_97_8_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_92_61_97_8_stop" ]
+        %v4.6 = local;
+        symbol [ v4 %v4.6 93 16 18 ];
+        symbol [ Application %tmp.119 93 22 33 ];
+        %tmp.119 = getm $.Toybox.Application;
+        symbol [ Storage %tmp.120 93 34 41 ];
+        %tmp.120 = getv %tmp.119 :Storage;
+        symbol [ getValue %tmp.121 93 42 50 ];
+        %tmp.121 = getv function %tmp.120 :getValue;
+        %tmp.122 = "DrawPolarCogPlot";
+        %tmp.123 = invoke %tmp.120 %tmp.121(%tmp.122);
+        %tmp.124 = false;
+        %tmp.125 = ne %tmp.123 %tmp.124;
+        lputv %v4.6 %tmp.125;
+        symbol [ v4 %v4.6 93 16 18 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 94 12 ]
+        symbol [ Application %tmp.126 94 12 23 ];
+        %tmp.126 = getm $.Toybox.Application;
+        symbol [ Storage %tmp.127 94 24 31 ];
+        %tmp.127 = getv %tmp.126 :Storage;
+        symbol [ setValue %tmp.128 94 32 40 ];
+        %tmp.128 = getv function %tmp.127 :setValue;
+        %tmp.129 = "DrawPolarCogPlot";
+        %tmp.130 = lgetv %v4.6;
+        symbol [ v4 %tmp.130 94 62 64 ];
+        %tmp.131 = not %tmp.130;
+        invoke %tmp.127 %tmp.128(%tmp.129, %tmp.131);
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 95 12 ]
+        symbol [ WatchUi %tmp.132 95 12 19 ];
+        %tmp.132 = getm $.Toybox.WatchUi;
+        symbol [ requestUpdate %tmp.133 95 20 33 ];
+        %tmp.133 = getv function %tmp.132 :requestUpdate;
+        invoke %tmp.132 %tmp.133();
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 96 12 ]
+        ret ?;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_92_61_97_8_stop:
+        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_92_15_97_8_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_92_15_97_8_if_end:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_87_15_97_8_if_end:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_82_15_97_8_if_end:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_77_8_97_8_if_end:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 100 8 ]
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_100_8_110_8_if_stmt:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_100_12_100_80_begin:
+        %tmp.134 = lgetv %id.1;
+        symbol [ id %tmp.134 100 12 14 ];
+        %tmp.135 = null;
+        %tmp.136 = ne %tmp.134 %tmp.135;
+        bf %tmp.136 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_100_8_110_8_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_100_26_100_80_true:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_100_27_100_79_begin:
+        %tmp.137 = lgetv %id.1;
+        symbol [ id %tmp.137 100 27 29 ];
+        %tmp.138 = as %tmp.137 { (!Null) };
+        symbol [ equals %tmp.139 100 30 36 ];
+        %tmp.139 = getv function %tmp.138 :equals;
+        %tmp.140 = "idSetPortWD";
+        %tmp.141 = invoke %tmp.138 %tmp.139(%tmp.140);
+        bt %tmp.141 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_100_8_110_8_if_true;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_100_55_100_79_false:
+        %tmp.142 = lgetv %id.1;
+        symbol [ id %tmp.142 100 55 57 ];
+        %tmp.143 = as %tmp.142 { (!Null) };
+        symbol [ equals %tmp.144 100 58 64 ];
+        %tmp.144 = getv function %tmp.143 :equals;
+        %tmp.145 = "idSetStarbWD";
+        %tmp.146 = invoke %tmp.143 %tmp.144(%tmp.145);
+        push %tmp.146;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_100_55_100_79_end:
+        %tmp.147 = phi [%tmp.141 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_100_27_100_79_begin] [%tmp.146 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_100_55_100_79_false] [%tmp.147 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_100_55_100_79_end];
+        push %tmp.147;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_100_26_100_80_end:
+        %tmp.148 = phi [%tmp.136 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_100_12_100_80_begin] [%tmp.147 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_100_26_100_80_true] [%tmp.148 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_100_26_100_80_end];
+        bf %tmp.148 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_100_8_110_8_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_100_8_110_8_if_true:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_100_83_110_8_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 101 12 ]
+        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_100_83_110_8_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_100_83_110_8_stop" ]
+        %info.7 = local;
+        symbol [ info %info.7 101 16 20 ];
+        symbol [ Position %tmp.149 101 23 31 ];
+        %tmp.149 = getm $.Toybox.Position;
+        symbol [ getInfo %tmp.150 101 32 39 ];
+        %tmp.150 = getv function %tmp.149 :getInfo;
+        %tmp.151 = invoke %tmp.149 %tmp.150();
+        lputv %info.7 %tmp.151;
+        symbol [ info %info.7 101 16 20 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 102 12 ]
+        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_100_83_110_8_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_100_83_110_8_stop" ]
+        %cog.8 = local;
+        symbol [ cog %cog.8 102 16 19 ];
+        %tmp.152 = 0.0;
+        lputv %cog.8 %tmp.152;
+        symbol [ cog %cog.8 102 16 19 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 103 12 ]
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_103_12_105_12_if_stmt:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_103_16_103_48_begin:
+        %tmp.153 = lgetv %info.7;
+        symbol [ info %tmp.153 103 16 20 ];
+        %tmp.154 = null;
+        %tmp.155 = ne %tmp.153 %tmp.154;
+        bf %tmp.155 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_103_12_105_12_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_103_32_103_48_true:
+        %tmp.156 = lgetv %info.7;
+        symbol [ info %tmp.156 103 32 36 ];
+        %tmp.157 = as %tmp.156 { (!Null) };
+        symbol [ heading %tmp.158 103 37 44 ];
+        %tmp.158 = getv %tmp.157 :heading;
+        %tmp.159 = null;
+        %tmp.160 = ne %tmp.158 %tmp.159;
+        push %tmp.160;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_103_32_103_48_end:
+        %tmp.161 = phi [%tmp.155 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_103_16_103_48_begin] [%tmp.160 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_103_32_103_48_true] [%tmp.161 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_103_32_103_48_end];
+        bf %tmp.161 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_103_12_105_12_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_103_12_105_12_if_true:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_103_54_105_12_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 104 16 ]
+        %tmp.162 = lgetv %info.7;
+        symbol [ info %tmp.162 104 22 26 ];
+        %tmp.163 = as %tmp.162 { (!Null) };
+        symbol [ heading %tmp.164 104 27 34 ];
+        %tmp.164 = getv %tmp.163 :heading;
+        symbol [ Math %tmp.165 104 37 41 ];
+        %tmp.165 = getm $.Toybox.Math;
+        symbol [ PI %tmp.166 104 42 44 ];
+        %tmp.166 = getv %tmp.165 :PI;
+        %tmp.167 = div %tmp.164 %tmp.166;
+        %tmp.168 = 180.0;
+        %tmp.169 = mul %tmp.167 %tmp.168;
+        lputv %cog.8 %tmp.169;
+        symbol [ cog %cog.8 104 16 19 ];
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_103_54_105_12_stop:
+        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_103_12_105_12_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_103_12_105_12_if_end:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 106 12 ]
+        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_100_83_110_8_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_100_83_110_8_stop" ]
+        %wd.9 = local;
+        symbol [ wd %wd.9 106 16 18 ];
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_106_21_106_74_begin:
+        %tmp.170 = lgetv %id.1;
+        symbol [ id %tmp.170 106 21 23 ];
+        %tmp.171 = as %tmp.170 { (!Null) };
+        symbol [ equals %tmp.172 106 24 30 ];
+        %tmp.172 = getv function %tmp.171 :equals;
+        %tmp.173 = "idSetPortWD";
+        %tmp.174 = invoke %tmp.171 %tmp.172(%tmp.173);
+        bf %tmp.174 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_106_21_106_74_false;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_106_21_106_74_true:
+        %tmp.175 = lgetv %cog.8;
+        symbol [ cog %tmp.175 106 49 52 ];
+        %tmp.176 = 45.0;
+        %tmp.177 = sub %tmp.175 %tmp.176;
+        push %tmp.177;
+        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_106_21_106_74_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_106_21_106_74_false:
+        %tmp.178 = lgetv %cog.8;
+        symbol [ cog %tmp.178 106 64 67 ];
+        %tmp.179 = 45.0;
+        %tmp.180 = add %tmp.178 %tmp.179;
+        push %tmp.180;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_106_21_106_74_end:
+        %tmp.181 = phi [%tmp.174 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_106_21_106_74_begin] [%tmp.177 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_106_21_106_74_true] [%tmp.180 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_106_21_106_74_false] [%tmp.181 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_106_21_106_74_end];
+        lputv %wd.9 %tmp.181;
+        symbol [ wd %wd.9 106 16 18 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 107 12 ]
+        symbol [ Application %tmp.182 107 12 23 ];
+        %tmp.182 = getm $.Toybox.Application;
+        symbol [ Storage %tmp.183 107 24 31 ];
+        %tmp.183 = getv %tmp.182 :Storage;
+        symbol [ setValue %tmp.184 107 32 40 ];
+        %tmp.184 = getv function %tmp.183 :setValue;
+        %tmp.185 = "WindDirection";
+        %tmp.186 = self;
+        symbol [ normalizeAngle %tmp.187 107 58 72 ];
+        %tmp.187 = getv function %tmp.186 :normalizeAngle;
+        %tmp.188 = lgetv %wd.9;
+        symbol [ wd %tmp.188 107 73 75 ];
+        %tmp.189 = invoke %tmp.186 %tmp.187(%tmp.188);
+        invoke %tmp.183 %tmp.184(%tmp.185, %tmp.189);
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 108 12 ]
+        symbol [ WatchUi %tmp.190 108 12 19 ];
+        %tmp.190 = getm $.Toybox.WatchUi;
+        symbol [ requestUpdate %tmp.191 108 20 33 ];
+        %tmp.191 = getv function %tmp.190 :requestUpdate;
+        invoke %tmp.190 %tmp.191();
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 109 12 ]
+        ret ?;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_100_83_110_8_stop:
+        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_100_8_110_8_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_100_8_110_8_if_end:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_65_54_111_4_stop:
+    }
+    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc"; @line = 113; @symbol_functiondef = [onBack,113,13,19]; ]
+    function onBack() {
+    }
+}
+[ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc"; @line = 121; @symbol_classdef = [TackingMasterDelegate,121,6,27]; @symbol_extends<0> = [WatchUi,121,36,43]; @symbol_extends<1> = [BehaviorDelegate,121,44,60]; ]
+class TackingMasterDelegate extends WatchUi.BehaviorDelegate {
+    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc"; @line = 121; ]
+    <init> {
+    }
+    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc"; @line = 121; ]
+    static
+    <init> {
+    }
+    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc"; @line = 123; @symbol_functiondef = [initialize,123,13,23]; ]
+    function initialize() as Void {
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_123_26_125_4_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 124 8 ]
+        symbol [ BehaviorDelegate %tmp.2 124 8 24 ];
+        %tmp.2 = getv ? :BehaviorDelegate;
+        symbol [ initialize %tmp.3 124 25 35 ];
+        %tmp.3 = getv function %tmp.2 :initialize;
+        invoke %tmp.2 %tmp.3();
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_123_26_125_4_stop:
+    }
+    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc"; @line = 130; @symbol_functiondef = [onSelect,130,13,21]; @symbol_return<0> = [Lang,130,27,31]; @symbol_return<1> = [Boolean,130,32,39]; ]
+    function onSelect() as Lang.Boolean {
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_130_40_132_4_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 131 8 ]
+        %tmp.1 = self;
+        symbol [ showQuickActionMenu %tmp.2 131 15 34 ];
+        %tmp.2 = getv function %tmp.1 :showQuickActionMenu;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        ret %tmp.3;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_130_40_132_4_stop:
+    }
+    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc"; @line = 135; @symbol_functiondef = [onActionMenu,135,13,25]; @symbol_return<0> = [Lang,135,31,35]; @symbol_return<1> = [Boolean,135,36,43]; ]
+    function onActionMenu() as Lang.Boolean {
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_135_44_137_4_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 136 8 ]
+        %tmp.1 = self;
+        symbol [ showQuickActionMenu %tmp.2 136 15 34 ];
+        %tmp.2 = getv function %tmp.1 :showQuickActionMenu;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        ret %tmp.3;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_135_44_137_4_stop:
+    }
+    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc"; @line = 140; @symbol_functiondef = [onNextPage,140,13,23]; @symbol_return<0> = [Lang,140,29,33]; @symbol_return<1> = [Boolean,140,34,41]; ]
+    function onNextPage() as Lang.Boolean {
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_140_42_143_4_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 141 8 ]
+        %tmp.1 = self;
+        symbol [ adjustWind %tmp.2 141 8 18 ];
+        %tmp.2 = getv function %tmp.1 :adjustWind;
+        %tmp.3 = +5;
+        invoke %tmp.1 %tmp.2(%tmp.3);
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 142 8 ]
+        %tmp.4 = true;
+        ret %tmp.4;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_140_42_143_4_stop:
+    }
+    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc"; @line = 144; @symbol_functiondef = [onPreviousPage,144,13,27]; @symbol_return<0> = [Lang,144,33,37]; @symbol_return<1> = [Boolean,144,38,45]; ]
+    function onPreviousPage() as Lang.Boolean {
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_144_46_147_4_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 145 8 ]
+        %tmp.1 = self;
+        symbol [ adjustWind %tmp.2 145 8 18 ];
+        %tmp.2 = getv function %tmp.1 :adjustWind;
+        %tmp.3 = -5;
+        invoke %tmp.1 %tmp.2(%tmp.3);
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 146 8 ]
+        %tmp.4 = true;
+        ret %tmp.4;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_144_46_147_4_stop:
+    }
+    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc"; @line = 150; @symbol_functiondef = [onMenu,150,13,19]; @symbol_return<0> = [Lang,150,25,29]; @symbol_return<1> = [Boolean,150,30,37]; ]
+    function onMenu() as Lang.Boolean {
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_150_38_152_4_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 151 8 ]
+        %tmp.1 = self;
+        symbol [ showQuickActionMenu %tmp.2 151 15 34 ];
+        %tmp.2 = getv function %tmp.1 :showQuickActionMenu;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        ret %tmp.3;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_150_38_152_4_stop:
+    }
+    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc"; @line = 155; @symbol_functiondef = [onBack,155,13,19]; @symbol_return<0> = [Lang,155,25,29]; @symbol_return<1> = [Boolean,155,30,37]; ]
+    function onBack() as Lang.Boolean {
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_155_38_157_4_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 156 8 ]
+        %tmp.1 = false;
+        ret %tmp.1;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_155_38_157_4_stop:
+    }
+    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc"; @line = 162; @symbol_functiondef = [onTap,162,13,18]; @symbol_param<0> = [evt,162,19,22]; @symbol_param<0>_type<0> = [WatchUi,162,26,33]; @symbol_param<0>_type<1> = [ClickEvent,162,34,44]; @symbol_return<0> = [Lang,162,49,53]; @symbol_return<1> = [Boolean,162,54,61]; ]
+    function onTap(evt as WatchUi.ClickEvent) as Lang.Boolean {
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_162_62_166_4_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 165 8 ]
+        %tmp.1 = self;
+        symbol [ showQuickActionMenu %tmp.2 165 15 34 ];
+        %tmp.2 = getv function %tmp.1 :showQuickActionMenu;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        ret %tmp.3;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_162_62_166_4_stop:
+    }
+    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc"; @line = 169; @symbol_functiondef = [onSwipe,169,13,20]; @symbol_param<0> = [evt,169,21,24]; @symbol_param<0>_type<0> = [WatchUi,169,28,35]; @symbol_param<0>_type<1> = [SwipeEvent,169,36,46]; @symbol_return<0> = [Lang,169,51,55]; @symbol_return<1> = [Boolean,169,56,63]; ]
+    function onSwipe(evt as WatchUi.SwipeEvent) as Lang.Boolean {
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_169_64_175_4_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 170 8 ]
+        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_169_64_175_4_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_169_64_175_4_stop" ]
+        %dir.1 = local;
+        symbol [ dir %dir.1 170 12 15 ];
+        %tmp.1 = lgetv %evt;
+        symbol [ evt %tmp.1 170 18 21 ];
+        symbol [ getDirection %tmp.2 170 22 34 ];
+        %tmp.2 = getv function %tmp.1 :getDirection;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        lputv %dir.1 %tmp.3;
+        symbol [ dir %dir.1 170 12 15 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 171 8 ]
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_171_8_171_71_if_stmt:
+        %tmp.4 = lgetv %dir.1;
+        symbol [ dir %tmp.4 171 12 15 ];
+        symbol [ WatchUi %tmp.5 171 19 26 ];
+        %tmp.5 = getm $.Toybox.WatchUi;
+        symbol [ SWIPE_UP %tmp.6 171 27 35 ];
+        %tmp.6 = getv %tmp.5 :SWIPE_UP;
+        %tmp.7 = eq %tmp.4 %tmp.6;
+        bf %tmp.7 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_171_8_171_71_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_171_8_171_71_if_true:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_171_40_171_71_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 171 42 ]
+        %tmp.8 = self;
+        symbol [ adjustWind %tmp.9 171 42 52 ];
+        %tmp.9 = getv function %tmp.8 :adjustWind;
+        %tmp.10 = +5;
+        invoke %tmp.8 %tmp.9(%tmp.10);
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 171 58 ]
+        %tmp.11 = true;
+        ret %tmp.11;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_171_40_171_71_stop:
+        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_171_8_171_71_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_171_8_171_71_if_end:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 172 8 ]
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_172_8_172_71_if_stmt:
+        %tmp.12 = lgetv %dir.1;
+        symbol [ dir %tmp.12 172 12 15 ];
+        symbol [ WatchUi %tmp.13 172 19 26 ];
+        %tmp.13 = getm $.Toybox.WatchUi;
+        symbol [ SWIPE_DOWN %tmp.14 172 27 37 ];
+        %tmp.14 = getv %tmp.13 :SWIPE_DOWN;
+        %tmp.15 = eq %tmp.12 %tmp.14;
+        bf %tmp.15 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_172_8_172_71_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_172_8_172_71_if_true:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_172_40_172_71_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 172 42 ]
+        %tmp.16 = self;
+        symbol [ adjustWind %tmp.17 172 42 52 ];
+        %tmp.17 = getv function %tmp.16 :adjustWind;
+        %tmp.18 = -5;
+        invoke %tmp.16 %tmp.17(%tmp.18);
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 172 58 ]
+        %tmp.19 = true;
+        ret %tmp.19;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_172_40_172_71_stop:
+        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_172_8_172_71_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_172_8_172_71_if_end:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 174 8 ]
+        %tmp.20 = false;
+        ret %tmp.20;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_169_64_175_4_stop:
+    }
+    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc"; @line = 178; @symbol_functiondef = [onKey,178,13,18]; @symbol_param<0> = [keyEvent,178,19,27]; @symbol_param<0>_type<0> = [WatchUi,178,31,38]; @symbol_param<0>_type<1> = [KeyEvent,178,39,47]; @symbol_return<0> = [Lang,178,52,56]; @symbol_return<1> = [Boolean,178,57,64]; ]
+    function onKey(keyEvent as WatchUi.KeyEvent) as Lang.Boolean {
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_178_65_186_4_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 179 8 ]
+        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_178_65_186_4_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_178_65_186_4_stop" ]
+        %key.1 = local;
+        symbol [ key %key.1 179 12 15 ];
+        %tmp.1 = lgetv %keyEvent;
+        symbol [ keyEvent %tmp.1 179 18 26 ];
+        symbol [ getKey %tmp.2 179 27 33 ];
+        %tmp.2 = getv function %tmp.1 :getKey;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        lputv %key.1 %tmp.3;
+        symbol [ key %key.1 179 12 15 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 180 8 ]
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_180_8_180_61_if_stmt:
+        %tmp.4 = lgetv %key.1;
+        symbol [ key %tmp.4 180 12 15 ];
+        symbol [ KEY_UP %tmp.6 180 19 25 ];
+        %tmp.6 = getv ? :KEY_UP;
+        %tmp.7 = eq %tmp.4 %tmp.6;
+        bf %tmp.7 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_180_8_180_61_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_180_8_180_61_if_true:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_180_30_180_61_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 180 32 ]
+        %tmp.8 = self;
+        symbol [ adjustWind %tmp.9 180 32 42 ];
+        %tmp.9 = getv function %tmp.8 :adjustWind;
+        %tmp.10 = +5;
+        invoke %tmp.8 %tmp.9(%tmp.10);
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 180 48 ]
+        %tmp.11 = true;
+        ret %tmp.11;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_180_30_180_61_stop:
+        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_180_8_180_61_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_180_8_180_61_if_end:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 181 8 ]
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_181_8_181_61_if_stmt:
+        %tmp.12 = lgetv %key.1;
+        symbol [ key %tmp.12 181 12 15 ];
+        symbol [ KEY_DOWN %tmp.14 181 19 27 ];
+        %tmp.14 = getv ? :KEY_DOWN;
+        %tmp.15 = eq %tmp.12 %tmp.14;
+        bf %tmp.15 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_181_8_181_61_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_181_8_181_61_if_true:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_181_30_181_61_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 181 32 ]
+        %tmp.16 = self;
+        symbol [ adjustWind %tmp.17 181 32 42 ];
+        %tmp.17 = getv function %tmp.16 :adjustWind;
+        %tmp.18 = -5;
+        invoke %tmp.16 %tmp.17(%tmp.18);
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 181 48 ]
+        %tmp.19 = true;
+        ret %tmp.19;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_181_30_181_61_stop:
+        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_181_8_181_61_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_181_8_181_61_if_end:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 182 8 ]
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_182_8_182_68_if_stmt:
+        %tmp.20 = lgetv %key.1;
+        symbol [ key %tmp.20 182 12 15 ];
+        symbol [ KEY_ENTER %tmp.22 182 19 28 ];
+        %tmp.22 = getv ? :KEY_ENTER;
+        %tmp.23 = eq %tmp.20 %tmp.22;
+        bf %tmp.23 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_182_8_182_68_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_182_8_182_68_if_true:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_182_30_182_68_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 182 32 ]
+        %tmp.24 = self;
+        symbol [ showQuickActionMenu %tmp.25 182 32 51 ];
+        %tmp.25 = getv function %tmp.24 :showQuickActionMenu;
+        invoke %tmp.24 %tmp.25();
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 182 55 ]
+        %tmp.26 = true;
+        ret %tmp.26;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_182_30_182_68_stop:
+        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_182_8_182_68_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_182_8_182_68_if_end:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 183 8 ]
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_183_8_183_68_if_stmt:
+        %tmp.27 = lgetv %key.1;
+        symbol [ key %tmp.27 183 12 15 ];
+        symbol [ KEY_MENU %tmp.29 183 19 27 ];
+        %tmp.29 = getv ? :KEY_MENU;
+        %tmp.30 = eq %tmp.27 %tmp.29;
+        bf %tmp.30 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_183_8_183_68_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_183_8_183_68_if_true:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_183_30_183_68_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 183 32 ]
+        %tmp.31 = self;
+        symbol [ showQuickActionMenu %tmp.32 183 32 51 ];
+        %tmp.32 = getv function %tmp.31 :showQuickActionMenu;
+        invoke %tmp.31 %tmp.32();
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 183 55 ]
+        %tmp.33 = true;
+        ret %tmp.33;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_183_30_183_68_stop:
+        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_183_8_183_68_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_183_8_183_68_if_end:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 184 8 ]
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_184_8_184_46_if_stmt:
+        %tmp.34 = lgetv %key.1;
+        symbol [ key %tmp.34 184 12 15 ];
+        symbol [ KEY_ESC %tmp.36 184 19 26 ];
+        %tmp.36 = getv ? :KEY_ESC;
+        %tmp.37 = eq %tmp.34 %tmp.36;
+        bf %tmp.37 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_184_8_184_46_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_184_8_184_46_if_true:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_184_30_184_46_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 184 32 ]
+        %tmp.38 = false;
+        ret %tmp.38;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_184_30_184_46_stop:
+        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_184_8_184_46_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_184_8_184_46_if_end:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 185 8 ]
+        %tmp.39 = false;
+        ret %tmp.39;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_178_65_186_4_stop:
+    }
+    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc"; @line = 191; @symbol_functiondef = [adjustWind,191,13,23]; @symbol_param<0> = [delta,191,24,29]; @symbol_param<0>_type<0> = [Lang,191,33,37]; @symbol_param<0>_type<1> = [Number,191,38,44]; ]
+    function adjustWind(delta as Lang.Number) {
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_191_46_197_4_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 192 8 ]
+        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_191_46_197_4_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_191_46_197_4_stop" ]
+        %wd.1 = local;
+        symbol [ wd %wd.1 192 12 14 ];
+        symbol [ Application %tmp.1 192 17 28 ];
+        %tmp.1 = getm $.Toybox.Application;
+        symbol [ Storage %tmp.2 192 29 36 ];
+        %tmp.2 = getv %tmp.1 :Storage;
+        symbol [ getValue %tmp.3 192 37 45 ];
+        %tmp.3 = getv function %tmp.2 :getValue;
+        %tmp.4 = "WindDirection";
+        %tmp.5 = invoke %tmp.2 %tmp.3(%tmp.4);
+        lputv %wd.1 %tmp.5;
+        symbol [ wd %wd.1 192 12 14 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 193 8 ]
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_193_8_193_34_if_stmt:
+        %tmp.6 = lgetv %wd.1;
+        symbol [ wd %tmp.6 193 12 14 ];
+        %tmp.7 = null;
+        %tmp.8 = eq %tmp.6 %tmp.7;
+        bf %tmp.8 @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_193_8_193_34_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_193_8_193_34_if_true:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_193_24_193_34_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 193 26 ]
+        %tmp.9 = 0;
+        lputv %wd.1 %tmp.9;
+        symbol [ wd %wd.1 193 26 28 ];
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_193_24_193_34_stop:
+        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_193_8_193_34_if_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_193_8_193_34_if_end:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 194 8 ]
+        %tmp.10 = self;
+        symbol [ normalizeAngle %tmp.11 194 13 27 ];
+        %tmp.11 = getv function %tmp.10 :normalizeAngle;
+        %tmp.12 = lgetv %wd.1;
+        symbol [ wd %tmp.12 194 28 30 ];
+        %tmp.13 = lgetv %delta;
+        symbol [ delta %tmp.13 194 33 38 ];
+        %tmp.14 = add %tmp.12 %tmp.13;
+        %tmp.15 = invoke %tmp.10 %tmp.11(%tmp.14);
+        lputv %wd.1 %tmp.15;
+        symbol [ wd %wd.1 194 8 10 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 195 8 ]
+        symbol [ Application %tmp.16 195 8 19 ];
+        %tmp.16 = getm $.Toybox.Application;
+        symbol [ Storage %tmp.17 195 20 27 ];
+        %tmp.17 = getv %tmp.16 :Storage;
+        symbol [ setValue %tmp.18 195 28 36 ];
+        %tmp.18 = getv function %tmp.17 :setValue;
+        %tmp.19 = "WindDirection";
+        %tmp.20 = lgetv %wd.1;
+        symbol [ wd %tmp.20 195 54 56 ];
+        invoke %tmp.17 %tmp.18(%tmp.19, %tmp.20);
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 196 8 ]
+        symbol [ WatchUi %tmp.21 196 8 15 ];
+        %tmp.21 = getm $.Toybox.WatchUi;
+        symbol [ requestUpdate %tmp.22 196 16 29 ];
+        %tmp.22 = getv function %tmp.21 :requestUpdate;
+        invoke %tmp.21 %tmp.22();
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_191_46_197_4_stop:
+    }
+    [ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc"; @line = 199; @symbol_functiondef = [showQuickActionMenu,199,13,32]; @symbol_return<0> = [Lang,199,38,42]; @symbol_return<1> = [Boolean,199,43,50]; ]
+    function showQuickActionMenu() as Lang.Boolean {
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_199_51_239_4_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 201 8 ]
+        try @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_201_8_238_8_beginTry @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_201_8_238_8_endTry @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_201_8_238_8_catch @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_201_8_238_8_finally;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_201_8_238_8_beginTry:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_201_12_221_8_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 202 12 ]
+        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_201_12_221_8_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_201_12_221_8_stop" ]
+        %am.1 = local;
+        symbol [ am %am.1 202 16 18 ];
+        symbol [ WatchUi %tmp.3 202 25 32 ];
+        %tmp.3 = getm $.Toybox.WatchUi;
+        symbol [ ActionMenu %tmp.4 202 33 43 ];
+        %tmp.4 = getv function ? %tmp.3 :ActionMenu;
+        %tmp.5 = null;
+        %tmp.1 = newc %tmp.4 (%tmp.5);
+        lputv %am.1 %tmp.1;
+        symbol [ am %am.1 202 16 18 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 205 12 ]
+        %tmp.6 = lgetv %am.1;
+        symbol [ am %tmp.6 205 12 14 ];
+        symbol [ addItem %tmp.7 205 15 22 ];
+        %tmp.7 = getv function %tmp.6 :addItem;
+        symbol [ WatchUi %tmp.10 205 27 34 ];
+        %tmp.10 = getm $.Toybox.WatchUi;
+        symbol [ ActionMenuItem %tmp.11 205 35 49 ];
+        %tmp.11 = getv function ? %tmp.10 :ActionMenuItem;
+        %tmp.12 = newd 1;
+        %tmp.14 = const :label;
+        symbol [ label %tmp.14 206 18 23 const ];
+        symbol [ WatchUi %tmp.15 206 25 32 ];
+        %tmp.15 = getm $.Toybox.WatchUi;
+        symbol [ loadResource %tmp.16 206 33 45 ];
+        %tmp.16 = getv function %tmp.15 :loadResource;
+        symbol [ Rez %tmp.18 206 46 49 ];
+        %tmp.18 = getv ? :Rez;
+        symbol [ Strings %tmp.19 206 50 57 ];
+        %tmp.19 = getv %tmp.18 :Strings;
+        symbol [ menu_label_Settings %tmp.20 206 58 77 ];
+        %tmp.20 = getv %tmp.19 :menu_label_Settings;
+        %tmp.21 = invoke %tmp.15 %tmp.16(%tmp.20);
+        %tmp.22 = dup %tmp.12;
+        %tmp.23 = aputv %tmp.22 %tmp.14 %tmp.21;
+        %tmp.24 = "idSettings";
+        %tmp.8 = newc %tmp.11 (%tmp.23, %tmp.24);
+        invoke %tmp.6 %tmp.7(%tmp.8);
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 208 12 ]
+        %tmp.25 = lgetv %am.1;
+        symbol [ am %tmp.25 208 12 14 ];
+        symbol [ addItem %tmp.26 208 15 22 ];
+        %tmp.26 = getv function %tmp.25 :addItem;
+        symbol [ WatchUi %tmp.29 208 27 34 ];
+        %tmp.29 = getm $.Toybox.WatchUi;
+        symbol [ ActionMenuItem %tmp.30 208 35 49 ];
+        %tmp.30 = getv function ? %tmp.29 :ActionMenuItem;
+        %tmp.31 = newd 1;
+        %tmp.33 = const :label;
+        symbol [ label %tmp.33 208 52 57 const ];
+        %tmp.34 = "Toggle Boat";
+        %tmp.35 = dup %tmp.31;
+        %tmp.36 = aputv %tmp.35 %tmp.33 %tmp.34;
+        %tmp.37 = "idToggleBoat";
+        %tmp.27 = newc %tmp.30 (%tmp.36, %tmp.37);
+        invoke %tmp.25 %tmp.26(%tmp.27);
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 209 12 ]
+        %tmp.38 = lgetv %am.1;
+        symbol [ am %tmp.38 209 12 14 ];
+        symbol [ addItem %tmp.39 209 15 22 ];
+        %tmp.39 = getv function %tmp.38 :addItem;
+        symbol [ WatchUi %tmp.42 209 27 34 ];
+        %tmp.42 = getm $.Toybox.WatchUi;
+        symbol [ ActionMenuItem %tmp.43 209 35 49 ];
+        %tmp.43 = getv function ? %tmp.42 :ActionMenuItem;
+        %tmp.44 = newd 1;
+        %tmp.46 = const :label;
+        symbol [ label %tmp.46 209 52 57 const ];
+        %tmp.47 = "Toggle NWSE";
+        %tmp.48 = dup %tmp.44;
+        %tmp.49 = aputv %tmp.48 %tmp.46 %tmp.47;
+        %tmp.50 = "idToggleNWSE";
+        %tmp.40 = newc %tmp.43 (%tmp.49, %tmp.50);
+        invoke %tmp.38 %tmp.39(%tmp.40);
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 210 12 ]
+        %tmp.51 = lgetv %am.1;
+        symbol [ am %tmp.51 210 12 14 ];
+        symbol [ addItem %tmp.52 210 15 22 ];
+        %tmp.52 = getv function %tmp.51 :addItem;
+        symbol [ WatchUi %tmp.55 210 27 34 ];
+        %tmp.55 = getm $.Toybox.WatchUi;
+        symbol [ ActionMenuItem %tmp.56 210 35 49 ];
+        %tmp.56 = getv function ? %tmp.55 :ActionMenuItem;
+        %tmp.57 = newd 1;
+        %tmp.59 = const :label;
+        symbol [ label %tmp.59 210 52 57 const ];
+        %tmp.60 = "Toggle Speed";
+        %tmp.61 = dup %tmp.57;
+        %tmp.62 = aputv %tmp.61 %tmp.59 %tmp.60;
+        %tmp.63 = "idToggleSpeed";
+        %tmp.53 = newc %tmp.56 (%tmp.62, %tmp.63);
+        invoke %tmp.51 %tmp.52(%tmp.53);
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 211 12 ]
+        %tmp.64 = lgetv %am.1;
+        symbol [ am %tmp.64 211 12 14 ];
+        symbol [ addItem %tmp.65 211 15 22 ];
+        %tmp.65 = getv function %tmp.64 :addItem;
+        symbol [ WatchUi %tmp.68 211 27 34 ];
+        %tmp.68 = getm $.Toybox.WatchUi;
+        symbol [ ActionMenuItem %tmp.69 211 35 49 ];
+        %tmp.69 = getv function ? %tmp.68 :ActionMenuItem;
+        %tmp.70 = newd 1;
+        %tmp.72 = const :label;
+        symbol [ label %tmp.72 211 52 57 const ];
+        %tmp.73 = "Toggle Polar";
+        %tmp.74 = dup %tmp.70;
+        %tmp.75 = aputv %tmp.74 %tmp.72 %tmp.73;
+        %tmp.76 = "idTogglePolar";
+        %tmp.66 = newc %tmp.69 (%tmp.75, %tmp.76);
+        invoke %tmp.64 %tmp.65(%tmp.66);
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 214 12 ]
+        %tmp.77 = lgetv %am.1;
+        symbol [ am %tmp.77 214 12 14 ];
+        symbol [ addItem %tmp.78 214 15 22 ];
+        %tmp.78 = getv function %tmp.77 :addItem;
+        symbol [ WatchUi %tmp.81 214 27 34 ];
+        %tmp.81 = getm $.Toybox.WatchUi;
+        symbol [ ActionMenuItem %tmp.82 214 35 49 ];
+        %tmp.82 = getv function ? %tmp.81 :ActionMenuItem;
+        %tmp.83 = newd 1;
+        %tmp.85 = const :label;
+        symbol [ label %tmp.85 215 18 23 const ];
+        symbol [ WatchUi %tmp.86 215 25 32 ];
+        %tmp.86 = getm $.Toybox.WatchUi;
+        symbol [ loadResource %tmp.87 215 33 45 ];
+        %tmp.87 = getv function %tmp.86 :loadResource;
+        symbol [ Rez %tmp.89 215 46 49 ];
+        %tmp.89 = getv ? :Rez;
+        symbol [ Strings %tmp.90 215 50 57 ];
+        %tmp.90 = getv %tmp.89 :Strings;
+        symbol [ menu_label_Port %tmp.91 215 58 73 ];
+        %tmp.91 = getv %tmp.90 :menu_label_Port;
+        %tmp.92 = invoke %tmp.86 %tmp.87(%tmp.91);
+        %tmp.93 = dup %tmp.83;
+        %tmp.94 = aputv %tmp.93 %tmp.85 %tmp.92;
+        %tmp.95 = "idSetPortWD";
+        %tmp.79 = newc %tmp.82 (%tmp.94, %tmp.95);
+        invoke %tmp.77 %tmp.78(%tmp.79);
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 216 12 ]
+        %tmp.96 = lgetv %am.1;
+        symbol [ am %tmp.96 216 12 14 ];
+        symbol [ addItem %tmp.97 216 15 22 ];
+        %tmp.97 = getv function %tmp.96 :addItem;
+        symbol [ WatchUi %tmp.100 216 27 34 ];
+        %tmp.100 = getm $.Toybox.WatchUi;
+        symbol [ ActionMenuItem %tmp.101 216 35 49 ];
+        %tmp.101 = getv function ? %tmp.100 :ActionMenuItem;
+        %tmp.102 = newd 1;
+        %tmp.104 = const :label;
+        symbol [ label %tmp.104 217 18 23 const ];
+        symbol [ WatchUi %tmp.105 217 25 32 ];
+        %tmp.105 = getm $.Toybox.WatchUi;
+        symbol [ loadResource %tmp.106 217 33 45 ];
+        %tmp.106 = getv function %tmp.105 :loadResource;
+        symbol [ Rez %tmp.108 217 46 49 ];
+        %tmp.108 = getv ? :Rez;
+        symbol [ Strings %tmp.109 217 50 57 ];
+        %tmp.109 = getv %tmp.108 :Strings;
+        symbol [ menu_label_Starb %tmp.110 217 58 74 ];
+        %tmp.110 = getv %tmp.109 :menu_label_Starb;
+        %tmp.111 = invoke %tmp.105 %tmp.106(%tmp.110);
+        %tmp.112 = dup %tmp.102;
+        %tmp.113 = aputv %tmp.112 %tmp.104 %tmp.111;
+        %tmp.114 = "idSetStarbWD";
+        %tmp.98 = newc %tmp.101 (%tmp.113, %tmp.114);
+        invoke %tmp.96 %tmp.97(%tmp.98);
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 219 12 ]
+        symbol [ WatchUi %tmp.115 219 12 19 ];
+        %tmp.115 = getm $.Toybox.WatchUi;
+        symbol [ showActionMenu %tmp.116 219 20 34 ];
+        %tmp.116 = getv function %tmp.115 :showActionMenu;
+        %tmp.117 = lgetv %am.1;
+        symbol [ am %tmp.117 219 35 37 ];
+        symbol [ TackingMasterActionMenuDelegate %tmp.121 219 43 74 ];
+        %tmp.121 = getv ? :TackingMasterActionMenuDelegate;
+        %tmp.118 = newc %tmp.121 ();
+        invoke %tmp.115 %tmp.116(%tmp.117, %tmp.118);
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 220 12 ]
+        %tmp.122 = true;
+        jsr @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_201_8_238_8_finally;
+        ret %tmp.122;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_201_12_221_8_stop:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_201_8_238_8_endTry:
+        jsr @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_201_8_238_8_finally;
+        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_201_8_238_8_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_201_8_238_8_catch:
+        %tmp.123 = exception;
+        push %tmp.123;
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 221 10 ]
+        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_201_8_238_8_catch" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_221_10_238_8_end" ]
+        %e.2 = local;
+        symbol [ e %e.2 221 16 17 ];
+        %tmp.124 = dup %tmp.123;
+        lputv %e.2 %tmp.124;
+        symbol [ e %e.2 221 16 17 ];
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_221_19_238_8_start:
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 223 12 ]
+        [ "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_221_19_238_8_start" "C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_221_19_238_8_stop" ]
+        %menu.3 = local;
+        symbol [ menu %menu.3 223 16 20 ];
+        symbol [ WatchUi %tmp.127 223 27 34 ];
+        %tmp.127 = getm $.Toybox.WatchUi;
+        symbol [ Menu2 %tmp.128 223 35 40 ];
+        %tmp.128 = getv function ? %tmp.127 :Menu2;
+        %tmp.129 = newd 1;
+        %tmp.131 = const :title;
+        symbol [ title %tmp.131 223 43 48 const ];
+        symbol [ DrawableMenuTitle %tmp.135 223 54 71 ];
+        %tmp.135 = getv ? :DrawableMenuTitle;
+        %tmp.132 = newc %tmp.135 ();
+        %tmp.136 = dup %tmp.129;
+        %tmp.137 = aputv %tmp.136 %tmp.131 %tmp.132;
+        %tmp.125 = newc %tmp.128 (%tmp.137);
+        lputv %menu.3 %tmp.125;
+        symbol [ menu %menu.3 223 16 20 ];
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 224 12 ]
+        %tmp.138 = lgetv %menu.3;
+        symbol [ menu %tmp.138 224 12 16 ];
+        symbol [ addItem %tmp.139 224 17 24 ];
+        %tmp.139 = getv function %tmp.138 :addItem;
+        symbol [ WatchUi %tmp.142 224 29 36 ];
+        %tmp.142 = getm $.Toybox.WatchUi;
+        symbol [ MenuItem %tmp.143 224 37 45 ];
+        %tmp.143 = getv function ? %tmp.142 :MenuItem;
+        symbol [ WatchUi %tmp.144 225 16 23 ];
+        %tmp.144 = getm $.Toybox.WatchUi;
+        symbol [ loadResource %tmp.145 225 24 36 ];
+        %tmp.145 = getv function %tmp.144 :loadResource;
+        symbol [ Rez %tmp.147 225 37 40 ];
+        %tmp.147 = getv ? :Rez;
+        symbol [ Strings %tmp.148 225 41 48 ];
+        %tmp.148 = getv %tmp.147 :Strings;
+        symbol [ menu_label_Port %tmp.149 225 49 64 ];
+        %tmp.149 = getv %tmp.148 :menu_label_Port;
+        %tmp.150 = invoke %tmp.144 %tmp.145(%tmp.149);
+        symbol [ WatchUi %tmp.151 226 16 23 ];
+        %tmp.151 = getm $.Toybox.WatchUi;
+        symbol [ loadResource %tmp.152 226 24 36 ];
+        %tmp.152 = getv function %tmp.151 :loadResource;
+        symbol [ Rez %tmp.154 226 37 40 ];
+        %tmp.154 = getv ? :Rez;
+        symbol [ Strings %tmp.155 226 41 48 ];
+        %tmp.155 = getv %tmp.154 :Strings;
+        symbol [ menu_label_Set_Direction %tmp.156 226 49 73 ];
+        %tmp.156 = getv %tmp.155 :menu_label_Set_Direction;
+        %tmp.157 = invoke %tmp.151 %tmp.152(%tmp.156);
+        %tmp.158 = "idSetPortWD";
+        %tmp.159 = null;
+        %tmp.140 = newc %tmp.143 (%tmp.150, %tmp.157, %tmp.158, %tmp.159);
+        invoke %tmp.138 %tmp.139(%tmp.140);
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 228 12 ]
+        %tmp.160 = lgetv %menu.3;
+        symbol [ menu %tmp.160 228 12 16 ];
+        symbol [ addItem %tmp.161 228 17 24 ];
+        %tmp.161 = getv function %tmp.160 :addItem;
+        symbol [ WatchUi %tmp.164 228 29 36 ];
+        %tmp.164 = getm $.Toybox.WatchUi;
+        symbol [ MenuItem %tmp.165 228 37 45 ];
+        %tmp.165 = getv function ? %tmp.164 :MenuItem;
+        symbol [ WatchUi %tmp.166 229 16 23 ];
+        %tmp.166 = getm $.Toybox.WatchUi;
+        symbol [ loadResource %tmp.167 229 24 36 ];
+        %tmp.167 = getv function %tmp.166 :loadResource;
+        symbol [ Rez %tmp.169 229 37 40 ];
+        %tmp.169 = getv ? :Rez;
+        symbol [ Strings %tmp.170 229 41 48 ];
+        %tmp.170 = getv %tmp.169 :Strings;
+        symbol [ menu_label_Starb %tmp.171 229 49 65 ];
+        %tmp.171 = getv %tmp.170 :menu_label_Starb;
+        %tmp.172 = invoke %tmp.166 %tmp.167(%tmp.171);
+        symbol [ WatchUi %tmp.173 230 16 23 ];
+        %tmp.173 = getm $.Toybox.WatchUi;
+        symbol [ loadResource %tmp.174 230 24 36 ];
+        %tmp.174 = getv function %tmp.173 :loadResource;
+        symbol [ Rez %tmp.176 230 37 40 ];
+        %tmp.176 = getv ? :Rez;
+        symbol [ Strings %tmp.177 230 41 48 ];
+        %tmp.177 = getv %tmp.176 :Strings;
+        symbol [ menu_label_Set_Direction %tmp.178 230 49 73 ];
+        %tmp.178 = getv %tmp.177 :menu_label_Set_Direction;
+        %tmp.179 = invoke %tmp.173 %tmp.174(%tmp.178);
+        %tmp.180 = "idSetStarbWD";
+        %tmp.181 = null;
+        %tmp.162 = newc %tmp.165 (%tmp.172, %tmp.179, %tmp.180, %tmp.181);
+        invoke %tmp.160 %tmp.161(%tmp.162);
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 232 12 ]
+        %tmp.182 = lgetv %menu.3;
+        symbol [ menu %tmp.182 232 12 16 ];
+        symbol [ addItem %tmp.183 232 17 24 ];
+        %tmp.183 = getv function %tmp.182 :addItem;
+        symbol [ WatchUi %tmp.186 232 29 36 ];
+        %tmp.186 = getm $.Toybox.WatchUi;
+        symbol [ MenuItem %tmp.187 232 37 45 ];
+        %tmp.187 = getv function ? %tmp.186 :MenuItem;
+        symbol [ WatchUi %tmp.188 233 16 23 ];
+        %tmp.188 = getm $.Toybox.WatchUi;
+        symbol [ loadResource %tmp.189 233 24 36 ];
+        %tmp.189 = getv function %tmp.188 :loadResource;
+        symbol [ Rez %tmp.191 233 37 40 ];
+        %tmp.191 = getv ? :Rez;
+        symbol [ Strings %tmp.192 233 41 48 ];
+        %tmp.192 = getv %tmp.191 :Strings;
+        symbol [ menu_label_Settings %tmp.193 233 49 68 ];
+        %tmp.193 = getv %tmp.192 :menu_label_Settings;
+        %tmp.194 = invoke %tmp.188 %tmp.189(%tmp.193);
+        %tmp.195 = null;
+        %tmp.196 = "idSettings";
+        %tmp.197 = null;
+        %tmp.184 = newc %tmp.187 (%tmp.194, %tmp.195, %tmp.196, %tmp.197);
+        invoke %tmp.182 %tmp.183(%tmp.184);
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 236 12 ]
+        symbol [ WatchUi %tmp.198 236 12 19 ];
+        %tmp.198 = getm $.Toybox.WatchUi;
+        symbol [ pushView %tmp.199 236 20 28 ];
+        %tmp.199 = getv function %tmp.198 :pushView;
+        %tmp.200 = lgetv %menu.3;
+        symbol [ menu %tmp.200 236 29 33 ];
+        symbol [ TackingMasterMenuDelegate %tmp.204 236 39 64 ];
+        %tmp.204 = getv ? :TackingMasterMenuDelegate;
+        %tmp.201 = newc %tmp.204 ();
+        symbol [ WatchUi %tmp.205 236 68 75 ];
+        %tmp.205 = getm $.Toybox.WatchUi;
+        symbol [ SLIDE_UP %tmp.206 236 76 84 ];
+        %tmp.206 = getv %tmp.205 :SLIDE_UP;
+        invoke %tmp.198 %tmp.199(%tmp.200, %tmp.201, %tmp.206);
+[ "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc" 237 12 ]
+        pop;
+        %tmp.207 = true;
+        jsr @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_201_8_238_8_finally;
+        ret %tmp.207;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_221_19_238_8_stop:
+        jsr @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_201_8_238_8_finally;
+        pop;
+        goto @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_201_8_238_8_end;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_221_10_238_8_end:
+        try @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_201_8_238_8_catch @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_221_10_238_8_end @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_221_10_238_8_end @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_201_8_238_8_finally;
+        jsr @C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_201_8_238_8_finally;
+        throw %tmp.123;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_201_8_238_8_finally:
+        jsrret;
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_201_8_238_8_end:
+C__dev_Garmin_TackingMaster02_TackingMaster_source_TackingMasterDelegate_mc_199_51_239_4_stop:
+    }
+}
+[ @file = "C:\dev\Garmin\TackingMaster02\TackingMaster\source\TackingMasterDelegate.mc"; @line = 7; ]
 <init> {
 }
